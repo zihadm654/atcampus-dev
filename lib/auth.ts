@@ -6,7 +6,10 @@ import { nextCookies } from "better-auth/next-js";
 import { admin, magicLink } from "better-auth/plugins";
 import { polar, checkout, portal, webhooks } from "@polar-sh/better-auth";
 import { Polar } from "@polar-sh/sdk";
-import { sendPasswordResetEmail, sendMagicLinkEmail } from "@/app/actions/email";
+import {
+  sendPasswordResetEmail,
+  sendMagicLinkEmail,
+} from "@/app/actions/email";
 import { billingConfig, validateBillingConfig } from "@/lib/billing/config";
 
 const adapter = new PrismaPg({
@@ -34,14 +37,18 @@ const plugins = [
           magicLinkUrl: url,
           expiresInMinutes: 10,
         },
-        email
+        email,
       );
     },
   }),
 ];
 
 // Conditionally add Polar billing plugin
-if (isBillingEnabled && billingConfig.provider === "polar" && billingConfig.polar.accessToken) {
+if (
+  isBillingEnabled &&
+  billingConfig.provider === "polar" &&
+  billingConfig.polar.accessToken
+) {
   plugins.push(
     polar({
       client: new Polar({
@@ -59,16 +66,20 @@ if (isBillingEnabled && billingConfig.provider === "polar" && billingConfig.pola
           secret: billingConfig.polar.webhookSecret || "",
         }),
       ],
-    })
+    }),
   );
 } else if (billingConfig.enabled && !billingValidation.valid) {
-  console.warn(`⚠️  Billing is enabled but configuration is invalid: ${billingValidation.message}`);
+  console.warn(
+    `⚠️  Billing is enabled but configuration is invalid: ${billingValidation.message}`,
+  );
 }
 
 export const auth = betterAuth({
   database: prismaAdapter(prisma, {
     provider: "postgresql",
   }),
+  // baseURL: process.env.NEXT_PUBLIC_APP_URL,
+  // trustedOrigins: [process.env.NEXT_PUBLIC_APP_URL] as string[],
   databaseHooks: {
     user: {
       create: {
@@ -106,7 +117,7 @@ export const auth = betterAuth({
           resetUrl: url,
           expiresInMinutes: 60, // 1 hour
         },
-        user.email
+        user.email,
       );
     },
     resetPasswordTokenExpiresIn: 3600, // 1 hour in seconds
@@ -117,6 +128,18 @@ export const auth = betterAuth({
       clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
     },
   },
+  account: {
+    accountLinking: {
+      trustedProviders: ["google", "github"],
+    },
+  },
+  // advanced: {
+  //   defaultCookieAttributes: {
+  //     sameSite: "none",
+  //     secure: true,
+  //     httpOnly: true,
+  //   },
+  // },
   plugins,
 });
 
