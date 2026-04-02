@@ -5,8 +5,8 @@ export default function BlogCardSkeleton() {
     <div className="group relative">
       <article className="group relative space-y-6 rounded-xl">
         {/* Image skeleton - mirrors lines 39-54 of BlogCard */}
-        <div className="bg-card/75 ring-border-illustration rounded-xl border border-transparent p-0.5 shadow-md ring-1">
-          <div className="before:border-border-illustration relative aspect-video overflow-hidden rounded-[10px] before:absolute before:inset-0 before:rounded-[10px] before:border">
+        <div className="rounded-xl border border-transparent bg-card/75 p-0.5 shadow-md ring-1 ring-border-illustration">
+          <div className="relative aspect-video overflow-hidden rounded-[10px] before:absolute before:inset-0 before:rounded-[10px] before:border before:border-border-illustration">
             <Skeleton className="h-full w-full rounded-[10px]" />
           </div>
         </div>

@@ -1,11 +1,17 @@
 "use server";
 
-import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
-import { sendTemplateEmail, isValidEmail } from "@/lib/notifications/email-service";
+import { auth } from "@/lib/auth";
+import {
+  isValidEmail,
+  sendTemplateEmail,
+} from "@/lib/notifications/email-service";
+import type {
+  EmailTemplateData,
+  SendEmailOptions,
+} from "@/lib/notifications/types";
 import { EmailTemplateId } from "@/lib/notifications/types";
 import type { ActionResult } from "@/types/actions";
-import type { EmailTemplateData, SendEmailOptions } from "@/lib/notifications/types";
 
 /**
  * Helper to check if user is authenticated
@@ -66,7 +72,8 @@ export async function sendWelcomeEmail(
     console.error("Failed to send welcome email:", error);
     return {
       success: false,
-      error: error instanceof Error ? error.message : "Failed to send welcome email",
+      error:
+        error instanceof Error ? error.message : "Failed to send welcome email",
     };
   }
 }
@@ -199,7 +206,9 @@ export async function sendPasswordResetEmail(
     return {
       success: false,
       error:
-        error instanceof Error ? error.message : "Failed to send password reset email",
+        error instanceof Error
+          ? error.message
+          : "Failed to send password reset email",
     };
   }
 }
@@ -222,11 +231,9 @@ export async function sendMagicLinkEmail(
   }
 
   try {
-    const result = await sendTemplateEmail(
-      EmailTemplateId.MAGIC_LINK,
-      data,
-      { to }
-    );
+    const result = await sendTemplateEmail(EmailTemplateId.MAGIC_LINK, data, {
+      to,
+    });
 
     if (!result.success) {
       return { success: false, error: result.error };
@@ -241,7 +248,9 @@ export async function sendMagicLinkEmail(
     return {
       success: false,
       error:
-        error instanceof Error ? error.message : "Failed to send magic link email",
+        error instanceof Error
+          ? error.message
+          : "Failed to send magic link email",
     };
   }
 }

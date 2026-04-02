@@ -1,18 +1,18 @@
-import { Skeleton } from "@/components/ui/skeleton";
 import { IconInnerShadowTop } from "@tabler/icons-react";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export default function SignInSkeleton() {
   return (
     <div className="container relative hidden h-screen flex-col items-center justify-center md:grid lg:max-w-none lg:grid-cols-2 lg:px-0">
       {/* Sign Up button skeleton */}
-      <div className="absolute right-4 top-4 md:right-8 md:top-8">
+      <div className="absolute top-4 right-4 md:top-8 md:right-8">
         <Skeleton className="h-10 w-20" />
       </div>
 
       {/* Left panel - static content */}
-      <div className="relative hidden h-full flex-col bg-muted p-10 text-white dark:border-r lg:flex">
+      <div className="relative hidden h-full flex-col bg-muted p-10 text-white lg:flex dark:border-r">
         <div className="absolute inset-0 bg-zinc-900" />
-        <div className="relative z-20 flex items-center text-lg font-medium">
+        <div className="relative z-20 flex items-center font-medium text-lg">
           <IconInnerShadowTop className="mr-2 h-6 w-6" />
           HagenKit
         </div>

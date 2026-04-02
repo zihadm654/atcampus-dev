@@ -7,21 +7,21 @@ import { formatDate } from "@/lib/utils";
 import { authors } from "./author";
 
 interface BlogPost {
-  title: string;
-  summary: string;
-  publishedAt: string;
-  image: string;
-  author: string;
-  slug: string;
-  readingTime?: number;
-  mdx?: string;
-  related?: string[];
-  tableOfContents?: { title: string; slug: string }[];
-  images?: string[];
-  tweetIds?: string[];
-  githubRepos?: string[];
-  categories?: string[];
   _meta?: Record<string, unknown>;
+  author: string;
+  categories?: string[];
+  githubRepos?: string[];
+  image: string;
+  images?: string[];
+  mdx?: string;
+  publishedAt: string;
+  readingTime?: number;
+  related?: string[];
+  slug: string;
+  summary: string;
+  tableOfContents?: { title: string; slug: string }[];
+  title: string;
+  tweetIds?: string[];
 }
 
 export default function BlogCard({
@@ -36,25 +36,25 @@ export default function BlogCard({
   return (
     <div className="group relative">
       <article className="group relative space-y-6 rounded-xl">
-        <div className="bg-card/75 ring-border-illustration hover:bg-card/50 rounded-xl border border-transparent p-0.5 shadow-md ring-1">
-          <div className="before:border-border-illustration relative aspect-video overflow-hidden rounded-[10px] before:absolute before:inset-0 before:rounded-[10px] before:border">
+        <div className="rounded-xl border border-transparent bg-card/75 p-0.5 shadow-md ring-1 ring-border-illustration hover:bg-card/50">
+          <div className="relative aspect-video overflow-hidden rounded-[10px] before:absolute before:inset-0 before:rounded-[10px] before:border before:border-border-illustration">
             <Image
-              src={data.image}
               alt={data.title}
-              width={1200}
-              height={630}
-              className="h-full w-full object-cover"
-              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-              loading={priority ? "eager" : "lazy"}
-              priority={priority}
-              placeholder="blur"
               blurDataURL={data.blurDataURL}
+              className="h-full w-full object-cover"
+              height={630}
+              loading={priority ? "eager" : "lazy"}
+              placeholder="blur"
+              priority={priority}
+              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+              src={data.image}
+              width={1200}
             />
           </div>
         </div>
 
         <div className="grid gap-3 p-0.5">
-          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+          <div className="flex items-center gap-2 text-muted-foreground text-sm">
             <time dateTime={data.publishedAt}>
               {formatDate(data.publishedAt)}
             </time>
@@ -65,10 +65,11 @@ export default function BlogCard({
               </>
             )}
           </div>
-          <h2 className="text-foreground text-balance text-lg font-semibold md:text-xl">
+          <h2 className="text-balance font-semibold text-foreground text-lg md:text-xl">
             <Link
+              className="before:absolute before:inset-0"
               href={`/blog/${data.slug}`}
-              className="before:absolute before:inset-0">
+            >
               {data.title}
             </Link>
           </h2>
@@ -78,18 +79,18 @@ export default function BlogCard({
             <div className="space-y-2">
               {authors[data.author] && (
                 <div className="grid grid-cols-[auto_1fr] items-center gap-2">
-                  <div className="ring-border-illustration bg-card aspect-square size-6 overflow-hidden rounded-md border border-transparent shadow-md shadow-black/15 ring-1">
+                  <div className="aspect-square size-6 overflow-hidden rounded-md border border-transparent bg-card shadow-black/15 shadow-md ring-1 ring-border-illustration">
                     <img
-                      src={authors[data.author].image}
                       alt={authors[data.author].name}
-                      width={460}
-                      height={460}
                       className="size-full object-cover"
-                      loading="lazy"
                       decoding="async"
+                      height={460}
+                      loading="lazy"
+                      src={authors[data.author].image}
+                      width={460}
                     />
                   </div>
-                  <span className="text-muted-foreground line-clamp-1 text-sm">
+                  <span className="line-clamp-1 text-muted-foreground text-sm">
                     {authors[data.author].name}
                   </span>
                 </div>
@@ -97,13 +98,14 @@ export default function BlogCard({
             </div>
             <div className="flex h-6 items-center">
               <span
-                aria-label={`Read ${data.title}`}
-                className="text-primary group-hover:text-foreground flex items-center gap-1 text-sm font-medium transition-colors duration-200">
+                // aria-label={`Read ${data.title}`}
+                className="flex items-center gap-1 font-medium text-primary text-sm transition-colors duration-200 group-hover:text-foreground"
+              >
                 Read
                 <ChevronRight
-                  strokeWidth={2.5}
                   aria-hidden="true"
                   className="size-3.5 translate-y-px duration-200 group-hover:translate-x-0.5"
+                  strokeWidth={2.5}
                 />
               </span>
             </div>

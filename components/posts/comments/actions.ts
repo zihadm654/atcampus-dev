@@ -1,0 +1,65 @@
+"use server";
+
+import { getCurrentUser } from "@/app/actions/user";
+import prisma from "@/lib/prisma";
+import { createCommentSchema } from "@/lib/validations/validation";
+import { getCommentDataInclude, type PostData } from "@/types/types";
+
+export async function submitComment({
+  post,
+  content,
+}: {
+  post: PostData;
+  content: string;
+}) {
+  const user = await getCurrentUser();
+
+  if (!user) {
+    throw new Error("Unauthorized");
+  }
+
+  const { content: contentValidated } = createCommentSchema.parse({ content });
+
+  const newComment = await prisma.comment.create({
+    data: {
+      content: contentValidated,
+      postId: post.id,
+      userId: user.id,
+    },
+    include: getCommentDataInclude(user.id),
+  });
+
+  // Notify the post owner about the new comment (if it's not their own post)
+  if (post.user.id !== user.id) {
+    // await notifyComment(post.id, user.id, post.user.id);
+  }
+
+  return newComment;
+}
+
+export async function deleteComment(id: string) {
+  const user = await getCurrentUser();
+
+  if (!user) {
+    throw new Error("Unauthorized");
+  }
+
+  const comment = await prisma.comment.findUnique({
+    where: { id },
+  });
+
+  if (!comment) {
+    throw new Error("Comment not found");
+  }
+
+  if (comment.userId !== user.id) {
+    throw new Error("Unauthorized");
+  }
+
+  const deletedComment = await prisma.comment.delete({
+    where: { id },
+    include: getCommentDataInclude(user.id),
+  });
+
+  return deletedComment;
+}

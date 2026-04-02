@@ -1,7 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { CheckCircle2, Loader2, Mail, XCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { toast } from "sonner";
 import { acceptInvitation } from "@/app/actions/workspace-invitations";
 import { Button } from "@/components/ui/button";
 import {
@@ -11,8 +13,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { toast } from "sonner";
-import { Loader2, CheckCircle2, XCircle, Mail } from "lucide-react";
 
 interface AcceptInvitationClientProps {
   token: string;
@@ -62,7 +62,7 @@ export function AcceptInvitationClient({
   }, [token, router]);
 
   return (
-    <div className="container flex items-center justify-center min-h-screen py-8">
+    <div className="container flex min-h-screen items-center justify-center py-8">
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
           <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
@@ -92,19 +92,19 @@ export function AcceptInvitationClient({
           <CardContent className="space-y-4">
             <div className="rounded-lg border border-muted bg-muted/50 p-4">
               <div className="flex items-start gap-3">
-                <Mail className="h-5 w-5 text-muted-foreground mt-0.5" />
+                <Mail className="mt-0.5 h-5 w-5 text-muted-foreground" />
                 <div className="flex-1 space-y-1">
-                  <p className="text-sm font-medium">Signed in as:</p>
-                  <p className="text-sm text-muted-foreground">{userEmail}</p>
+                  <p className="font-medium text-sm">Signed in as:</p>
+                  <p className="text-muted-foreground text-sm">{userEmail}</p>
                 </div>
               </div>
             </div>
 
             <div className="space-y-2">
-              <p className="text-sm text-muted-foreground">
+              <p className="text-muted-foreground text-sm">
                 Common reasons for failure:
               </p>
-              <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
+              <ul className="list-inside list-disc space-y-1 text-muted-foreground text-sm">
                 <li>Invitation has expired</li>
                 <li>Invitation was sent to a different email address</li>
                 <li>You're already a member of this workspace</li>
@@ -114,15 +114,17 @@ export function AcceptInvitationClient({
 
             <div className="flex gap-3 pt-2">
               <Button
-                variant="outline"
                 className="flex-1"
                 onClick={() => router.push("/dashboard")}
+                variant="outline"
               >
                 Go to Dashboard
               </Button>
               <Button
                 className="flex-1"
-                onClick={() => router.push("/dashboard/settings?section=members")}
+                onClick={() =>
+                  router.push("/dashboard/settings?section=members")
+                }
               >
                 View Settings
               </Button>
@@ -133,7 +135,7 @@ export function AcceptInvitationClient({
         {state === "success" && (
           <CardContent>
             <div className="rounded-lg border border-green-200 bg-green-50 p-4 dark:border-green-900 dark:bg-green-950">
-              <p className="text-sm text-green-800 dark:text-green-200">
+              <p className="text-green-800 text-sm dark:text-green-200">
                 You'll be redirected to your dashboard shortly...
               </p>
             </div>

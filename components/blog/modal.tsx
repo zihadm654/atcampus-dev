@@ -3,7 +3,7 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 import { useRouter } from "next/navigation";
-import { Dispatch, SetStateAction } from "react";
+import type { Dispatch, SetStateAction } from "react";
 import { Drawer } from "vaul";
 
 import useMediaQuery from "@/hooks/use-media-query";
@@ -33,7 +33,7 @@ export default function Modal({
       return;
     }
     // fire onClose event if provided
-    onClose && onClose();
+    onClose ?? onClose();
 
     // if setShowModal is defined, use it to close modal
     if (setShowModal) {
@@ -48,18 +48,18 @@ export default function Modal({
   if (isMobile && !dialogOnly) {
     return (
       <Drawer.Root
-        open={setShowModal ? showModal : true}
         onOpenChange={(open) => {
           if (!open) {
             closeModal({ dragged: true });
           }
         }}
+        open={setShowModal ? showModal : true}
       >
         <Drawer.Overlay className="fixed inset-0 z-40 bg-warm-grey-2/5 backdrop-blur" />
         <Drawer.Portal>
           <Drawer.Content
             className={cn(
-              "fixed bottom-0 left-0 right-0 z-50 mt-24 rounded-t-[10px] border-t border-warm-grey-2/20 bg-warm-white dark:bg-warm-grey",
+              "fixed right-0 bottom-0 left-0 z-50 mt-24 rounded-t-[10px] border-warm-grey-2/20 border-t bg-warm-white dark:bg-warm-grey",
               className
             )}
           >
@@ -75,26 +75,26 @@ export default function Modal({
   }
   return (
     <Dialog.Root
-      open={setShowModal ? showModal : true}
       onOpenChange={(open) => {
         if (!open) {
           closeModal();
         }
       }}
+      open={setShowModal ? showModal : true}
     >
       <Dialog.Portal>
         <Dialog.Overlay
+          className="fixed inset-0 z-40 animate-fade-in bg-warm-grey-2/5 backdrop-blur-md"
           // for detecting when there's an active opened modal
           id="modal-backdrop"
-          className="animate-fade-in fixed inset-0 z-40 bg-warm-grey-2/5 backdrop-blur-md"
         />
         <Dialog.Content
-          onOpenAutoFocus={(e) => e.preventDefault()}
-          onCloseAutoFocus={(e) => e.preventDefault()}
           className={cn(
-            "animate-scale-in fixed inset-0 z-40 m-auto max-h-fit w-full max-w-lg overflow-hidden rounded-2xl border border-gray-100 bg-white p-0 shadow-2xl",
+            "fixed inset-0 z-40 m-auto max-h-fit w-full max-w-lg animate-scale-in overflow-hidden rounded-2xl border border-gray-100 bg-white p-0 shadow-2xl",
             className
           )}
+          onCloseAutoFocus={(e) => e.preventDefault()}
+          onOpenAutoFocus={(e) => e.preventDefault()}
         >
           <Dialog.Title asChild>
             <VisuallyHidden>Søk</VisuallyHidden>

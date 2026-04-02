@@ -1,6 +1,6 @@
+import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { BLOG_CATEGORIES } from "@/lib/blog/content";
-import { Metadata } from "next";
 import { constructMetadata } from "@/lib/constructMetadata";
 
 export async function generateStaticParams() {

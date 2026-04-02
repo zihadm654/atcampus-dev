@@ -1,13 +1,13 @@
-import { AppSidebar } from "@/components/app-sidebar";
-import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
-import { SiteHeader } from "@/components/site-header";
-import { getCurrentUser } from "../actions/user";
-import { toSidebarUser } from "@/types/user";
-import { getImpersonationStatus } from "@/app/actions/admin/impersonate";
-import { ImpersonationBanner } from "@/components/impersonation-banner";
 import { redirect } from "next/navigation";
+import { getImpersonationStatus } from "@/app/actions/admin/impersonate";
+import { AppSidebar } from "@/components/app-sidebar";
+import { ImpersonationBanner } from "@/components/impersonation-banner";
+import { SiteHeader } from "@/components/site-header";
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+import { toSidebarUser } from "@/types/user";
+import { getCurrentUser } from "../actions/user";
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
 export default async function DashboardLayout({
   children,
@@ -43,7 +43,7 @@ export default async function DashboardLayout({
         } as React.CSSProperties
       }
     >
-      <AppSidebar variant="inset" user={user} />
+      <AppSidebar user={user} variant="inset" />
       <SidebarInset>
         {impersonationStatus && (
           <ImpersonationBanner impersonationStatus={impersonationStatus} />

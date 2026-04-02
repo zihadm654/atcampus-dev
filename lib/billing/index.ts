@@ -5,17 +5,25 @@
  * Automatically selects the correct provider based on configuration.
  */
 
-import { billingConfig, validateBillingConfig, isClientBillingEnabled } from "./config";
-import type { BillingProvider } from "./types";
-import { PolarBillingProvider } from "./providers/polar";
+import {
+  billingConfig,
+  isClientBillingEnabled,
+  validateBillingConfig,
+} from "./config";
 import { NullBillingProvider } from "./providers/null";
+import { PolarBillingProvider } from "./providers/polar";
+import type { BillingProvider } from "./types";
 
 // Check if we're running on the client or server
 const isClient = typeof window !== "undefined";
 
 // Use appropriate validation based on environment
 let isEnabled: boolean;
-let validation: { valid: boolean; message: string; warnings?: string[] } | null = null;
+let validation: {
+  valid: boolean;
+  message: string;
+  warnings?: string[];
+} | null = null;
 
 if (isClient) {
   // Client-side: Only check public env var
@@ -31,7 +39,7 @@ if (isClient) {
   } else if (billingConfig.enabled) {
     console.log(`✅ ${validation.message}`);
     if (validation.warnings) {
-      validation.warnings.forEach((warning) => console.warn(`⚠️  ${warning}`));
+      validation.warnings?.map((warning) => console.warn(`⚠️  ${warning}`));
     }
   }
 }
@@ -52,10 +60,11 @@ function createBillingProvider(): BillingProvider {
 
     case "stripe":
       // TODO: Implement StripeProvider when ready
-      console.warn("⚠️  Stripe provider not yet implemented. Using null provider.");
+      console.warn(
+        "⚠️  Stripe provider not yet implemented. Using null provider."
+      );
       return new NullBillingProvider();
 
-    case "none":
     default:
       return new NullBillingProvider();
   }
@@ -85,15 +94,14 @@ export const billingService = createBillingProvider();
  */
 export const isBillingEnabled = isEnabled;
 
+export { billingConfig } from "./config";
 // Re-export types for convenience
 export type {
   BillingProvider,
-  Subscription,
-  SubscriptionStatus,
   CheckoutParams,
   CheckoutResult,
   PortalResult,
+  Subscription,
+  SubscriptionStatus,
 } from "./types";
-
 export { BillingError, BillingNotEnabledError } from "./types";
-export { billingConfig } from "./config";

@@ -1,10 +1,13 @@
 "use client";
 
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Loader2 } from "lucide-react";
+import { useRouter } from "next/navigation";
 import * as React from "react";
 import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { updateUserSchema, type UpdateUserInput } from "@/lib/validations/user";
+import { toast } from "sonner";
 import { updateUser } from "@/app/actions/admin/users";
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -22,7 +25,6 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
 import {
   Select,
   SelectContent,
@@ -30,18 +32,20 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { toast } from "sonner";
-import { Loader2 } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { type UpdateUserInput, updateUserSchema } from "@/lib/validations/user";
 import type { UserEditFields } from "@/types/admin";
 
 interface UserEditDialogProps {
-  user: UserEditFields;
-  open: boolean;
   onOpenChange: (open: boolean) => void;
+  open: boolean;
+  user: UserEditFields;
 }
 
-export function UserEditDialog({ user, open, onOpenChange }: UserEditDialogProps) {
+export function UserEditDialog({
+  user,
+  open,
+  onOpenChange,
+}: UserEditDialogProps) {
   const [isLoading, setIsLoading] = React.useState(false);
   const router = useRouter();
 
@@ -92,7 +96,7 @@ export function UserEditDialog({ user, open, onOpenChange }: UserEditDialogProps
   }
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog onOpenChange={onOpenChange} open={open}>
       <DialogContent className="sm:max-w-[500px]">
         <DialogHeader>
           <DialogTitle>Edit User</DialogTitle>
@@ -102,7 +106,7 @@ export function UserEditDialog({ user, open, onOpenChange }: UserEditDialogProps
         </DialogHeader>
 
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+          <form className="space-y-4" onSubmit={form.handleSubmit(onSubmit)}>
             <FormField
               control={form.control}
               name="email"
@@ -138,7 +142,10 @@ export function UserEditDialog({ user, open, onOpenChange }: UserEditDialogProps
                 <FormItem>
                   <FormLabel>Image URL (Optional)</FormLabel>
                   <FormControl>
-                    <Input placeholder="https://example.com/avatar.jpg" {...field} />
+                    <Input
+                      placeholder="https://example.com/avatar.jpg"
+                      {...field}
+                    />
                   </FormControl>
                   <FormDescription>
                     Provide a URL to the user's profile image
@@ -171,7 +178,10 @@ export function UserEditDialog({ user, open, onOpenChange }: UserEditDialogProps
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Role</FormLabel>
-                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                  <Select
+                    defaultValue={field.value}
+                    onValueChange={field.onChange}
+                  >
                     <FormControl>
                       <SelectTrigger>
                         <SelectValue placeholder="Select a role" />
@@ -196,7 +206,10 @@ export function UserEditDialog({ user, open, onOpenChange }: UserEditDialogProps
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Status</FormLabel>
-                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                  <Select
+                    defaultValue={field.value}
+                    onValueChange={field.onChange}
+                  >
                     <FormControl>
                       <SelectTrigger>
                         <SelectValue placeholder="Select status" />
@@ -218,14 +231,14 @@ export function UserEditDialog({ user, open, onOpenChange }: UserEditDialogProps
 
             <div className="flex justify-end gap-3 pt-4">
               <Button
+                disabled={isLoading}
+                onClick={() => onOpenChange(false)}
                 type="button"
                 variant="outline"
-                onClick={() => onOpenChange(false)}
-                disabled={isLoading}
               >
                 Cancel
               </Button>
-              <Button type="submit" disabled={isLoading}>
+              <Button disabled={isLoading} type="submit">
                 {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Save Changes
               </Button>

@@ -1,13 +1,24 @@
 "use client";
 
+import type { ColumnDef } from "@tanstack/react-table";
+import { format, formatDistanceToNow } from "date-fns";
+import {
+  MoreHorizontal,
+  Pencil,
+  Phone,
+  Shield,
+  Trash2,
+  UserCheck,
+} from "lucide-react";
 import * as React from "react";
-import { type ColumnDef } from "@tanstack/react-table";
+import { UserDeleteAlert } from "@/components/admin/user-delete-alert";
+import { UserEditDialog } from "@/components/admin/user-edit-dialog";
 import { DataTable } from "@/components/data-table/data-table";
-import { DataTableToolbar } from "@/components/data-table/data-table-toolbar";
 import { DataTableColumnHeader } from "@/components/data-table/data-table-column-header";
-import { useDataTable } from "@/hooks/use-data-table";
+import { DataTableToolbar } from "@/components/data-table/data-table-toolbar";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -16,12 +27,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Button } from "@/components/ui/button";
-import { MoreHorizontal, Pencil, Trash2, Shield, UserCheck, Phone } from "lucide-react";
-import { formatDistanceToNow } from "date-fns";
-import { UserEditDialog } from "@/components/admin/user-edit-dialog";
-import { UserDeleteAlert } from "@/components/admin/user-delete-alert";
-import { format } from "date-fns";
+import { useDataTable } from "@/hooks/use-data-table";
 import type { AdminUser } from "@/types/admin";
 
 interface UsersDataTableProps {
@@ -30,10 +36,16 @@ interface UsersDataTableProps {
   total: number;
 }
 
-export function UsersDataTable({ data, pageCount, total }: UsersDataTableProps) {
+export function UsersDataTable({
+  data,
+  pageCount,
+  total,
+}: UsersDataTableProps) {
   const [editDialogOpen, setEditDialogOpen] = React.useState(false);
   const [deleteAlertOpen, setDeleteAlertOpen] = React.useState(false);
-  const [selectedUser, setSelectedUser] = React.useState<AdminUser | null>(null);
+  const [selectedUser, setSelectedUser] = React.useState<AdminUser | null>(
+    null
+  );
 
   const columns = React.useMemo<ColumnDef<AdminUser>[]>(
     () => [
@@ -56,12 +68,17 @@ export function UsersDataTable({ data, pageCount, total }: UsersDataTableProps) 
           return (
             <div className="flex items-center gap-3">
               <Avatar className="h-8 w-8">
-                <AvatarImage src={user.image || undefined} alt={user.name || user.email} />
+                <AvatarImage
+                  alt={user.name || user.email}
+                  src={user.image || undefined}
+                />
                 <AvatarFallback>{initials}</AvatarFallback>
               </Avatar>
               <div className="flex flex-col">
                 <span className="font-medium">{user.name || "No name"}</span>
-                <span className="text-sm text-muted-foreground">{user.email}</span>
+                <span className="text-muted-foreground text-sm">
+                  {user.email}
+                </span>
               </div>
             </div>
           );
@@ -82,14 +99,9 @@ export function UsersDataTable({ data, pageCount, total }: UsersDataTableProps) 
         cell: ({ row }) => {
           const role = row.getValue("role") as string;
           return (
-            <Badge
-              variant={
-                role === "admin" ? "destructive" :
-                "secondary"
-              }
-            >
-              {role === "admin" && <Shield className="h-3 w-3 mr-1" />}
-              {role === "user" && <UserCheck className="h-3 w-3 mr-1" />}
+            <Badge variant={role === "admin" ? "destructive" : "secondary"}>
+              {role === "admin" && <Shield className="mr-1 h-3 w-3" />}
+              {role === "user" && <UserCheck className="mr-1 h-3 w-3" />}
               {role}
             </Badge>
           );
@@ -116,9 +128,11 @@ export function UsersDataTable({ data, pageCount, total }: UsersDataTableProps) 
           return (
             <Badge
               variant={
-                status === "ACTIVE" ? "default" :
-                status === "SUSPENDED" ? "outline" :
-                "secondary"
+                status === "ACTIVE"
+                  ? "default"
+                  : status === "SUSPENDED"
+                    ? "outline"
+                    : "secondary"
               }
             >
               {status}
@@ -193,7 +207,9 @@ export function UsersDataTable({ data, pageCount, total }: UsersDataTableProps) 
         cell: ({ row }) => {
           const date = row.getValue("lastLoginAt") as Date | null;
           return date ? (
-            <span className="text-sm">{formatDistanceToNow(new Date(date), { addSuffix: true })}</span>
+            <span className="text-sm">
+              {formatDistanceToNow(new Date(date), { addSuffix: true })}
+            </span>
           ) : (
             <span className="text-muted-foreground text-sm">Never</span>
           );
@@ -208,7 +224,11 @@ export function UsersDataTable({ data, pageCount, total }: UsersDataTableProps) 
         ),
         cell: ({ row }) => {
           const date = row.getValue("createdAt") as Date;
-          return <span className="text-sm">{format(new Date(date), "MMM d, yyyy")}</span>;
+          return (
+            <span className="text-sm">
+              {format(new Date(date), "MMM d, yyyy")}
+            </span>
+          );
         },
         enableSorting: true,
       },
@@ -220,7 +240,7 @@ export function UsersDataTable({ data, pageCount, total }: UsersDataTableProps) 
           return (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" className="h-8 w-8 p-0">
+                <Button className="h-8 w-8 p-0" variant="ghost">
                   <span className="sr-only">Open menu</span>
                   <MoreHorizontal className="h-4 w-4" />
                 </Button>
@@ -234,17 +254,17 @@ export function UsersDataTable({ data, pageCount, total }: UsersDataTableProps) 
                     setEditDialogOpen(true);
                   }}
                 >
-                  <Pencil className="h-4 w-4 mr-2" />
+                  <Pencil className="mr-2 h-4 w-4" />
                   Edit user
                 </DropdownMenuItem>
                 <DropdownMenuItem
+                  className="text-destructive"
                   onClick={() => {
                     setSelectedUser(user);
                     setDeleteAlertOpen(true);
                   }}
-                  className="text-destructive"
                 >
-                  <Trash2 className="h-4 w-4 mr-2" />
+                  <Trash2 className="mr-2 h-4 w-4" />
                   Delete user
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -276,14 +296,14 @@ export function UsersDataTable({ data, pageCount, total }: UsersDataTableProps) 
       {selectedUser && (
         <>
           <UserEditDialog
-            user={selectedUser}
-            open={editDialogOpen}
             onOpenChange={setEditDialogOpen}
+            open={editDialogOpen}
+            user={selectedUser}
           />
           <UserDeleteAlert
-            user={selectedUser}
-            open={deleteAlertOpen}
             onOpenChange={setDeleteAlertOpen}
+            open={deleteAlertOpen}
+            user={selectedUser}
           />
         </>
       )}

@@ -1,10 +1,13 @@
 "use client";
 
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Loader2 } from "lucide-react";
+import { useRouter } from "next/navigation";
 import * as React from "react";
 import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { updateWorkspaceSchema, type UpdateWorkspaceInput } from "@/lib/validations/workspace";
+import { toast } from "sonner";
 import { updateWorkspace } from "@/app/actions/admin/workspaces";
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -22,19 +25,23 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { toast } from "sonner";
-import { Loader2 } from "lucide-react";
-import { useRouter } from "next/navigation";
+import {
+  type UpdateWorkspaceInput,
+  updateWorkspaceSchema,
+} from "@/lib/validations/workspace";
 import type { WorkspaceEditFields } from "@/types/admin";
 
 interface WorkspaceEditDialogProps {
-  workspace: WorkspaceEditFields;
-  open: boolean;
   onOpenChange: (open: boolean) => void;
+  open: boolean;
+  workspace: WorkspaceEditFields;
 }
 
-export function WorkspaceEditDialog({ workspace, open, onOpenChange }: WorkspaceEditDialogProps) {
+export function WorkspaceEditDialog({
+  workspace,
+  open,
+  onOpenChange,
+}: WorkspaceEditDialogProps) {
   const [isLoading, setIsLoading] = React.useState(false);
   const router = useRouter();
 
@@ -79,17 +86,15 @@ export function WorkspaceEditDialog({ workspace, open, onOpenChange }: Workspace
   }
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog onOpenChange={onOpenChange} open={open}>
       <DialogContent className="sm:max-w-[500px]">
         <DialogHeader>
           <DialogTitle>Edit Workspace</DialogTitle>
-          <DialogDescription>
-            Update workspace information
-          </DialogDescription>
+          <DialogDescription>Update workspace information</DialogDescription>
         </DialogHeader>
 
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+          <form className="space-y-4" onSubmit={form.handleSubmit(onSubmit)}>
             <FormField
               control={form.control}
               name="name"
@@ -114,8 +119,8 @@ export function WorkspaceEditDialog({ workspace, open, onOpenChange }: Workspace
                     <Input placeholder="my-workspace" {...field} />
                   </FormControl>
                   <FormDescription>
-                    Unique identifier for the workspace. Lowercase letters, numbers, and hyphens
-                    only.
+                    Unique identifier for the workspace. Lowercase letters,
+                    numbers, and hyphens only.
                   </FormDescription>
                   <FormMessage />
                 </FormItem>
@@ -129,7 +134,10 @@ export function WorkspaceEditDialog({ workspace, open, onOpenChange }: Workspace
                 <FormItem>
                   <FormLabel>Image URL (Optional)</FormLabel>
                   <FormControl>
-                    <Input placeholder="https://example.com/workspace.jpg" {...field} />
+                    <Input
+                      placeholder="https://example.com/workspace.jpg"
+                      {...field}
+                    />
                   </FormControl>
                   <FormDescription>
                     Provide a URL to the workspace's logo or image
@@ -141,14 +149,14 @@ export function WorkspaceEditDialog({ workspace, open, onOpenChange }: Workspace
 
             <div className="flex justify-end gap-3 pt-4">
               <Button
+                disabled={isLoading}
+                onClick={() => onOpenChange(false)}
                 type="button"
                 variant="outline"
-                onClick={() => onOpenChange(false)}
-                disabled={isLoading}
               >
                 Cancel
               </Button>
-              <Button type="submit" disabled={isLoading}>
+              <Button disabled={isLoading} type="submit">
                 {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Save Changes
               </Button>

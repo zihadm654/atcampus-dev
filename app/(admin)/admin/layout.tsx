@@ -1,13 +1,13 @@
 import { redirect } from "next/navigation";
-import { AdminSidebar } from "@/components/admin-sidebar";
-import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
-import { SiteHeader } from "@/components/site-header";
-import { getCurrentUser } from "@/app/actions/user";
-import { toSidebarUser } from "@/types/user";
 import { getImpersonationStatus } from "@/app/actions/admin/impersonate";
+import { getCurrentUser } from "@/app/actions/user";
+import { AdminSidebar } from "@/components/admin-sidebar";
 import { ImpersonationBanner } from "@/components/impersonation-banner";
+import { SiteHeader } from "@/components/site-header";
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+import { toSidebarUser } from "@/types/user";
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
 export default async function AdminLayout({
   children,
@@ -38,7 +38,7 @@ export default async function AdminLayout({
         } as React.CSSProperties
       }
     >
-      <AdminSidebar variant="inset" user={user} />
+      <AdminSidebar user={user} variant="inset" />
       <SidebarInset>
         {impersonationStatus && (
           <ImpersonationBanner impersonationStatus={impersonationStatus} />

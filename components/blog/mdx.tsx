@@ -1,6 +1,6 @@
-"use client"
+"use client";
 
-import { MDXContent } from "@content-collections/mdx/react"
+import { MDXContent } from "@content-collections/mdx/react";
 import {
   IconAlertTriangle,
   IconArrowRight,
@@ -11,77 +11,78 @@ import {
   IconInfoCircle,
   IconListCheck,
   IconScale,
-} from "@tabler/icons-react"
+} from "@tabler/icons-react";
 import {
   allBlogPosts,
   allChangelogPosts,
   allHelpPosts,
-} from "content-collections"
-import Link from "next/link"
+} from "content-collections";
+import Link from "next/link";
 
-import BlurImage from "@/lib/blog/blur-image"
-import { HELP_CATEGORIES, POPULAR_ARTICLES } from "@/lib/blog/content"
-import { cn, formatDate } from "@/lib/utils"
+import BlurImage from "@/lib/blog/blur-image";
+import { HELP_CATEGORIES, POPULAR_ARTICLES } from "@/lib/blog/content";
+import { cn, formatDate } from "@/lib/utils";
 
 const DcfChart = (props: Record<string, unknown>) => (
   <div className="text-warm-white/80">DCF Chart placeholder</div>
-)
-import CategoryCard from "./category-card"
-import { CodeSandbox, StackBlitz } from "./codesandbox"
-import CopyBox from "./copy-box"
-import HelpArticleLink from "./help-article-link"
-import ExpandingArrow from "./icons/expanding-arrow"
-import { Mermaid } from "./mermaid"
-import { Tabs, CodeTabs } from "./tabs"
-import { Video } from "./video"
-import ZoomImage from "./zoom-image"
+);
+
+import CategoryCard from "./category-card";
+import { CodeSandbox, StackBlitz } from "./codesandbox";
+import CopyBox from "./copy-box";
+import HelpArticleLink from "./help-article-link";
+import ExpandingArrow from "./icons/expanding-arrow";
+import { Mermaid } from "./mermaid";
+import { CodeTabs, Tabs } from "./tabs";
+import { Video } from "./video";
+import ZoomImage from "./zoom-image";
 
 const CustomLink = (props: React.AnchorHTMLAttributes<HTMLAnchorElement>) => {
-  const href = props.href
+  const href = props.href;
 
   if (href.startsWith("/")) {
     return (
       <Link {...props} href={href}>
         {props.children}
       </Link>
-    )
+    );
   }
 
   if (href.startsWith("#")) {
-    return <a {...props} />
+    return <a {...props} />;
   }
 
-  return <a target="_blank" rel="noopener noreferrer" {...props} />
-}
+  return <a rel="noopener noreferrer" target="_blank" {...props} />;
+};
 
 function AnimatedCTA(props: {
-  badge?: string
-  title: string
-  description: string
+  badge?: string;
+  title: string;
+  description: string;
   primaryAction?: {
-    label: string
-    href: string
-  }
+    label: string;
+    href: string;
+  };
   secondaryAction?: {
-    label: string
-    href: string
-  }
-  size?: "default" | "large"
+    label: string;
+    href: string;
+  };
+  size?: "default" | "large";
 }) {
   return (
     <div
       className={cn(
         "relative overflow-hidden rounded-xl bg-warm-grey-2/10 p-8 shadow-lg shadow-warm-grey-2/5 ring-1 ring-warm-grey-2/20 backdrop-blur-sm transition-shadow hover:shadow-lg hover:shadow-warm-grey-2/5",
-        props.size === "large" && "min-h-[400px]",
+        props.size === "large" && "min-h-[400px]"
       )}
     >
       <div className="relative flex h-full flex-col items-center justify-center gap-6 text-center">
         {props.badge && (
-          <span className="inline-flex items-center rounded-full border border-warm-grey-2/20 bg-warm-grey-2/10 px-3 py-1 text-xs font-medium text-warm-white/80">
+          <span className="inline-flex items-center rounded-full border border-warm-grey-2/20 bg-warm-grey-2/10 px-3 py-1 font-medium text-warm-white/80 text-xs">
             {props.badge}
           </span>
         )}
-        <h3 className="text-2xl font-semibold tracking-tight text-warm-white">
+        <h3 className="font-semibold text-2xl text-warm-white tracking-tight">
           {props.title}
         </h3>
         <p className="text-warm-white/80">{props.description}</p>
@@ -89,16 +90,16 @@ function AnimatedCTA(props: {
           <div className="flex gap-4">
             {props.primaryAction && (
               <Link
-                href={props.primaryAction.href}
                 className="inline-flex items-center justify-center rounded-full bg-warm-grey-2/20 px-6 py-2 font-medium text-warm-white transition-colors hover:bg-warm-grey-2/30"
+                href={props.primaryAction.href}
               >
                 {props.primaryAction.label}
               </Link>
             )}
             {props.secondaryAction && (
               <Link
-                href={props.secondaryAction.href}
                 className="inline-flex items-center justify-center gap-2 rounded-full px-6 py-2 font-medium text-warm-white/80 ring-1 ring-warm-grey-2/20 transition-colors hover:bg-warm-grey-2/10 hover:text-warm-white"
+                href={props.secondaryAction.href}
               >
                 {props.secondaryAction.label}
                 <IconArrowRight className="h-4 w-4" />
@@ -108,19 +109,19 @@ function AnimatedCTA(props: {
         )}
       </div>
     </div>
-  )
+  );
 }
 
 const components = {
   h2: (props: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h2
-      className="mb-4 mt-8 text-2xl font-semibold text-warm-white underline-offset-4 hover:underline"
+      className="mt-8 mb-4 font-semibold text-2xl text-warm-white underline-offset-4 hover:underline"
       {...props}
     />
   ),
   h3: (props: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h3
-      className="mb-3 mt-6 text-xl font-medium text-warm-white underline-offset-4 hover:underline"
+      className="mt-6 mb-3 font-medium text-warm-white text-xl underline-offset-4 hover:underline"
       {...props}
     />
   ),
@@ -144,19 +145,19 @@ const components = {
   ),
   td: (props: React.TdHTMLAttributes<HTMLTableCellElement>) => (
     <td
-      className="border-t border-warm-grey-2/20 p-4 text-warm-white/80"
+      className="border-warm-grey-2/20 border-t p-4 text-warm-white/80"
       {...props}
     />
   ),
   p: (props: React.HTMLAttributes<HTMLParagraphElement>) => (
     <p
-      className="my-4 text-base leading-relaxed text-warm-white/80"
+      className="my-4 text-base text-warm-white/80 leading-relaxed"
       {...props}
     />
   ),
   li: (props: React.LiHTMLAttributes<HTMLLIElement>) => (
     <li
-      className="mb-2 text-base leading-relaxed text-warm-white/80 marker:text-warm-white/60"
+      className="mb-2 text-base text-warm-white/80 leading-relaxed marker:text-warm-white/60"
       {...props}
     />
   ),
@@ -167,25 +168,25 @@ const components = {
     <ol className="my-2 list-decimal space-y-2 pl-6" {...props} />
   ),
   Note: (props: {
-    variant?: "info" | "warning" | "success"
-    children: React.ReactNode
+    variant?: "info" | "warning" | "success";
+    children: React.ReactNode;
   }) => {
     const icons = {
       info: IconInfoCircle,
       warning: IconAlertTriangle,
       success: IconCircleCheck,
-    }
-    const Icon = icons[props.variant || "info"]
+    };
+    const Icon = icons[props.variant || "info"];
 
     return (
       <div
         className={cn(
-          "mt-6 rounded-xl border border-gray-200 bg-white p-4 text-sm leading-relaxed text-gray-600 shadow-sm",
+          "mt-6 rounded-xl border border-gray-200 bg-white p-4 text-gray-600 text-sm leading-relaxed shadow-sm",
           {
             "border-blue-200 bg-blue-50": props.variant === "info",
             "border-yellow-200 bg-yellow-50": props.variant === "warning",
             "border-green-200 bg-green-50": props.variant === "success",
-          },
+          }
         )}
       >
         <div className="flex items-start gap-3">
@@ -199,36 +200,36 @@ const components = {
           <div className="flex-1 text-gray-600">{props.children}</div>
         </div>
       </div>
-    )
+    );
   },
   Quote: (props: {
-    author: string
-    authorSrc: string
-    title: string
-    company: string
-    companySrc: string
-    text: string
+    author: string;
+    authorSrc: string;
+    title: string;
+    company: string;
+    companySrc: string;
+    text: string;
   }) => (
     <div className="my-10 flex flex-col items-center justify-center space-y-6 rounded-md border border-warm-grey-2/20 bg-warm-grey-2/10 p-10">
       <div className="w-fit rounded-full bg-gradient-to-r from-warm-grey-2/20 to-warm-grey-1/20 p-1.5">
         <BlurImage
-          className="h-20 w-20 rounded-full border-2 border-warm-grey-2/20"
-          src={props.authorSrc}
           alt={props.author}
-          width={80}
+          className="h-20 w-20 rounded-full border-2 border-warm-grey-2/20"
           height={80}
+          src={props.authorSrc}
+          width={80}
         />
       </div>
-      <p className="text-center text-lg leading-relaxed text-warm-white/80 [text-wrap:balance]">
+      <p className="text-center text-lg text-warm-white/80 leading-relaxed [text-wrap:balance]">
         &ldquo;{props.text}&rdquo;
       </p>
       <div className="flex items-center justify-center space-x-4">
         <BlurImage
-          className="h-12 w-12 rounded-md border-2 border-warm-grey-2/20"
-          src={props.companySrc}
           alt={props.company}
-          width={48}
+          className="h-12 w-12 rounded-md border-2 border-warm-grey-2/20"
           height={48}
+          src={props.companySrc}
+          width={48}
         />
         <div className="flex flex-col">
           <p className="font-semibold text-warm-white">{props.author}</p>
@@ -241,7 +242,7 @@ const components = {
     <div className="my-8 rounded-xl border border-warm-grey-2/20 bg-warm-grey-2/10 p-6 backdrop-blur-sm">
       <div className="mb-4 flex items-center gap-3">
         <IconListCheck className="h-5 w-5 text-warm-white/60" />
-        <h4 className="font-display text-lg font-semibold text-warm-white">
+        <h4 className="font-display font-semibold text-lg text-warm-white">
           Forutsetninger
         </h4>
       </div>
@@ -251,12 +252,14 @@ const components = {
   CopyBox,
   GithubRepo: (props: { url: string }) => (
     <div className="not-prose my-6 rounded-xl border border-warm-grey-2/20 bg-warm-grey-2/10 p-4">
-      <p className="text-sm text-warm-white/70">Explore the project on GitHub</p>
+      <p className="text-sm text-warm-white/70">
+        Explore the project on GitHub
+      </p>
       <Link
+        className="mt-2 inline-flex items-center font-semibold text-sm text-warm-white underline-offset-4 hover:underline"
         href={props.url}
-        target="_blank"
         rel="noopener noreferrer"
-        className="mt-2 inline-flex items-center text-sm font-semibold text-warm-white underline-offset-4 hover:underline"
+        target="_blank"
       >
         {props.url}
       </Link>
@@ -266,8 +269,8 @@ const components = {
     <div className="grid gap-2 rounded-xl border border-warm-grey-2/20 bg-warm-grey-2/10 p-4">
       {(props.articles || POPULAR_ARTICLES).map((slug) => (
         <HelpArticleLink
-          key={slug}
           article={allHelpPosts.find((post) => post.slug === slug)!}
+          key={slug}
         />
       ))}
     </div>
@@ -278,10 +281,10 @@ const components = {
         Embedded tweets are currently unavailable.
       </p>
       <Link
+        className="mt-2 inline-flex items-center font-semibold text-sm text-warm-white underline-offset-4 hover:underline"
         href={`https://twitter.com/i/web/status/${props.id}`}
-        target="_blank"
         rel="noopener noreferrer"
-        className="mt-2 inline-flex items-center text-sm font-semibold text-warm-white underline-offset-4 hover:underline"
+        target="_blank"
       >
         View on X ↗
       </Link>
@@ -291,11 +294,11 @@ const components = {
     <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
       {HELP_CATEGORIES.map((category) => (
         <CategoryCard
-          key={category.slug}
-          href={`/help/category/${category.slug}`}
-          name={category.title}
           description={category.description}
+          href={`/help/category/${category.slug}`}
           icon={category.icon}
+          key={category.slug}
+          name={category.title}
           pattern={{
             y: 16,
             squares: [
@@ -316,16 +319,16 @@ const components = {
         .map((post: Record<string, unknown>) => (
           <li key={post.slug}>
             <Link
+              className="group flex items-center justify-between rounded-lg px-2 py-3 transition-colors hover:bg-warm-grey-2/20 active:bg-warm-grey-2/30 sm:px-4"
               href={`/${post.type === "BlogPost" ? "blog" : "changelog"}/${
                 post.slug
               }`}
-              className="group flex items-center justify-between rounded-lg px-2 py-3 transition-colors hover:bg-warm-grey-2/20 active:bg-warm-grey-2/30 sm:px-4"
             >
               <div>
-                <p className="text-xs font-medium text-warm-white/60 group-hover:text-warm-white/80">
+                <p className="font-medium text-warm-white/60 text-xs group-hover:text-warm-white/80">
                   {formatDate(post.publishedAt)}
                 </p>
-                <h3 className="my-px text-base font-medium text-warm-white">
+                <h3 className="my-px font-medium text-base text-warm-white">
                   {post.title}
                 </h3>
                 <p className="line-clamp-1 text-sm text-warm-white/80 group-hover:text-warm-white">
@@ -354,41 +357,41 @@ const components = {
   ),
   Stepper: (props: {
     items: {
-      title: string
-      content: React.ReactNode
+      title: string;
+      content: React.ReactNode;
       image?: {
-        src: string
-        alt: string
-        width?: number
-        height?: number
-      }
-    }[]
+        src: string;
+        alt: string;
+        width?: number;
+        height?: number;
+      };
+    }[];
   }) => {
     const MDXImage = (props: React.ImgHTMLAttributes<HTMLImageElement>) => {
-      return <ZoomImage {...props} />
-    }
+      return <ZoomImage {...props} />;
+    };
 
     return (
       <div className="my-8 flex flex-col space-y-12">
         {props.items.map((item, idx) => (
-          <div key={idx} className="flex gap-6">
+          <div className="flex gap-6" key={idx}>
             <div className="flex-none">
-              <div className="flex h-8 w-8 items-center justify-center rounded-full border border-warm-grey-2/20 bg-warm-grey-2/10 text-lg font-semibold text-warm-white">
+              <div className="flex h-8 w-8 items-center justify-center rounded-full border border-warm-grey-2/20 bg-warm-grey-2/10 font-semibold text-lg text-warm-white">
                 {idx + 1}
               </div>
             </div>
             <div className="flex-1 space-y-4">
-              <h3 className="text-xl font-semibold text-warm-white">
+              <h3 className="font-semibold text-warm-white text-xl">
                 {item.title}
               </h3>
               <div className="text-base text-warm-white/80">{item.content}</div>
               {item.image && (
                 <div className="mt-4 overflow-hidden rounded-lg">
                   <MDXImage
-                    src={item.image.src}
                     alt={item.image.alt}
-                    width={item.image.width || 800}
                     height={item.image.height || 400}
+                    src={item.image.src}
+                    width={item.image.width || 800}
                   />
                 </div>
               )}
@@ -396,30 +399,30 @@ const components = {
           </div>
         ))}
       </div>
-    )
+    );
   },
   Example: (props: {
-    title?: string
+    title?: string;
     steps: {
-      label: string
-      value: string | number
-      calculation?: string
-      isResult?: boolean
-    }[]
+      label: string;
+      value: string | number;
+      calculation?: string;
+      isResult?: boolean;
+    }[];
   }) => (
     <div className="my-8 rounded-xl border border-warm-grey-2/20 bg-warm-grey-2/10 p-6 backdrop-blur-sm">
       {props.title && (
-        <h4 className="font-display mb-4 text-lg font-semibold text-warm-white">
+        <h4 className="mb-4 font-display font-semibold text-lg text-warm-white">
           {props.title}
         </h4>
       )}
       <div className="flex flex-col space-y-3">
         {props.steps.map((step, idx) => (
           <div
-            key={idx}
             className={cn("flex flex-col space-y-1", {
-              "mt-4 border-t border-warm-grey-2/20 pt-4": step.isResult,
+              "mt-4 border-warm-grey-2/20 border-t pt-4": step.isResult,
             })}
+            key={idx}
           >
             <div className="flex items-baseline justify-between">
               <span className="text-warm-white/80">{step.label}</span>
@@ -428,7 +431,7 @@ const components = {
                   "font-mono text-lg",
                   step.isResult
                     ? "font-semibold text-warm-white"
-                    : "text-warm-white/80",
+                    : "text-warm-white/80"
                 )}
               >
                 {typeof step.value === "number"
@@ -447,39 +450,39 @@ const components = {
     </div>
   ),
   Summary: (props: {
-    title?: string
+    title?: string;
     points: {
-      title: string
-      description?: string
-      iconName?: string
-    }[]
+      title: string;
+      description?: string;
+      iconName?: string;
+    }[];
   }) => {
     const iconMap: { [key: string]: React.ReactNode } = {
       barChart: <IconChartBar className="h-5 w-5 text-warm-white/60" />,
       scales: <IconScale className="h-5 w-5 text-warm-white/60" />,
       lineChart: <IconChartLine className="h-5 w-5 text-warm-white/60" />,
       lightbulb: <IconBulb className="h-5 w-5 text-warm-white/60" />,
-    }
+    };
 
     return (
       <div className="my-8 rounded-xl border border-warm-grey-2/20 bg-warm-grey-2/10 p-6 backdrop-blur-sm">
         {props.title && (
-          <h4 className="font-display mb-6 text-xl font-semibold text-warm-white">
+          <h4 className="mb-6 font-display font-semibold text-warm-white text-xl">
             {props.title}
           </h4>
         )}
         <div className="grid gap-6 sm:grid-cols-2">
           {props.points.map((point, idx) => (
             <div
-              key={idx}
               className="flex flex-col space-y-2 rounded-lg border border-warm-grey-2/20 bg-warm-grey-2/5 p-4 backdrop-blur-sm"
+              key={idx}
             >
               <div className="flex items-center gap-3">
                 {point.iconName && iconMap[point.iconName]}
                 <h5 className="font-medium text-warm-white">{point.title}</h5>
               </div>
               {point.description && (
-                <p className="text-sm leading-relaxed text-warm-white/70">
+                <p className="text-sm text-warm-white/70 leading-relaxed">
                   {point.description}
                 </p>
               )}
@@ -487,21 +490,21 @@ const components = {
           ))}
         </div>
       </div>
-    )
+    );
   },
   CTA: (props: {
-    badge?: string
-    title: string
-    description: string
+    badge?: string;
+    title: string;
+    description: string;
     primaryAction?: {
-      label: string
-      href: string
-    }
+      label: string;
+      href: string;
+    };
     secondaryAction?: {
-      label: string
-      href: string
-    }
-    size?: "default" | "large"
+      label: string;
+      href: string;
+    };
+    size?: "default" | "large";
   }) => <AnimatedCTA {...props} />,
   DcfChart: (props: Record<string, unknown>) => (
     <div className="">
@@ -514,38 +517,40 @@ const components = {
   StackBlitz,
   Tabs,
   CodeTabs,
-}
+};
 
 interface MDXProps {
-  code: string
-  images?: { alt: string; src: string; blurDataURL: string }[]
-  className?: string
+  className?: string;
+  code: string;
+  images?: { alt: string; src: string; blurDataURL: string }[];
 }
 
 export function MDX({ code, images, className }: MDXProps) {
   const MDXImage = (props: React.ImgHTMLAttributes<HTMLImageElement>) => {
-    if (!images) return null
+    if (!images) {
+      return null;
+    }
     const blurDataURL = images.find(
-      (image) => image.src === props.src,
-    )?.blurDataURL
+      (image) => image.src === props.src
+    )?.blurDataURL;
 
-    return <ZoomImage {...props} blurDataURL={blurDataURL} />
-  }
+    return <ZoomImage {...props} blurDataURL={blurDataURL} />;
+  };
 
   return (
     <article
-      data-mdx-container
       className={cn(
         "prose max-w-none transition-all",
-        "prose-headings:relative prose-headings:scroll-mt-20 prose-headings:font-display prose-headings:font-bold prose-headings:text-warm-white",
-        "prose-p:text-warm-white/80 prose-p:leading-relaxed prose-p:my-4",
+        "prose-headings:relative prose-headings:scroll-mt-20 prose-headings:font-bold prose-headings:font-display prose-headings:text-warm-white",
+        "prose-p:my-4 prose-p:text-warm-white/80 prose-p:leading-relaxed",
         "prose-a:text-warm-white/80 prose-a:underline prose-a:underline-offset-4 hover:prose-a:text-warm-white",
-        "prose-code:text-warm-white prose-code:bg-warm-grey-2/10 prose-code:px-2 prose-code:py-1",
-        "prose-li:text-warm-white/80 prose-li:leading-relaxed prose-li:mb-2",
+        "prose-code:bg-warm-grey-2/10 prose-code:px-2 prose-code:py-1 prose-code:text-warm-white",
+        "prose-li:mb-2 prose-li:text-warm-white/80 prose-li:leading-relaxed",
         "prose-ul:my-8 prose-ul:space-y-6",
         "prose-ol:my-4 prose-ol:space-y-2",
-        className,
+        className
       )}
+      data-mdx-container
     >
       <MDXContent
         code={code}
@@ -555,5 +560,5 @@ export function MDX({ code, images, className }: MDXProps) {
         }}
       />
     </article>
-  )
+  );
 }

@@ -1,12 +1,12 @@
-import { createAuthClient } from "better-auth/react";
+import { polarClient } from "@polar-sh/better-auth";
 import {
-  lastLoginMethodClient,
   adminClient,
+  inferAdditionalFields,
+  lastLoginMethodClient,
   magicLinkClient,
   usernameClient,
-  inferAdditionalFields,
 } from "better-auth/client/plugins";
-import { polarClient } from "@polar-sh/better-auth";
+import { createAuthClient } from "better-auth/react";
 import type { auth } from "./auth";
 
 // Check if billing is enabled (client-side)

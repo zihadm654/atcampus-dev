@@ -1,11 +1,13 @@
 "use client";
 
-import { useState } from "react";
-import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { toast } from "sonner";
 import { IconUserPlus } from "@tabler/icons-react";
 import { Loader2 } from "lucide-react";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { toast } from "sonner";
+import { z } from "zod";
+import { inviteMember } from "@/app/actions/workspace-invitations";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -22,6 +24,7 @@ import {
   FieldGroup,
   FieldLabel,
 } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -29,11 +32,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Input } from "@/components/ui/input";
-import { inviteMember } from "@/app/actions/workspace-invitations";
-import type { InviteMemberInput } from "@/lib/validations/workspace";
 import type { WorkspaceRole } from "@/types/workspace";
-import { z } from "zod";
 
 // Form-specific schema with explicit role field
 const inviteFormSchema = z.object({
@@ -43,11 +42,14 @@ const inviteFormSchema = z.object({
 type InviteFormInput = z.infer<typeof inviteFormSchema>;
 
 interface MemberInviteDialogProps {
-  workspaceId: string;
   onInviteSent?: () => void;
+  workspaceId: string;
 }
 
-export function MemberInviteDialog({ workspaceId, onInviteSent }: MemberInviteDialogProps) {
+export function MemberInviteDialog({
+  workspaceId,
+  onInviteSent,
+}: MemberInviteDialogProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [selectedRole, setSelectedRole] = useState<WorkspaceRole>("MEMBER");
@@ -86,7 +88,7 @@ export function MemberInviteDialog({ workspaceId, onInviteSent }: MemberInviteDi
   }
 
   return (
-    <Dialog open={isOpen} onOpenChange={setIsOpen}>
+    <Dialog onOpenChange={setIsOpen} open={isOpen}>
       <DialogTrigger asChild>
         <Button>
           <IconUserPlus className="mr-2 h-4 w-4" />
@@ -107,10 +109,10 @@ export function MemberInviteDialog({ workspaceId, onInviteSent }: MemberInviteDi
             <Field>
               <FieldLabel htmlFor="invite-email">Email Address</FieldLabel>
               <Input
-                id="invite-email"
-                type="email"
-                placeholder="colleague@example.com"
                 disabled={isLoading}
+                id="invite-email"
+                placeholder="colleague@example.com"
+                type="email"
                 {...form.register("email")}
               />
               <FieldDescription>
@@ -123,17 +125,25 @@ export function MemberInviteDialog({ workspaceId, onInviteSent }: MemberInviteDi
             <Field>
               <FieldLabel htmlFor="invite-role">Role</FieldLabel>
               <Select
-                value={selectedRole}
-                onValueChange={(value) => setSelectedRole(value as WorkspaceRole)}
                 disabled={isLoading}
+                onValueChange={(value) =>
+                  setSelectedRole(value as WorkspaceRole)
+                }
+                value={selectedRole}
               >
                 <SelectTrigger id="invite-role">
                   <SelectValue placeholder="Select a role" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="VIEWER">Viewer - Read-only access</SelectItem>
-                  <SelectItem value="MEMBER">Member - Standard access</SelectItem>
-                  <SelectItem value="ADMIN">Admin - Can manage members and settings</SelectItem>
+                  <SelectItem value="VIEWER">
+                    Viewer - Read-only access
+                  </SelectItem>
+                  <SelectItem value="MEMBER">
+                    Member - Standard access
+                  </SelectItem>
+                  <SelectItem value="ADMIN">
+                    Admin - Can manage members and settings
+                  </SelectItem>
                   <SelectItem value="OWNER">Owner - Full control</SelectItem>
                 </SelectContent>
               </Select>
@@ -144,17 +154,19 @@ export function MemberInviteDialog({ workspaceId, onInviteSent }: MemberInviteDi
 
             {/* Action Buttons */}
             <Field orientation="horizontal">
-              <div className="flex justify-end gap-3 w-full">
+              <div className="flex w-full justify-end gap-3">
                 <Button
+                  disabled={isLoading}
+                  onClick={() => setIsOpen(false)}
                   type="button"
                   variant="outline"
-                  onClick={() => setIsOpen(false)}
-                  disabled={isLoading}
                 >
                   Cancel
                 </Button>
-                <Button type="submit" disabled={isLoading}>
-                  {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                <Button disabled={isLoading} type="submit">
+                  {isLoading && (
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  )}
                   Send Invitation
                 </Button>
               </div>

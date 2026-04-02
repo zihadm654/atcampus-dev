@@ -11,14 +11,15 @@ export default function SearchButton() {
   return (
     <>
       <button
-        onClick={() => setShowCMDK(true)}
         className="group relative flex focus:outline-none"
+        onClick={() => setShowCMDK(true)}
+        type="button"
       >
-        <IconSearch className="text-muted-foreground absolute inset-y-0 left-4 z-10 my-auto h-4 w-4" />
-        <div className="border-border bg-background text-muted-foreground group-active:bg-muted w-full rounded-xl border p-3 pl-12 text-left transition-colors">
+        <IconSearch className="absolute inset-y-0 left-4 z-10 my-auto h-4 w-4 text-muted-foreground" />
+        <div className="w-full rounded-xl border border-border bg-background p-3 pl-12 text-left text-muted-foreground transition-colors group-active:bg-muted">
           Search articles...
         </div>
-        <span className="text-muted-foreground absolute inset-y-0 right-4 my-auto h-5 text-sm">
+        <span className="absolute inset-y-0 right-4 my-auto h-5 text-muted-foreground text-sm">
           ⌘K
         </span>
       </button>

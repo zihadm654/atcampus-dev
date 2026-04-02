@@ -1,11 +1,13 @@
 "use client";
 
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Loader2 } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { Loader2 } from "lucide-react";
+import { updateUserProfile } from "@/app/actions/user-settings";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -22,11 +24,9 @@ import {
   FieldLabel,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { updateUserProfile } from "@/app/actions/user-settings";
 import {
-  updateProfileSchema,
   type UpdateProfileInput,
+  updateProfileSchema,
 } from "@/lib/validations/user-settings";
 
 interface ProfileTabProps {
@@ -94,14 +94,17 @@ export function ProfileTab({ user }: ProfileTabProps) {
         {/* Avatar Display */}
         <div className="flex items-center gap-4">
           <Avatar className="h-20 w-20">
-            <AvatarImage src={user.image || undefined} alt={user.name || "User"} />
+            <AvatarImage
+              alt={user.name || "User"}
+              src={user.image || undefined}
+            />
             <AvatarFallback className="text-lg">
               {getInitials(user.name, user.email)}
             </AvatarFallback>
           </Avatar>
           <div>
-            <p className="text-sm font-medium">Profile Picture</p>
-            <p className="text-sm text-muted-foreground">
+            <p className="font-medium text-sm">Profile Picture</p>
+            <p className="text-muted-foreground text-sm">
               Your avatar is provided by your Google account
             </p>
           </div>
@@ -114,9 +117,9 @@ export function ProfileTab({ user }: ProfileTabProps) {
             <Field>
               <FieldLabel htmlFor="profile-name">Name</FieldLabel>
               <Input
+                disabled={isLoading}
                 id="profile-name"
                 placeholder="Enter your name"
-                disabled={isLoading}
                 {...form.register("name")}
               />
               <FieldDescription>
@@ -130,10 +133,10 @@ export function ProfileTab({ user }: ProfileTabProps) {
             <Field>
               <FieldLabel htmlFor="profile-email">Email</FieldLabel>
               <Input
+                className="bg-muted"
+                disabled
                 id="profile-email"
                 value={user.email}
-                disabled
-                className="bg-muted"
               />
               <FieldDescription>
                 Your email address cannot be changed.
@@ -144,9 +147,9 @@ export function ProfileTab({ user }: ProfileTabProps) {
             <Field>
               <FieldLabel htmlFor="profile-phone">Phone</FieldLabel>
               <Input
+                disabled={isLoading}
                 id="profile-phone"
                 placeholder="Enter your phone number"
-                disabled={isLoading}
                 {...form.register("phone")}
               />
               <FieldDescription>
@@ -157,7 +160,7 @@ export function ProfileTab({ user }: ProfileTabProps) {
 
             {/* Submit Button */}
             <Field orientation="horizontal">
-              <Button type="submit" disabled={isLoading}>
+              <Button disabled={isLoading} type="submit">
                 {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Save Changes
               </Button>

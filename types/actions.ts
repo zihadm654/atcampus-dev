@@ -28,6 +28,6 @@ export interface PaginationParams {
  */
 export interface PaginatedResponse<T> {
   items: T[];
-  total: number;
   pageCount: number;
+  total: number;
 }

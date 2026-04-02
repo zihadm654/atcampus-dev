@@ -1,33 +1,33 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import {
+  IconCheck,
+  IconFolder,
+  IconInnerShadowTop,
+  IconRocket,
+} from "@tabler/icons-react";
+import confetti from "canvas-confetti";
+import Image from "next/image";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { toast } from "sonner";
+import { completeOnboarding } from "@/app/actions/onboarding";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { completeOnboarding } from "@/app/actions/onboarding";
-import { toast } from "sonner";
-import {
-  IconInnerShadowTop,
-  IconFolder,
-  IconCheck,
-  IconRocket,
-} from "@tabler/icons-react";
-import Link from "next/link";
-import Image from "next/image";
-import confetti from "canvas-confetti";
 import { siteConfig } from "@/lib/config";
 
 interface OnboardingFlowProps {
-  userName: string | null;
   userEmail: string;
+  userName: string | null;
 }
 
 const roles = [
-  { value: "founder", label: "Founder" },
-  { value: "developer", label: "Developer" },
-  { value: "designer", label: "Designer" },
-  { value: "marketer", label: "Marketer" },
+  { value: "user", label: "User" },
+  { value: "institution", label: "Institution" },
+  { value: "organization", label: "Company" },
+  { value: "professor", label: "Professor" },
 ];
 
 const useCases = [
@@ -56,7 +56,8 @@ export function OnboardingFlow({ userName, userEmail }: OnboardingFlowProps) {
   const [discoverySource, setDiscoverySource] = useState("");
   const [workspaceName, setWorkspaceName] = useState("");
   const [businessName, setBusinessName] = useState("");
-  const [isBusinessNameCustomized, setIsBusinessNameCustomized] = useState(false);
+  const [isBusinessNameCustomized, setIsBusinessNameCustomized] =
+    useState(false);
   const [businessPhone, setBusinessPhone] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
@@ -135,9 +136,9 @@ export function OnboardingFlow({ userName, userEmail }: OnboardingFlowProps) {
   return (
     <div className="container relative h-screen flex-col items-center justify-center md:grid lg:max-w-none lg:grid-cols-2 lg:px-0">
       {/* Left Side - Branding */}
-      <div className="relative hidden h-full flex-col bg-muted p-10 text-white dark:border-r lg:flex">
+      <div className="relative hidden h-full flex-col bg-muted p-10 text-white lg:flex dark:border-r">
         <div className="absolute inset-0 bg-zinc-900" />
-        <div className="relative z-20 flex items-center text-lg font-medium">
+        <div className="relative z-20 flex items-center font-medium text-lg">
           <IconInnerShadowTop className="mr-2 h-6 w-6" />
           {siteConfig.name}
         </div>
@@ -161,19 +162,19 @@ export function OnboardingFlow({ userName, userEmail }: OnboardingFlowProps) {
               <div className="flex flex-col items-center space-y-4">
                 <div className="relative">
                   <Image
-                    src="https://pbs.twimg.com/profile_images/1706595242009387008/_mNR89Xa_400x400.jpg"
                     alt="Codehagen"
-                    width={96}
-                    height={96}
                     className="rounded-full border-4 border-primary/20 shadow-lg"
+                    height={96}
                     priority
+                    src="https://pbs.twimg.com/profile_images/1706595242009387008/_mNR89Xa_400x400.jpg"
+                    width={96}
                   />
                 </div>
                 <div className="flex flex-col space-y-2 text-center">
-                  <h1 className="text-2xl font-semibold tracking-tight">
+                  <h1 className="font-semibold text-2xl tracking-tight">
                     Nice to meet you! ✌️
                   </h1>
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-muted-foreground text-sm">
                     I&apos;m {siteConfig.name}, the founder of {siteConfig.name}
                     . <br /> To start, why don&apos;t you introduce yourself :)
                   </p>
@@ -186,10 +187,10 @@ export function OnboardingFlow({ userName, userEmail }: OnboardingFlowProps) {
                     <Label htmlFor="firstName">First name *</Label>
                     <Input
                       id="firstName"
+                      onChange={(e) => setFirstName(e.target.value)}
                       placeholder="Your name"
                       required
                       value={firstName}
-                      onChange={(e) => setFirstName(e.target.value)}
                     />
                   </div>
 
@@ -198,14 +199,14 @@ export function OnboardingFlow({ userName, userEmail }: OnboardingFlowProps) {
                     <div className="grid grid-cols-2 gap-3">
                       {roles.map((roleOption) => (
                         <button
-                          key={roleOption.value}
-                          onClick={() => setRole(roleOption.value)}
-                          type="button"
-                          className={`p-4 text-left border-2 rounded-lg transition-all ${
+                          className={`rounded-lg border-2 p-4 text-left transition-all ${
                             role === roleOption.value
                               ? "border-primary bg-primary/5"
                               : "border-border hover:border-primary/50"
                           }`}
+                          key={roleOption.value}
+                          onClick={() => setRole(roleOption.value)}
+                          type="button"
                         >
                           <span className="font-medium">
                             {roleOption.label}
@@ -216,9 +217,9 @@ export function OnboardingFlow({ userName, userEmail }: OnboardingFlowProps) {
                   </div>
 
                   <Button
-                    onClick={() => setCurrentStep(2)}
-                    disabled={!firstName.trim() || !role}
                     className="w-full"
+                    disabled={!(firstName.trim() && role)}
+                    onClick={() => setCurrentStep(2)}
                     size="lg"
                   >
                     Continue
@@ -226,13 +227,13 @@ export function OnboardingFlow({ userName, userEmail }: OnboardingFlowProps) {
                 </div>
               </div>
 
-              <p className="px-8 text-center text-sm text-muted-foreground">
+              <p className="px-8 text-center text-muted-foreground text-sm">
                 Need help? Message us{" "}
                 <a
-                  href="https://x.com/codehagen"
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="underline underline-offset-4 hover:text-primary"
+                  href="https://x.com/codehagen"
+                  rel="noopener noreferrer"
+                  target="_blank"
                 >
                   x.com/codehagen
                 </a>
@@ -244,10 +245,10 @@ export function OnboardingFlow({ userName, userEmail }: OnboardingFlowProps) {
           {currentStep === 2 && (
             <>
               <div className="flex flex-col space-y-2 text-center">
-                <h1 className="text-2xl font-semibold tracking-tight">
+                <h1 className="font-semibold text-2xl tracking-tight">
                   Tell us about your project
                 </h1>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-muted-foreground text-sm">
                   Help us understand what you're building with {siteConfig.name}
                 </p>
               </div>
@@ -259,14 +260,14 @@ export function OnboardingFlow({ userName, userEmail }: OnboardingFlowProps) {
                     <div className="grid grid-cols-2 gap-3">
                       {useCases.map((useCaseOption) => (
                         <button
-                          key={useCaseOption.value}
-                          onClick={() => setUseCase(useCaseOption.value)}
-                          type="button"
-                          className={`p-4 text-left border-2 rounded-lg transition-all ${
+                          className={`rounded-lg border-2 p-4 text-left transition-all ${
                             useCase === useCaseOption.value
                               ? "border-primary bg-primary/5"
                               : "border-border hover:border-primary/50"
                           }`}
+                          key={useCaseOption.value}
+                          onClick={() => setUseCase(useCaseOption.value)}
+                          type="button"
                         >
                           <span className="font-medium text-sm">
                             {useCaseOption.label}
@@ -281,14 +282,14 @@ export function OnboardingFlow({ userName, userEmail }: OnboardingFlowProps) {
                     <div className="grid grid-cols-2 gap-3">
                       {discoverySources.map((source) => (
                         <button
-                          key={source.value}
-                          onClick={() => setDiscoverySource(source.value)}
-                          type="button"
-                          className={`p-4 text-left border-2 rounded-lg transition-all ${
+                          className={`rounded-lg border-2 p-4 text-left transition-all ${
                             discoverySource === source.value
                               ? "border-primary bg-primary/5"
                               : "border-border hover:border-primary/50"
                           }`}
+                          key={source.value}
+                          onClick={() => setDiscoverySource(source.value)}
+                          type="button"
                         >
                           <span className="font-medium text-sm">
                             {source.label}
@@ -300,16 +301,16 @@ export function OnboardingFlow({ userName, userEmail }: OnboardingFlowProps) {
 
                   <div className="flex gap-3">
                     <Button
-                      variant="outline"
-                      onClick={() => setCurrentStep(1)}
                       className="flex-1"
+                      onClick={() => setCurrentStep(1)}
+                      variant="outline"
                     >
                       Back
                     </Button>
                     <Button
-                      onClick={() => setCurrentStep(3)}
-                      disabled={!useCase || !discoverySource}
                       className="flex-1"
+                      disabled={!(useCase && discoverySource)}
+                      onClick={() => setCurrentStep(3)}
                     >
                       Continue
                     </Button>
@@ -317,13 +318,13 @@ export function OnboardingFlow({ userName, userEmail }: OnboardingFlowProps) {
                 </div>
               </div>
 
-              <p className="px-8 text-center text-sm text-muted-foreground">
+              <p className="px-8 text-center text-muted-foreground text-sm">
                 Need help? Message us{" "}
                 <a
-                  href={siteConfig.links.twitter}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="underline underline-offset-4 hover:text-primary"
+                  href={siteConfig.links.twitter}
+                  rel="noopener noreferrer"
+                  target="_blank"
                 >
                   {siteConfig.links.twitter.replace("https://", "")}
                 </a>
@@ -335,10 +336,10 @@ export function OnboardingFlow({ userName, userEmail }: OnboardingFlowProps) {
           {currentStep === 3 && (
             <>
               <div className="flex flex-col space-y-2 text-center">
-                <h1 className="text-2xl font-semibold tracking-tight">
+                <h1 className="font-semibold text-2xl tracking-tight">
                   Create your workspace
                 </h1>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-muted-foreground text-sm">
                   A workspace is where you&apos;ll organize your projects and
                   collaborate with others
                 </p>
@@ -349,10 +350,11 @@ export function OnboardingFlow({ userName, userEmail }: OnboardingFlowProps) {
                   <div className="grid gap-2">
                     <Label htmlFor="workspaceName">Workspace Name *</Label>
                     <div className="relative">
-                      <IconFolder className="absolute left-3 top-3 h-5 w-5 text-muted-foreground" />
+                      <IconFolder className="absolute top-3 left-3 h-5 w-5 text-muted-foreground" />
                       <Input
+                        className="pl-10"
+                        disabled={isLoading}
                         id="workspaceName"
-                        value={workspaceName}
                         onChange={(e) => {
                           const newName = e.target.value;
                           setWorkspaceName(newName);
@@ -362,14 +364,13 @@ export function OnboardingFlow({ userName, userEmail }: OnboardingFlowProps) {
                           }
                         }}
                         placeholder="My Awesome Workspace"
-                        className="pl-10"
-                        disabled={isLoading}
+                        value={workspaceName}
                       />
                     </div>
                     {slug && (
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-muted-foreground text-sm">
                         Workspace URL:{" "}
-                        <code className="text-xs bg-secondary px-1 py-0.5 rounded">
+                        <code className="rounded bg-secondary px-1 py-0.5 text-xs">
                           {slug}
                         </code>
                       </p>
@@ -381,16 +382,16 @@ export function OnboardingFlow({ userName, userEmail }: OnboardingFlowProps) {
                       Company Name (Optional)
                     </Label>
                     <Input
+                      disabled={isLoading}
                       id="businessName"
-                      value={businessName}
                       onChange={(e) => {
                         setBusinessName(e.target.value);
                         setIsBusinessNameCustomized(true);
                       }}
                       placeholder="Acme Inc."
-                      disabled={isLoading}
+                      value={businessName}
                     />
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-muted-foreground text-xs">
                       Your company or organization name
                     </p>
                   </div>
@@ -400,25 +401,25 @@ export function OnboardingFlow({ userName, userEmail }: OnboardingFlowProps) {
                       Phone Number (Optional)
                     </Label>
                     <Input
+                      disabled={isLoading}
                       id="businessPhone"
-                      type="tel"
-                      value={businessPhone}
                       onChange={(e) => setBusinessPhone(e.target.value)}
                       placeholder="+1 (555) 123-4567"
-                      disabled={isLoading}
+                      type="tel"
+                      value={businessPhone}
                     />
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-muted-foreground text-xs">
                       Your contact number • Email: {userEmail}
                     </p>
                   </div>
 
-                  {error && <p className="text-sm text-destructive">{error}</p>}
+                  {error && <p className="text-destructive text-sm">{error}</p>}
 
-                  <div className="bg-secondary/50 p-4 rounded-lg space-y-2">
+                  <div className="space-y-2 rounded-lg bg-secondary/50 p-4">
                     <h4 className="font-medium text-sm">
                       What&apos;s a workspace?
                     </h4>
-                    <ul className="text-sm text-muted-foreground space-y-1">
+                    <ul className="space-y-1 text-muted-foreground text-sm">
                       <li>• Your central hub for managing projects</li>
                       <li>• Invite team members and collaborate</li>
                       <li>• Create multiple workspaces for different teams</li>
@@ -427,17 +428,17 @@ export function OnboardingFlow({ userName, userEmail }: OnboardingFlowProps) {
 
                   <div className="flex gap-3">
                     <Button
-                      variant="outline"
-                      onClick={() => setCurrentStep(2)}
-                      disabled={isLoading}
                       className="flex-1"
+                      disabled={isLoading}
+                      onClick={() => setCurrentStep(2)}
+                      variant="outline"
                     >
                       Back
                     </Button>
                     <Button
-                      onClick={handleWorkspaceCreation}
-                      disabled={!workspaceName.trim() || isLoading}
                       className="flex-1"
+                      disabled={!workspaceName.trim() || isLoading}
+                      onClick={handleWorkspaceCreation}
                     >
                       {isLoading ? "Creating..." : "Create Workspace"}
                     </Button>
@@ -445,13 +446,13 @@ export function OnboardingFlow({ userName, userEmail }: OnboardingFlowProps) {
                 </div>
               </div>
 
-              <p className="px-8 text-center text-sm text-muted-foreground">
+              <p className="px-8 text-center text-muted-foreground text-sm">
                 Need help? Message us{" "}
                 <a
-                  href={siteConfig.links.twitter}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="underline underline-offset-4 hover:text-primary"
+                  href={siteConfig.links.twitter}
+                  rel="noopener noreferrer"
+                  target="_blank"
                 >
                   {siteConfig.links.twitter.replace("https://", "")}
                 </a>
@@ -463,10 +464,10 @@ export function OnboardingFlow({ userName, userEmail }: OnboardingFlowProps) {
           {currentStep === 4 && (
             <>
               <div className="flex flex-col space-y-2 text-center">
-                <h1 className="text-2xl font-semibold tracking-tight">
+                <h1 className="font-semibold text-2xl tracking-tight">
                   You&apos;re all set! 🎉
                 </h1>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-muted-foreground text-sm">
                   Your workspace has been created and you&apos;re ready to start
                   building
                 </p>
@@ -475,37 +476,37 @@ export function OnboardingFlow({ userName, userEmail }: OnboardingFlowProps) {
               <div className="grid gap-6">
                 <div className="flex items-center justify-center p-6">
                   <div className="relative">
-                    <div className="h-20 w-20 rounded-full bg-primary/10 flex items-center justify-center">
+                    <div className="flex h-20 w-20 items-center justify-center rounded-full bg-primary/10">
                       <IconCheck className="h-10 w-10 text-primary" />
                     </div>
                   </div>
                 </div>
 
-                <div className="bg-secondary/50 p-4 rounded-lg">
-                  <div className="flex items-center gap-3 mb-2">
+                <div className="rounded-lg bg-secondary/50 p-4">
+                  <div className="mb-2 flex items-center gap-3">
                     <IconFolder className="h-5 w-5 text-primary" />
                     <h3 className="font-medium">Workspace Created</h3>
                   </div>
-                  <p className="text-sm text-muted-foreground ml-8">
+                  <p className="ml-8 text-muted-foreground text-sm">
                     {workspaceName}
                   </p>
                 </div>
 
-                <Button asChild size="lg" className="w-full">
+                <Button asChild className="w-full" size="lg">
                   <Link href="/dashboard">
-                    <IconRocket className="h-4 w-4 mr-2" />
+                    <IconRocket className="mr-2 h-4 w-4" />
                     Go to Dashboard
                   </Link>
                 </Button>
               </div>
 
-              <p className="px-8 text-center text-sm text-muted-foreground">
+              <p className="px-8 text-center text-muted-foreground text-sm">
                 Need help? Message us{" "}
                 <a
-                  href="https://x.com/codehagen"
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="underline underline-offset-4 hover:text-primary"
+                  href="https://x.com/codehagen"
+                  rel="noopener noreferrer"
+                  target="_blank"
                 >
                   x.com/codehagen
                 </a>

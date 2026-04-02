@@ -56,9 +56,9 @@ export type EmailTemplateData = {
  * Result returned by email template render functions
  */
 export interface EmailTemplateRenderResult {
-  subject: string;
-  previewText: string;
   component: ReactElement;
+  previewText: string;
+  subject: string;
 }
 
 /**
@@ -72,19 +72,19 @@ export interface EmailTemplate<T extends EmailTemplateId> {
  * Email send options
  */
 export interface SendEmailOptions {
-  to: string | string[];
+  bcc?: string | string[];
+  cc?: string | string[];
   from?: string;
   replyTo?: string;
-  cc?: string | string[];
-  bcc?: string | string[];
   tags?: Array<{ name: string; value: string }>;
+  to: string | string[];
 }
 
 /**
  * Email send result
  */
 export interface SendEmailResult {
+  error?: string;
   id: string;
   success: boolean;
-  error?: string;
 }

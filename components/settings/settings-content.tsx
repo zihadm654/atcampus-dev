@@ -1,12 +1,9 @@
 "use client";
 
-import { parseAsStringEnum, useQueryState } from "nuqs";
 import { IconBuilding, IconUsers } from "@tabler/icons-react";
+import { parseAsStringEnum, useQueryState } from "nuqs";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-} from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import {
   Empty,
   EmptyContent,
@@ -15,16 +12,17 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
-import { ProfileTab } from "./profile-tab";
-import { WorkspaceTab } from "./workspace-tab";
-import { MembersTab } from "./members-tab";
-import { AccountTab } from "./account-tab";
-import { UserWorkspaceCreateDialog } from "./user-workspace-create-dialog";
 import type { WorkspaceWithRole } from "@/types/workspace";
+import { AccountTab } from "./account-tab";
+import { MembersTab } from "./members-tab";
+import { ProfileTab } from "./profile-tab";
+import { UserWorkspaceCreateDialog } from "./user-workspace-create-dialog";
+import { WorkspaceTab } from "./workspace-tab";
 
 const SECTION_VALUES = ["profile", "workspace", "members", "account"];
 
 interface SettingsContentProps {
+  isAdmin: boolean;
   user: {
     id: string;
     name: string | null;
@@ -33,10 +31,13 @@ interface SettingsContentProps {
     image: string | null;
   };
   workspace: WorkspaceWithRole | null;
-  isAdmin: boolean;
 }
 
-export function SettingsContent({ user, workspace, isAdmin }: SettingsContentProps) {
+export function SettingsContent({
+  user,
+  workspace,
+  isAdmin,
+}: SettingsContentProps) {
   const [activeSection] = useQueryState(
     "section",
     parseAsStringEnum(SECTION_VALUES as string[])
@@ -61,8 +62,9 @@ export function SettingsContent({ user, workspace, isAdmin }: SettingsContentPro
         />
       )}
 
-      {activeSection === "workspace" && isAdmin && (
-        workspace ? (
+      {activeSection === "workspace" &&
+        isAdmin &&
+        (workspace ? (
           <WorkspaceTab workspace={workspace} />
         ) : (
           <Card>
@@ -85,12 +87,12 @@ export function SettingsContent({ user, workspace, isAdmin }: SettingsContentPro
               </Empty>
             </CardContent>
           </Card>
-        )
-      )}
+        ))}
 
-      {activeSection === "members" && isAdmin && (
-        workspace ? (
-          <MembersTab workspaceId={workspace.id} currentUserId={user.id} />
+      {activeSection === "members" &&
+        isAdmin &&
+        (workspace ? (
+          <MembersTab currentUserId={user.id} workspaceId={workspace.id} />
         ) : (
           <Card>
             <CardContent className="p-6">
@@ -107,8 +109,7 @@ export function SettingsContent({ user, workspace, isAdmin }: SettingsContentPro
               </Empty>
             </CardContent>
           </Card>
-        )
-      )}
+        ))}
 
       {activeSection === "account" && <AccountTab />}
     </div>

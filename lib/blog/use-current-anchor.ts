@@ -5,11 +5,15 @@ export default function useCurrentAnchor() {
 
   useEffect(() => {
     const mdxContainer = document.querySelector("[data-mdx-container]");
-    if (!mdxContainer) return;
+    if (!mdxContainer) {
+      return;
+    }
 
     // Get all h2 elements within the MDX container
     const headings = Array.from(mdxContainer.querySelectorAll("h2"));
-    if (headings.length === 0) return;
+    if (headings.length === 0) {
+      return;
+    }
 
     const getActiveHeading = () => {
       const scrollY = window.scrollY;

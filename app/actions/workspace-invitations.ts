@@ -1,19 +1,19 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import prisma from "@/lib/prisma";
-import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
+import { auth } from "@/lib/auth";
+import prisma from "@/lib/prisma";
+import {
+  type AcceptInvitationInput,
+  acceptInvitationSchema,
+  type CancelInvitationInput,
+  cancelInvitationSchema,
+  type InviteMemberInput,
+  inviteMemberSchema,
+} from "@/lib/validations/workspace";
 import type { ActionResult } from "@/types/actions";
 import type { PendingInvitation } from "@/types/workspace";
-import {
-  inviteMemberSchema,
-  cancelInvitationSchema,
-  acceptInvitationSchema,
-  type InviteMemberInput,
-  type CancelInvitationInput,
-  type AcceptInvitationInput,
-} from "@/lib/validations/workspace";
 import { sendWorkspaceInvitationEmail } from "./email";
 
 /**
@@ -113,7 +113,7 @@ export async function inviteMember(
       select: { name: true, email: true },
     });
 
-    if (!workspace || !inviter) {
+    if (!(workspace && inviter)) {
       return { success: false, error: "Workspace or inviter not found" };
     }
 
@@ -323,7 +323,10 @@ export async function acceptInvitation(
 
     // Check if already accepted
     if (invitation.acceptedAt) {
-      return { success: false, error: "This invitation has already been accepted" };
+      return {
+        success: false,
+        error: "This invitation has already been accepted",
+      };
     }
 
     // Get current user

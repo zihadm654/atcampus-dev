@@ -1,10 +1,10 @@
-import { Resend } from "resend";
 import { render } from "@react-email/components";
+import { Resend } from "resend";
 import { getEmailTemplate } from "@/emails";
 import { siteConfig } from "@/lib/config";
 import type {
-  EmailTemplateId,
   EmailTemplateData,
+  EmailTemplateId,
   SendEmailOptions,
   SendEmailResult,
 } from "./types";
@@ -35,8 +35,7 @@ function getResendClient(): Resend | null {
  * Default sender email address
  * Override with SendEmailOptions.from if needed
  */
-const DEFAULT_FROM_EMAIL =
-  process.env.EMAIL_FROM || siteConfig.email.fromEmail;
+const DEFAULT_FROM_EMAIL = process.env.EMAIL_FROM || siteConfig.email.fromEmail;
 
 /**
  * Send an email using a template
@@ -78,13 +77,13 @@ Subject: ${subject}
 Template: ${templateId}
 -----------------------------------------------------------------
 HTML Content (Preview):
-${html.substring(0, 500)}...
+${html.slice(0, 500)}...
 -----------------------------------------------------------------
 Full HTML content logged above.
 In a real scenario, this would be sent via Resend.
 =================================================================
       `);
-      
+
       // If it's a magic link, try to extract and log the link specifically for easier access
       if (templateId === "magic-link" && (data as any).magicLinkUrl) {
         console.log(`
@@ -174,7 +173,7 @@ To: ${Array.isArray(options.to) ? options.to.join(", ") : options.to}
 Subject: ${subject}
 -----------------------------------------------------------------
 HTML Content (Preview):
-${html.substring(0, 500)}...
+${html.slice(0, 500)}...
 -----------------------------------------------------------------
 Full HTML content logged above.
 In a real scenario, this would be sent via Resend.

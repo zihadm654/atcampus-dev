@@ -1,21 +1,20 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { useState, useEffect } from "react";
-import { authClient } from "@/lib/auth-client";
-import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
-import { cn } from "@/lib/utils";
-import { Spinner } from "@/components/ui/spinner";
 import {
-  IconInnerShadowTop,
-  IconCheck,
   IconAlertCircle,
+  IconCheck,
+  IconInnerShadowTop,
   IconX,
 } from "@tabler/icons-react";
-import { buttonVariants } from "@/components/ui/button";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Spinner } from "@/components/ui/spinner";
+import { authClient } from "@/lib/auth-client";
+import { cn } from "@/lib/utils";
 
 // Password strength validation
 const validatePasswordStrength = (password: string) => {
@@ -56,11 +55,14 @@ export default function ResetPasswordAuth() {
   const tokenError = searchParams.get("error");
 
   const passwordValidation = validatePasswordStrength(newPassword);
-  const passwordsMatch = newPassword === confirmPassword && confirmPassword !== "";
+  const passwordsMatch =
+    newPassword === confirmPassword && confirmPassword !== "";
 
   useEffect(() => {
     if (tokenError === "INVALID_TOKEN") {
-      setError("This password reset link is invalid or has expired. Please request a new one.");
+      setError(
+        "This password reset link is invalid or has expired. Please request a new one."
+      );
     }
   }, [tokenError]);
 
@@ -98,9 +100,14 @@ export default function ResetPasswordAuth() {
 
       if (result.error) {
         if (result.error.message?.includes("token")) {
-          setError("This reset link has expired or is invalid. Please request a new one.");
+          setError(
+            "This reset link has expired or is invalid. Please request a new one."
+          );
         } else {
-          setError(result.error.message || "Failed to reset password. Please try again.");
+          setError(
+            result.error.message ||
+              "Failed to reset password. Please try again."
+          );
         }
         return;
       }
@@ -122,17 +129,17 @@ export default function ResetPasswordAuth() {
     <>
       <div className="container relative hidden h-screen flex-col items-center justify-center md:grid lg:max-w-none lg:grid-cols-2 lg:px-0">
         <Link
-          href="/sign-in"
           className={cn(
             buttonVariants({ variant: "ghost" }),
-            "absolute right-4 top-4 md:right-8 md:top-8"
+            "absolute top-4 right-4 md:top-8 md:right-8"
           )}
+          href="/sign-in"
         >
           Back to Sign In
         </Link>
-        <div className="relative hidden h-full flex-col bg-muted p-10 text-white dark:border-r lg:flex">
+        <div className="relative hidden h-full flex-col bg-muted p-10 text-white lg:flex dark:border-r">
           <div className="absolute inset-0 bg-zinc-900" />
-          <div className="relative z-20 flex items-center text-lg font-medium">
+          <div className="relative z-20 flex items-center font-medium text-lg">
             <IconInnerShadowTop className="mr-2 h-6 w-6" />
             HagenKit
           </div>
@@ -149,10 +156,10 @@ export default function ResetPasswordAuth() {
         <div className="lg:p-8">
           <div className="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[380px]">
             <div className="flex flex-col space-y-2 text-center">
-              <h1 className="text-2xl font-semibold tracking-tight">
+              <h1 className="font-semibold text-2xl tracking-tight">
                 Set new password
               </h1>
-              <p className="text-sm text-muted-foreground">
+              <p className="text-muted-foreground text-sm">
                 Choose a strong password for your account
               </p>
             </div>
@@ -160,13 +167,14 @@ export default function ResetPasswordAuth() {
             {success ? (
               <div className="rounded-lg border border-green-500/50 bg-green-500/10 p-4">
                 <div className="flex items-start gap-3">
-                  <IconCheck className="h-5 w-5 text-green-500 mt-0.5" />
+                  <IconCheck className="mt-0.5 h-5 w-5 text-green-500" />
                   <div className="flex-1">
                     <h3 className="font-semibold text-green-500">
                       Password reset successful!
                     </h3>
-                    <p className="text-sm text-muted-foreground mt-1">
-                      Your password has been updated. Redirecting you to sign in...
+                    <p className="mt-1 text-muted-foreground text-sm">
+                      Your password has been updated. Redirecting you to sign
+                      in...
                     </p>
                   </div>
                 </div>
@@ -178,8 +186,8 @@ export default function ResetPasswordAuth() {
                     {error && (
                       <div className="rounded-lg border border-red-500/50 bg-red-500/10 p-3">
                         <div className="flex items-start gap-2">
-                          <IconAlertCircle className="h-4 w-4 text-red-500 mt-0.5" />
-                          <p className="text-sm text-red-500">{error}</p>
+                          <IconAlertCircle className="mt-0.5 h-4 w-4 text-red-500" />
+                          <p className="text-red-500 text-sm">{error}</p>
                         </div>
                       </div>
                     )}
@@ -191,8 +199,8 @@ export default function ResetPasswordAuth() {
                           <p className="text-sm text-yellow-600">
                             Invalid or expired token.{" "}
                             <Link
-                              href="/forgot-password"
                               className="underline hover:no-underline"
+                              href="/forgot-password"
                             >
                               Request a new reset link
                             </Link>
@@ -204,23 +212,25 @@ export default function ResetPasswordAuth() {
                     <div className="grid gap-2">
                       <Label htmlFor="password">New Password</Label>
                       <Input
+                        autoComplete="new-password"
+                        disabled={loading || !!tokenError}
                         id="password"
-                        type="password"
-                        placeholder="••••••••"
-                        required
                         onChange={(e) => {
                           setNewPassword(e.target.value);
                           setShowValidation(true);
                         }}
+                        placeholder="••••••••"
+                        required
+                        type="password"
                         value={newPassword}
-                        disabled={loading || !!tokenError}
-                        autoComplete="new-password"
                       />
                     </div>
 
                     {showValidation && newPassword && (
                       <div className="rounded-lg border bg-muted/50 p-3 text-sm">
-                        <p className="font-medium mb-2">Password must contain:</p>
+                        <p className="mb-2 font-medium">
+                          Password must contain:
+                        </p>
                         <div className="space-y-1">
                           <PasswordRequirement
                             met={passwordValidation.checks.minLength}
@@ -249,23 +259,23 @@ export default function ResetPasswordAuth() {
                     <div className="grid gap-2">
                       <Label htmlFor="confirm-password">Confirm Password</Label>
                       <Input
+                        autoComplete="new-password"
+                        disabled={loading || !!tokenError}
                         id="confirm-password"
-                        type="password"
+                        onChange={(e) => setConfirmPassword(e.target.value)}
                         placeholder="••••••••"
                         required
-                        onChange={(e) => setConfirmPassword(e.target.value)}
+                        type="password"
                         value={confirmPassword}
-                        disabled={loading || !!tokenError}
-                        autoComplete="new-password"
                       />
                       {confirmPassword && !passwordsMatch && (
-                        <p className="text-xs text-red-500 flex items-center gap-1">
+                        <p className="flex items-center gap-1 text-red-500 text-xs">
                           <IconX className="h-3 w-3" />
                           Passwords do not match
                         </p>
                       )}
                       {confirmPassword && passwordsMatch && (
-                        <p className="text-xs text-green-500 flex items-center gap-1">
+                        <p className="flex items-center gap-1 text-green-500 text-xs">
                           <IconCheck className="h-3 w-3" />
                           Passwords match
                         </p>
@@ -273,14 +283,14 @@ export default function ResetPasswordAuth() {
                     </div>
 
                     <Button
-                      type="submit"
+                      className="w-full"
                       disabled={
                         loading ||
                         !!tokenError ||
                         !passwordValidation.isValid ||
                         !passwordsMatch
                       }
-                      className="w-full"
+                      type="submit"
                     >
                       {loading ? (
                         <>
@@ -294,11 +304,11 @@ export default function ResetPasswordAuth() {
                   </div>
                 </form>
 
-                <div className="text-center text-sm text-muted-foreground">
+                <div className="text-center text-muted-foreground text-sm">
                   Remember your password?{" "}
                   <Link
-                    href="/sign-in"
                     className="underline underline-offset-4 hover:text-primary"
+                    href="/sign-in"
                   >
                     Sign in
                   </Link>
@@ -311,17 +321,17 @@ export default function ResetPasswordAuth() {
 
       {/* Mobile view */}
       <div className="flex min-h-screen flex-col items-center justify-center p-6 md:hidden">
-        <div className="flex items-center text-lg font-medium mb-8">
+        <div className="mb-8 flex items-center font-medium text-lg">
           <IconInnerShadowTop className="mr-2 h-6 w-6" />
           HagenKit
         </div>
 
         <div className="w-full max-w-sm space-y-6">
           <div className="flex flex-col space-y-2 text-center">
-            <h1 className="text-2xl font-semibold tracking-tight">
+            <h1 className="font-semibold text-2xl tracking-tight">
               Set new password
             </h1>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-muted-foreground text-sm">
               Choose a strong password for your account
             </p>
           </div>
@@ -329,13 +339,14 @@ export default function ResetPasswordAuth() {
           {success ? (
             <div className="rounded-lg border border-green-500/50 bg-green-500/10 p-4">
               <div className="flex items-start gap-3">
-                <IconCheck className="h-5 w-5 text-green-500 mt-0.5" />
+                <IconCheck className="mt-0.5 h-5 w-5 text-green-500" />
                 <div className="flex-1">
                   <h3 className="font-semibold text-green-500">
                     Password reset successful!
                   </h3>
-                  <p className="text-sm text-muted-foreground mt-1">
-                    Your password has been updated. Redirecting you to sign in...
+                  <p className="mt-1 text-muted-foreground text-sm">
+                    Your password has been updated. Redirecting you to sign
+                    in...
                   </p>
                 </div>
               </div>
@@ -347,8 +358,8 @@ export default function ResetPasswordAuth() {
                   {error && (
                     <div className="rounded-lg border border-red-500/50 bg-red-500/10 p-3">
                       <div className="flex items-start gap-2">
-                        <IconAlertCircle className="h-4 w-4 text-red-500 mt-0.5" />
-                        <p className="text-sm text-red-500">{error}</p>
+                        <IconAlertCircle className="mt-0.5 h-4 w-4 text-red-500" />
+                        <p className="text-red-500 text-sm">{error}</p>
                       </div>
                     </div>
                   )}
@@ -360,8 +371,8 @@ export default function ResetPasswordAuth() {
                         <p className="text-sm text-yellow-600">
                           Invalid or expired token.{" "}
                           <Link
-                            href="/forgot-password"
                             className="underline hover:no-underline"
+                            href="/forgot-password"
                           >
                             Request a new reset link
                           </Link>
@@ -373,23 +384,23 @@ export default function ResetPasswordAuth() {
                   <div className="grid gap-2">
                     <Label htmlFor="password-mobile">New Password</Label>
                     <Input
+                      autoComplete="new-password"
+                      disabled={loading || !!tokenError}
                       id="password-mobile"
-                      type="password"
-                      placeholder="••••••••"
-                      required
                       onChange={(e) => {
                         setNewPassword(e.target.value);
                         setShowValidation(true);
                       }}
+                      placeholder="••••••••"
+                      required
+                      type="password"
                       value={newPassword}
-                      disabled={loading || !!tokenError}
-                      autoComplete="new-password"
                     />
                   </div>
 
                   {showValidation && newPassword && (
                     <div className="rounded-lg border bg-muted/50 p-3 text-sm">
-                      <p className="font-medium mb-2">Password must contain:</p>
+                      <p className="mb-2 font-medium">Password must contain:</p>
                       <div className="space-y-1">
                         <PasswordRequirement
                           met={passwordValidation.checks.minLength}
@@ -416,25 +427,27 @@ export default function ResetPasswordAuth() {
                   )}
 
                   <div className="grid gap-2">
-                    <Label htmlFor="confirm-password-mobile">Confirm Password</Label>
+                    <Label htmlFor="confirm-password-mobile">
+                      Confirm Password
+                    </Label>
                     <Input
+                      autoComplete="new-password"
+                      disabled={loading || !!tokenError}
                       id="confirm-password-mobile"
-                      type="password"
+                      onChange={(e) => setConfirmPassword(e.target.value)}
                       placeholder="••••••••"
                       required
-                      onChange={(e) => setConfirmPassword(e.target.value)}
+                      type="password"
                       value={confirmPassword}
-                      disabled={loading || !!tokenError}
-                      autoComplete="new-password"
                     />
                     {confirmPassword && !passwordsMatch && (
-                      <p className="text-xs text-red-500 flex items-center gap-1">
+                      <p className="flex items-center gap-1 text-red-500 text-xs">
                         <IconX className="h-3 w-3" />
                         Passwords do not match
                       </p>
                     )}
                     {confirmPassword && passwordsMatch && (
-                      <p className="text-xs text-green-500 flex items-center gap-1">
+                      <p className="flex items-center gap-1 text-green-500 text-xs">
                         <IconCheck className="h-3 w-3" />
                         Passwords match
                       </p>
@@ -442,14 +455,14 @@ export default function ResetPasswordAuth() {
                   </div>
 
                   <Button
-                    type="submit"
+                    className="w-full"
                     disabled={
                       loading ||
                       !!tokenError ||
                       !passwordValidation.isValid ||
                       !passwordsMatch
                     }
-                    className="w-full"
+                    type="submit"
                   >
                     {loading ? (
                       <>
@@ -463,11 +476,11 @@ export default function ResetPasswordAuth() {
                 </div>
               </form>
 
-              <div className="text-center text-sm text-muted-foreground">
+              <div className="text-center text-muted-foreground text-sm">
                 Remember your password?{" "}
                 <Link
-                  href="/sign-in"
                   className="underline underline-offset-4 hover:text-primary"
+                  href="/sign-in"
                 >
                   Sign in
                 </Link>
@@ -477,8 +490,8 @@ export default function ResetPasswordAuth() {
 
           <div className="mt-8 text-center">
             <Link
-              href="/sign-in"
               className={cn(buttonVariants({ variant: "ghost" }), "w-full")}
+              href="/sign-in"
             >
               Back to Sign In
             </Link>
@@ -498,7 +511,12 @@ function PasswordRequirement({ met, text }: { met: boolean; text: string }) {
       ) : (
         <IconX className="h-3.5 w-3.5 text-muted-foreground" />
       )}
-      <span className={cn("text-xs", met ? "text-green-600" : "text-muted-foreground")}>
+      <span
+        className={cn(
+          "text-xs",
+          met ? "text-green-600" : "text-muted-foreground"
+        )}
+      >
         {text}
       </span>
     </div>

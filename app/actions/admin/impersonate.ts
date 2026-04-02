@@ -1,9 +1,9 @@
 "use server";
 
-import { auth } from "@/lib/auth";
-import { headers } from "next/headers";
-import prisma from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
+import { auth } from "@/lib/auth";
+import prisma from "@/lib/prisma";
 import type { ActionResult } from "@/types/actions";
 
 // Helper to check if user is admin
@@ -113,7 +113,9 @@ export async function getImpersonationStatus(): Promise<
 // Impersonate a user
 export async function impersonateUser(userId: string): Promise<ActionResult> {
   const authCheck = await checkAdmin();
-  if (!authCheck.success) return { success: false, error: authCheck.error };
+  if (!authCheck.success) {
+    return { success: false, error: authCheck.error };
+  }
 
   try {
     // Check if target user exists
@@ -156,7 +158,7 @@ export async function impersonateUser(userId: string): Promise<ActionResult> {
     const result = await auth.api.impersonateUser({
       headers: await headers(),
       body: {
-        userId: userId,
+        userId,
       },
     });
 
@@ -182,7 +184,7 @@ export async function stopImpersonating(): Promise<ActionResult> {
   try {
     // Check if currently impersonating
     const status = await getImpersonationStatus();
-    if (!status.success || !status.data?.isImpersonating) {
+    if (!(status.success && status.data?.isImpersonating)) {
       return { success: false, error: "Not currently impersonating" };
     }
 

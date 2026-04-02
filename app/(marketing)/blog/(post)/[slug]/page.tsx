@@ -1,20 +1,20 @@
 import { allBlogPosts } from "content-collections";
-import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import Link from "next/link";
-import MaxWidthWrapper from "@/components/blog/max-width-wrapper";
+import { notFound } from "next/navigation";
 import Author from "@/components/blog/author";
+import MaxWidthWrapper from "@/components/blog/max-width-wrapper";
 import { MDX } from "@/components/blog/mdx";
-import { getBlurDataURL } from "@/lib/blog/images";
-import { Metadata } from "next";
-import { constructMetadata } from "@/lib/constructMetadata";
 import BlurImage from "@/lib/blog/blur-image";
 import { BLOG_CATEGORIES } from "@/lib/blog/content";
-import { formatDate } from "@/lib/utils";
+import { getBlurDataURL } from "@/lib/blog/images";
 import {
   generateBlogPostStructuredData,
   generateBreadcrumbStructuredData,
   StructuredData,
 } from "@/lib/blog/structured-data";
+import { constructMetadata } from "@/lib/constructMetadata";
+import { formatDate } from "@/lib/utils";
 
 export async function generateStaticParams() {
   return allBlogPosts.map((post) => ({
@@ -96,17 +96,17 @@ export default async function BlogArticle({
         <div className="flex max-w-screen-md flex-col space-y-4">
           {category && (
             <Link
+              className="text-gray-500 text-sm hover:text-gray-800"
               href={`/blog/category/${category.slug}`}
-              className="text-sm text-gray-500 hover:text-gray-800"
             >
               ← {category.title}
             </Link>
           )}
-          <h1 className="font-display text-3xl font-extrabold text-gray-700 [text-wrap:balance] sm:text-4xl sm:leading-snug">
+          <h1 className="font-display font-extrabold text-3xl text-gray-700 [text-wrap:balance] sm:text-4xl sm:leading-snug">
             {data.title}
           </h1>
-          <p className="text-xl text-gray-500">{data.summary}</p>
-          <div className="flex items-center gap-2 text-sm text-gray-500">
+          <p className="text-gray-500 text-xl">{data.summary}</p>
+          <div className="flex items-center gap-2 text-gray-500 text-sm">
             <time dateTime={data.publishedAt}>
               {formatDate(data.publishedAt)}
             </time>
@@ -125,45 +125,45 @@ export default async function BlogArticle({
         <MaxWidthWrapper className="grid grid-cols-4 gap-5 px-0 pt-10 lg:gap-10">
           <div className="relative col-span-4 flex flex-col space-y-8 bg-white sm:rounded-t-xl sm:border sm:border-gray-200 md:col-span-3">
             <BlurImage
-              className="aspect-[1200/630] rounded-t-xl object-cover"
-              src={data.image}
-              blurDataURL={thumbnailBlurhash}
-              width={1200}
-              height={630}
               alt={data.title}
+              blurDataURL={thumbnailBlurhash}
+              className="aspect-[1200/630] rounded-t-xl object-cover"
+              height={630}
               priority // cause it's above the fold
+              src={data.image}
+              width={1200}
             />
             <MDX
+              className="px-5 pt-4 pb-20 sm:px-10"
               code={data.mdx}
               images={images.map((image) => ({
                 ...image,
                 alt: data.title,
               }))}
-              className="px-5 pb-20 pt-4 sm:px-10"
             />
           </div>
           <div className="sticky top-20 col-span-1 mt-48 hidden flex-col divide-y divide-gray-200 self-start sm:flex">
             <div className="flex flex-col space-y-4 py-5">
-              <p className="text-sm text-gray-500">Written by</p>
-              <Author username={data.author} updatedAt={data.publishedAt} />
+              <p className="text-gray-500 text-sm">Written by</p>
+              <Author updatedAt={data.publishedAt} username={data.author} />
             </div>
             {relatedArticles.length > 0 && (
               <div className="flex flex-col space-y-4 py-5">
-                <p className="text-sm text-gray-500">Read more</p>
+                <p className="text-gray-500 text-sm">Read more</p>
                 <ul className="flex flex-col space-y-4">
                   {relatedArticles.map((post) => (
                     <li key={post.slug}>
                       <Link
-                        href={`/blog/${post.slug}`}
                         className="group flex flex-col space-y-2"
+                        href={`/blog/${post.slug}`}
                       >
                         <p className="font-semibold text-gray-700 underline-offset-4 group-hover:underline">
                           {post.title}
                         </p>
-                        <p className="line-clamp-2 text-sm text-gray-500 underline-offset-2 group-hover:underline">
+                        <p className="line-clamp-2 text-gray-500 text-sm underline-offset-2 group-hover:underline">
                           {post.summary}
                         </p>
-                        <p className="text-xs text-gray-400 underline-offset-2 group-hover:underline">
+                        <p className="text-gray-400 text-xs underline-offset-2 group-hover:underline">
                           {formatDate(post.publishedAt)}
                         </p>
                       </Link>

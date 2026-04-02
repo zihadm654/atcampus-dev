@@ -1,0 +1,87 @@
+// ============================================================================
+// PROFESSIONAL & CAREER MODELS
+// ============================================================================
+
+model Job {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  title       String
+  description String
+  summary     String?
+
+  // Job details
+  type            JobType         @default(FULL_TIME)
+  experienceLevel ExperienceLevel @default(ENTRY_LEVEL)
+  salary          Float
+  location        String
+  weeklyHours     Int
+  duration        Int? // in months
+
+  // Dates
+  startDate DateTime?
+  endDate   DateTime
+
+  // Skills - simplified approach
+  skills String[]
+
+  // Enhanced skill relationship for better querying
+  jobSkills JobSkill[]
+
+  isActive Boolean @default(true)
+
+  createdAt DateTime @default(now()) @map(name: "created_at")
+  updatedAt DateTime @updatedAt @map(name: "updated_at")
+
+  applications  Application[]
+  savedJobs     SavedJob[]
+  notifications Notification[]
+
+  // Associated courses
+  jobCourses JobCourse[]
+
+  @@index([userId, isActive])
+  @@index([type, experienceLevel])
+  @@index([endDate, isActive])
+  @@index([startDate])
+  @@map(name: "jobs")
+}
+
+model Application {
+  id          String @id @default(cuid())
+  jobId       String
+  job         Job    @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  applicantId String
+  applicant   User   @relation(fields: [applicantId], references: [id], onDelete: Cascade)
+
+  status      ApplicationStatus @default(PENDING)
+  coverLetter String?
+  resume      String? // File URL
+
+  appliedAt  DateTime  @default(now())
+  reviewedAt DateTime?
+
+  createdAt DateTime @default(now()) @map(name: "created_at")
+  updatedAt DateTime @updatedAt @map(name: "updated_at")
+
+  @@unique([jobId, applicantId])
+  @@index([applicantId, status])
+  @@index([jobId, status])
+  @@map(name: "applications")
+}
+
+model SavedJob {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  jobId  String
+  job    Job    @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now()) @map(name: "created_at")
+  updatedAt DateTime @updatedAt @map(name: "updated_at")
+
+  @@unique([userId, jobId])
+  @@index([userId, createdAt])
+  @@map(name: "saved_jobs")
+}

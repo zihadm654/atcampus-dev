@@ -1,15 +1,11 @@
-import * as React from "react";
 import { Section, Text } from "@react-email/components";
-import type {
-  EmailTemplateRenderResult,
-  EmailTemplateData,
-} from "@/lib/notifications/types";
-import { EmailTemplateId } from "@/lib/notifications/types";
 import { siteConfig } from "@/lib/config";
-import {
-  EmailLayout,
-  PrimaryButton,
-} from "./components/email-layout";
+import type {
+  EmailTemplateData,
+  EmailTemplateId,
+  EmailTemplateRenderResult,
+} from "@/lib/notifications/types";
+import { EmailLayout, PrimaryButton } from "./components/email-layout";
 
 type EmailVerificationData =
   EmailTemplateData[EmailTemplateId.EMAIL_VERIFICATION];
@@ -26,20 +22,20 @@ export function EmailVerification({
 
   return (
     <EmailLayout
-      previewText={`Verify your email address to complete your ${siteConfig.name} account setup`}
       heading="Verify your email address"
+      previewText={`Verify your email address to complete your ${siteConfig.name} account setup`}
     >
       <Text style={paragraphStyle}>Hi {recipient},</Text>
       <Text style={paragraphStyle}>
-        Thanks for signing up for {siteConfig.name}! Please verify your email address to
-        complete your account setup and start using the platform.
+        Thanks for signing up for {siteConfig.name}! Please verify your email
+        address to complete your account setup and start using the platform.
       </Text>
       <Section style={{ textAlign: "center" }}>
         <PrimaryButton href={verificationUrl}>Verify Email</PrimaryButton>
       </Section>
       <Text style={paragraphStyle}>
-        If you didn&apos;t create an account with {siteConfig.name}, you can safely ignore
-        this email.
+        If you didn&apos;t create an account with {siteConfig.name}, you can
+        safely ignore this email.
       </Text>
       <Text
         style={{

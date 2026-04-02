@@ -1,10 +1,13 @@
 "use client";
 
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Loader2 } from "lucide-react";
+import { useRouter } from "next/navigation";
 import * as React from "react";
 import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { createWorkspaceSchema, type CreateWorkspaceInput } from "@/lib/validations/workspace";
+import { toast } from "sonner";
 import { createUserWorkspace } from "@/app/actions/workspace-settings";
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -21,10 +24,10 @@ import {
   FieldLabel,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { toast } from "sonner";
-import { Loader2 } from "lucide-react";
-import { useRouter } from "next/navigation";
+import {
+  type CreateWorkspaceInput,
+  createWorkspaceSchema,
+} from "@/lib/validations/workspace";
 
 interface UserWorkspaceCreateDialogProps {
   children?: React.ReactNode;
@@ -40,7 +43,9 @@ function generateSlug(name: string): string {
     .replace(/^-|-$/g, "");
 }
 
-export function UserWorkspaceCreateDialog({ children }: UserWorkspaceCreateDialogProps) {
+export function UserWorkspaceCreateDialog({
+  children,
+}: UserWorkspaceCreateDialogProps) {
   const [open, setOpen] = React.useState(false);
   const [isLoading, setIsLoading] = React.useState(false);
   const router = useRouter();
@@ -85,7 +90,7 @@ export function UserWorkspaceCreateDialog({ children }: UserWorkspaceCreateDialo
   }
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog onOpenChange={setOpen} open={open}>
       <DialogTrigger asChild>{children}</DialogTrigger>
       <DialogContent className="sm:max-w-[500px]">
         <DialogHeader>
@@ -101,9 +106,9 @@ export function UserWorkspaceCreateDialog({ children }: UserWorkspaceCreateDialo
             <Field>
               <FieldLabel htmlFor="workspace-name">Workspace Name</FieldLabel>
               <Input
+                disabled={isLoading}
                 id="workspace-name"
                 placeholder="My Workspace"
-                disabled={isLoading}
                 {...form.register("name")}
               />
               <FieldDescription>
@@ -116,13 +121,14 @@ export function UserWorkspaceCreateDialog({ children }: UserWorkspaceCreateDialo
             <Field>
               <FieldLabel htmlFor="workspace-slug">Slug</FieldLabel>
               <Input
+                disabled={isLoading}
                 id="workspace-slug"
                 placeholder="my-workspace"
-                disabled={isLoading}
                 {...form.register("slug")}
               />
               <FieldDescription>
-                Unique identifier for your workspace. Only lowercase letters, numbers, and hyphens allowed.
+                Unique identifier for your workspace. Only lowercase letters,
+                numbers, and hyphens allowed.
               </FieldDescription>
               <FieldError errors={[form.formState.errors.slug]} />
             </Field>
@@ -130,14 +136,14 @@ export function UserWorkspaceCreateDialog({ children }: UserWorkspaceCreateDialo
             {/* Action Buttons */}
             <Field orientation="horizontal">
               <Button
+                disabled={isLoading}
+                onClick={() => setOpen(false)}
                 type="button"
                 variant="outline"
-                onClick={() => setOpen(false)}
-                disabled={isLoading}
               >
                 Cancel
               </Button>
-              <Button type="submit" disabled={isLoading}>
+              <Button disabled={isLoading} type="submit">
                 {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Create Workspace
               </Button>

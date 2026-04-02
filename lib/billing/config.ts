@@ -9,13 +9,13 @@ export type BillingProvider = "polar" | "stripe" | "none";
 
 export interface BillingConfig {
   enabled: boolean;
-  provider: BillingProvider;
   polar: {
     accessToken: string | undefined;
     server: "sandbox" | "production";
     webhookSecret: string | undefined;
     orgId: string | undefined;
   };
+  provider: BillingProvider;
   stripe: {
     publicKey: string | undefined;
     secretKey: string | undefined;
@@ -31,7 +31,8 @@ export const billingConfig: BillingConfig = {
   provider: (process.env.BILLING_PROVIDER as BillingProvider) || "polar",
   polar: {
     accessToken: process.env.POLAR_ACCESS_TOKEN,
-    server: process.env.POLAR_SERVER === "production" ? "production" : "sandbox",
+    server:
+      process.env.POLAR_SERVER === "production" ? "production" : "sandbox",
     webhookSecret: process.env.POLAR_WEBHOOK_SECRET,
     orgId: process.env.POLAR_ORG_ID,
   },
@@ -46,8 +47,8 @@ export const billingConfig: BillingConfig = {
  * Validation result for billing configuration
  */
 export interface ValidationResult {
-  valid: boolean;
   message: string;
+  valid: boolean;
   warnings?: string[];
 }
 
@@ -55,11 +56,11 @@ export interface ValidationResult {
  * Client-safe billing status (no secrets exposed)
  */
 export interface BillingStatus {
-  enabled: boolean;
-  configured: boolean;
-  provider: BillingProvider;
-  mode: "sandbox" | "production" | null;
   configErrors: string[];
+  configured: boolean;
+  enabled: boolean;
+  mode: "sandbox" | "production" | null;
+  provider: BillingProvider;
 }
 
 /**
@@ -102,7 +103,9 @@ export function getBillingStatus(): BillingStatus {
     mode = "production";
   } else if (billingConfig.provider === "none") {
     configured = false;
-    configErrors.push("BILLING_PROVIDER is set to 'none' but billing is enabled");
+    configErrors.push(
+      "BILLING_PROVIDER is set to 'none' but billing is enabled"
+    );
   }
 
   return {
@@ -134,7 +137,8 @@ export function validateBillingConfig(): ValidationResult {
   if (!billingConfig.enabled) {
     return {
       valid: true,
-      message: "Billing is disabled. Set ENABLE_BILLING=true to enable billing features.",
+      message:
+        "Billing is disabled. Set ENABLE_BILLING=true to enable billing features.",
     };
   }
 
@@ -143,7 +147,8 @@ export function validateBillingConfig(): ValidationResult {
     if (!billingConfig.polar.accessToken) {
       return {
         valid: false,
-        message: "POLAR_ACCESS_TOKEN is required when billing is enabled with Polar provider.",
+        message:
+          "POLAR_ACCESS_TOKEN is required when billing is enabled with Polar provider.",
       };
     }
 
@@ -170,7 +175,8 @@ export function validateBillingConfig(): ValidationResult {
     if (!billingConfig.stripe.secretKey) {
       return {
         valid: false,
-        message: "STRIPE_SECRET_KEY is required when billing is enabled with Stripe provider.",
+        message:
+          "STRIPE_SECRET_KEY is required when billing is enabled with Stripe provider.",
       };
     }
 
@@ -197,7 +203,8 @@ export function validateBillingConfig(): ValidationResult {
   if (billingConfig.provider === "none") {
     return {
       valid: false,
-      message: 'BILLING_PROVIDER is set to "none" but ENABLE_BILLING is true. Either set BILLING_PROVIDER to "polar" or "stripe", or set ENABLE_BILLING=false.',
+      message:
+        'BILLING_PROVIDER is set to "none" but ENABLE_BILLING is true. Either set BILLING_PROVIDER to "polar" or "stripe", or set ENABLE_BILLING=false.',
     };
   }
 
@@ -222,7 +229,7 @@ export function logBillingStatus() {
   if (validation.valid) {
     console.log(`✅ ${validation.message}`);
     if (validation.warnings) {
-      validation.warnings.forEach((warning) => console.warn(`⚠️  ${warning}`));
+      validation.warnings.map((warning) => console.warn(`⚠️  ${warning}`));
     }
   } else {
     console.error(`❌ Billing configuration error: ${validation.message}`);

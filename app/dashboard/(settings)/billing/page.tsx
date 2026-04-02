@@ -1,28 +1,23 @@
 "use client";
 
-import { authClient } from "@/lib/auth-client";
-import { billingService } from "@/lib/billing";
-import { PLANS } from "@/config/plans";
-import { BillingCTA } from "@/components/billing/billing-cta";
-import { PortalButton } from "@/components/billing/portal-button";
-import { useCallback, useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
-import { toast } from "sonner";
 import confetti from "canvas-confetti";
-import type { Subscription } from "@/lib/billing";
-import type { BillingStatus } from "@/lib/billing/config";
-import Link from "next/link";
 import {
-  CreditCardIcon,
-  ArrowUpRightIcon,
   AlertCircleIcon,
+  ArrowUpRightIcon,
+  CreditCardIcon,
+  FlaskConicalIcon,
+  KeyIcon,
+  RefreshCwIcon,
   SettingsIcon,
   XCircleIcon,
-  FlaskConicalIcon,
-  RefreshCwIcon,
-  KeyIcon,
 } from "lucide-react";
-import { BillingError } from "@/lib/billing";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { useCallback, useEffect, useState } from "react";
+import { toast } from "sonner";
+import { BillingCTA } from "@/components/billing/billing-cta";
+import { BillingSkeleton } from "@/components/billing/billing-skeleton";
+import { PortalButton } from "@/components/billing/portal-button";
 import { Button } from "@/components/ui/button";
 import {
   Empty,
@@ -32,7 +27,11 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
-import { BillingSkeleton } from "@/components/billing/billing-skeleton";
+import { PLANS } from "@/config/plans";
+import { authClient } from "@/lib/auth-client";
+import type { Subscription } from "@/lib/billing";
+import { BillingError, billingService } from "@/lib/billing";
+import type { BillingStatus } from "@/lib/billing/config";
 
 export default function BillingPage() {
   const { data: session, isPending: sessionLoading } = authClient.useSession();
@@ -40,7 +39,9 @@ export default function BillingPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [errorCode, setErrorCode] = useState<string | null>(null);
-  const [billingStatus, setBillingStatus] = useState<BillingStatus | null>(null);
+  const [billingStatus, setBillingStatus] = useState<BillingStatus | null>(
+    null
+  );
   const isBillingEnabled = billingService.isEnabled();
   const searchParams = useSearchParams();
 
@@ -72,7 +73,12 @@ export default function BillingPage() {
       // Trigger confetti (same pattern as onboarding)
       const duration = 3 * 1000;
       const animationEnd = Date.now() + duration;
-      const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 50 };
+      const defaults = {
+        startVelocity: 30,
+        spread: 360,
+        ticks: 60,
+        zIndex: 50,
+      };
 
       const randomInRange = (min: number, max: number) =>
         Math.random() * (max - min) + min;
@@ -155,11 +161,11 @@ export default function BillingPage() {
   // State 1: Not signed in
   if (!session) {
     return (
-      <div className="container mx-auto py-8 px-4 sm:px-6 lg:px-8">
+      <div className="container mx-auto px-4 py-8 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">Billing</h1>
-            <p className="text-muted-foreground mt-1">
+            <h1 className="font-bold text-3xl tracking-tight">Billing</h1>
+            <p className="mt-1 text-muted-foreground">
               Please sign in to view billing information.
             </p>
           </div>
@@ -171,48 +177,48 @@ export default function BillingPage() {
   // State 2: Invalid credentials (401 error)
   if (errorCode === "INVALID_CREDENTIALS") {
     return (
-      <div className="container mx-auto py-8 px-4 sm:px-6 lg:px-8">
+      <div className="container mx-auto px-4 py-8 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">Billing</h1>
-            <p className="text-muted-foreground mt-1">
+            <h1 className="font-bold text-3xl tracking-tight">Billing</h1>
+            <p className="mt-1 text-muted-foreground">
               Manage your subscription and billing details.
             </p>
           </div>
           <Empty>
-          <EmptyMedia variant="icon">
-            <KeyIcon className="h-6 w-6 text-destructive" />
-          </EmptyMedia>
-          <EmptyHeader>
-            <EmptyTitle>Invalid API Credentials</EmptyTitle>
-            <EmptyDescription>
-              Your Polar access token is expired, revoked, or invalid.
-            </EmptyDescription>
-          </EmptyHeader>
-          <EmptyContent>
-            <div className="text-left w-full">
-              <p className="text-sm font-medium mb-2">To fix this:</p>
-              <ol className="text-sm text-muted-foreground space-y-1 list-decimal list-inside">
-                <li>Go to Polar.sh Settings → API → Access Tokens</li>
-                <li>Generate a new access token</li>
-                <li>
-                  Update{" "}
-                  <code className="bg-muted px-1 rounded">
-                    POLAR_ACCESS_TOKEN
-                  </code>{" "}
-                  in your .env file
-                </li>
-                <li>Restart your dev server</li>
-              </ol>
-            </div>
-            <Button variant="outline" asChild className="mt-4">
-              <Link href="/help/polar-integration">
-                View setup guide
-                <ArrowUpRightIcon className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
-          </EmptyContent>
-        </Empty>
+            <EmptyMedia variant="icon">
+              <KeyIcon className="h-6 w-6 text-destructive" />
+            </EmptyMedia>
+            <EmptyHeader>
+              <EmptyTitle>Invalid API Credentials</EmptyTitle>
+              <EmptyDescription>
+                Your Polar access token is expired, revoked, or invalid.
+              </EmptyDescription>
+            </EmptyHeader>
+            <EmptyContent>
+              <div className="w-full text-left">
+                <p className="mb-2 font-medium text-sm">To fix this:</p>
+                <ol className="list-inside list-decimal space-y-1 text-muted-foreground text-sm">
+                  <li>Go to Polar.sh Settings → API → Access Tokens</li>
+                  <li>Generate a new access token</li>
+                  <li>
+                    Update{" "}
+                    <code className="rounded bg-muted px-1">
+                      POLAR_ACCESS_TOKEN
+                    </code>{" "}
+                    in your .env file
+                  </li>
+                  <li>Restart your dev server</li>
+                </ol>
+              </div>
+              <Button asChild className="mt-4" variant="outline">
+                <Link href="/help/polar-integration">
+                  View setup guide
+                  <ArrowUpRightIcon className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
+            </EmptyContent>
+          </Empty>
         </div>
       </div>
     );
@@ -221,11 +227,11 @@ export default function BillingPage() {
   // State 3: Generic error fetching subscriptions
   if (error) {
     return (
-      <div className="container mx-auto py-8 px-4 sm:px-6 lg:px-8">
+      <div className="container mx-auto px-4 py-8 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">Billing</h1>
-            <p className="text-muted-foreground mt-1">
+            <h1 className="font-bold text-3xl tracking-tight">Billing</h1>
+            <p className="mt-1 text-muted-foreground">
               Manage your subscription and billing details.
             </p>
           </div>
@@ -252,11 +258,11 @@ export default function BillingPage() {
   // State 4: Partial config (enabled but missing credentials)
   if (billingStatus?.enabled && !billingStatus?.configured) {
     return (
-      <div className="container mx-auto py-8 px-4 sm:px-6 lg:px-8">
+      <div className="container mx-auto px-4 py-8 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">Billing</h1>
-            <p className="text-muted-foreground mt-1">
+            <h1 className="font-bold text-3xl tracking-tight">Billing</h1>
+            <p className="mt-1 text-muted-foreground">
               Manage your subscription and billing details.
             </p>
           </div>
@@ -271,18 +277,20 @@ export default function BillingPage() {
               </EmptyDescription>
             </EmptyHeader>
             <EmptyContent>
-              <div className="text-left w-full">
-                <p className="text-sm font-medium mb-2">Missing configuration:</p>
-                <ul className="text-sm text-muted-foreground space-y-1">
+              <div className="w-full text-left">
+                <p className="mb-2 font-medium text-sm">
+                  Missing configuration:
+                </p>
+                <ul className="space-y-1 text-muted-foreground text-sm">
                   {billingStatus.configErrors.map((err) => (
-                    <li key={err} className="flex items-center gap-2">
+                    <li className="flex items-center gap-2" key={err}>
                       <XCircleIcon className="h-4 w-4 text-destructive" />
-                      <code className="bg-muted px-1 rounded">{err}</code>
+                      <code className="rounded bg-muted px-1">{err}</code>
                     </li>
                   ))}
                 </ul>
               </div>
-              <Button variant="outline" asChild className="mt-4">
+              <Button asChild className="mt-4" variant="outline">
                 <Link href="/help/polar-integration">
                   View setup guide
                   <ArrowUpRightIcon className="ml-2 h-4 w-4" />
@@ -298,11 +306,11 @@ export default function BillingPage() {
   // State 5: Billing not enabled
   if (!isBillingEnabled) {
     return (
-      <div className="container mx-auto py-8 px-4 sm:px-6 lg:px-8">
+      <div className="container mx-auto px-4 py-8 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">Billing</h1>
-            <p className="text-muted-foreground mt-1">
+            <h1 className="font-bold text-3xl tracking-tight">Billing</h1>
+            <p className="mt-1 text-muted-foreground">
               Manage your subscription and billing details.
             </p>
           </div>
@@ -318,15 +326,15 @@ export default function BillingPage() {
               </EmptyDescription>
             </EmptyHeader>
             <EmptyContent>
-              <p className="text-sm text-muted-foreground mb-4">
+              <p className="mb-4 text-muted-foreground text-sm">
                 To enable billing features, set{" "}
                 <code className="rounded bg-muted px-1 py-0.5">
                   ENABLE_BILLING=true
                 </code>{" "}
-                in your environment variables and configure your payment provider
-                credentials.
+                in your environment variables and configure your payment
+                provider credentials.
               </p>
-              <Button variant="outline" asChild>
+              <Button asChild variant="outline">
                 <Link href="/help/polar-integration">
                   View setup guide
                   <ArrowUpRightIcon className="ml-2 h-4 w-4" />
@@ -352,11 +360,11 @@ export default function BillingPage() {
   // Sandbox mode indicator component
   const SandboxBanner = () =>
     billingStatus?.mode === "sandbox" ? (
-      <div className="mb-4 rounded-md bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 p-3 flex items-center gap-2">
+      <div className="mb-4 flex items-center gap-2 rounded-md border border-yellow-200 bg-yellow-50 p-3 dark:border-yellow-800 dark:bg-yellow-900/20">
         <FlaskConicalIcon className="h-4 w-4 text-yellow-600 dark:text-yellow-500" />
         <span className="text-sm text-yellow-800 dark:text-yellow-200">
           Test Mode - Payments will not be charged. Use card{" "}
-          <code className="font-mono bg-yellow-100 dark:bg-yellow-800/50 px-1 rounded">
+          <code className="rounded bg-yellow-100 px-1 font-mono dark:bg-yellow-800/50">
             4242 4242 4242 4242
           </code>
         </span>
@@ -364,16 +372,16 @@ export default function BillingPage() {
     ) : null;
 
   return (
-    <div className="container mx-auto py-8 px-4 sm:px-6 lg:px-8">
+    <div className="container mx-auto px-4 py-8 sm:px-6 lg:px-8">
       <div className="flex flex-col gap-6">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Billing</h1>
-          <p className="text-muted-foreground mt-1">
+          <h1 className="font-bold text-3xl tracking-tight">Billing</h1>
+          <p className="mt-1 text-muted-foreground">
             Manage your subscription and billing details.
           </p>
         </div>
         <SandboxBanner />
-        <div className="border-t border-border pt-6">
+        <div className="border-border border-t pt-6">
           <div className="grid gap-6 lg:grid-cols-2">
             {PLANS.map((plan) => {
               const isCurrentPlan =
@@ -381,29 +389,29 @@ export default function BillingPage() {
 
               return (
                 <div
-                  key={plan.id}
                   className={`rounded-md border p-4 ${
                     isCurrentPlan ? "border-primary ring-1 ring-primary" : ""
                   }`}
+                  key={plan.id}
                 >
                   <div className="flex items-center justify-between">
                     <h4 className="font-medium">{plan.name}</h4>
                     {isCurrentPlan ? (
-                      <span className="text-xs bg-primary/10 text-primary px-2 py-1 rounded-full font-medium">
+                      <span className="rounded-full bg-primary/10 px-2 py-1 font-medium text-primary text-xs">
                         Current Plan
                       </span>
                     ) : (
-                      <span className="text-sm font-medium">
+                      <span className="font-medium text-sm">
                         {plan.price.displayAmount}
                       </span>
                     )}
                   </div>
-                  <p className="mt-2 text-sm text-muted-foreground">
+                  <p className="mt-2 text-muted-foreground text-sm">
                     {plan.description}
                   </p>
                   <ul className="mt-4 space-y-2 text-sm">
                     {plan.features.map((feature) => (
-                      <li key={feature.text} className="flex items-center">
+                      <li className="flex items-center" key={feature.text}>
                         <span
                           className={`mr-2 ${feature.included ? "text-green-500" : "text-gray-400"}`}
                         >
@@ -418,8 +426,8 @@ export default function BillingPage() {
                       <PortalButton className="w-full" />
                     ) : (
                       <BillingCTA
-                        planId={plan.polarProductId || ""}
                         className="w-full"
+                        planId={plan.polarProductId || ""}
                       >
                         {isSubscribed
                           ? `Switch to ${plan.name}`

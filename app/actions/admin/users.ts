@@ -1,17 +1,17 @@
 "use server";
 
-import { auth } from "@/lib/auth";
+import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
+import { auth } from "@/lib/auth";
 import prisma from "@/lib/prisma";
 import {
-  createUserSchema,
-  updateUserSchema,
-  deleteUserSchema,
   type CreateUserInput,
-  type UpdateUserInput,
+  createUserSchema,
   type DeleteUserInput,
+  deleteUserSchema,
+  type UpdateUserInput,
+  updateUserSchema,
 } from "@/lib/validations/user";
-import { revalidatePath } from "next/cache";
 import type { ActionResult } from "@/types/actions";
 
 // Helper to check if user is admin
@@ -52,7 +52,9 @@ export async function getUsers(params?: {
   status?: string;
 }): Promise<ActionResult<{ users: any[]; total: number; pageCount: number }>> {
   const authCheck = await checkAdmin();
-  if (!authCheck.success) return { success: false, error: authCheck.error };
+  if (!authCheck.success) {
+    return { success: false, error: authCheck.error };
+  }
 
   try {
     const page = params?.page ?? 1;
@@ -123,7 +125,9 @@ export async function getUsers(params?: {
 // Get single user by ID
 export async function getUserById(id: string): Promise<ActionResult<any>> {
   const authCheck = await checkAdmin();
-  if (!authCheck.success) return { success: false, error: authCheck.error };
+  if (!authCheck.success) {
+    return { success: false, error: authCheck.error };
+  }
 
   try {
     const user = await prisma.user.findUnique({
@@ -168,9 +172,13 @@ export async function getUserById(id: string): Promise<ActionResult<any>> {
 }
 
 // Create a new user
-export async function createUser(input: CreateUserInput): Promise<ActionResult<any>> {
+export async function createUser(
+  input: CreateUserInput
+): Promise<ActionResult<any>> {
   const authCheck = await checkAdmin();
-  if (!authCheck.success) return { success: false, error: authCheck.error };
+  if (!authCheck.success) {
+    return { success: false, error: authCheck.error };
+  }
 
   try {
     // Validate input
@@ -216,7 +224,10 @@ export async function createUser(input: CreateUserInput): Promise<ActionResult<a
     console.error("Error creating user:", error);
 
     if (error.name === "ZodError") {
-      return { success: false, error: error.errors[0]?.message ?? "Validation failed" };
+      return {
+        success: false,
+        error: error.errors[0]?.message ?? "Validation failed",
+      };
     }
 
     return { success: false, error: "Failed to create user" };
@@ -224,9 +235,13 @@ export async function createUser(input: CreateUserInput): Promise<ActionResult<a
 }
 
 // Update a user
-export async function updateUser(input: UpdateUserInput): Promise<ActionResult<any>> {
+export async function updateUser(
+  input: UpdateUserInput
+): Promise<ActionResult<any>> {
   const authCheck = await checkAdmin();
-  if (!authCheck.success) return { success: false, error: authCheck.error };
+  if (!authCheck.success) {
+    return { success: false, error: authCheck.error };
+  }
 
   try {
     // Validate input
@@ -254,12 +269,24 @@ export async function updateUser(input: UpdateUserInput): Promise<ActionResult<a
 
     // Build update data
     const updateData: any = {};
-    if (validatedData.email !== undefined) updateData.email = validatedData.email;
-    if (validatedData.name !== undefined) updateData.name = validatedData.name;
-    if (validatedData.role !== undefined) updateData.role = validatedData.role;
-    if (validatedData.status !== undefined) updateData.status = validatedData.status;
-    if (validatedData.phone !== undefined) updateData.phone = validatedData.phone || null;
-    if (validatedData.image !== undefined) updateData.image = validatedData.image || null;
+    if (validatedData.email !== undefined) {
+      updateData.email = validatedData.email;
+    }
+    if (validatedData.name !== undefined) {
+      updateData.name = validatedData.name;
+    }
+    if (validatedData.role !== undefined) {
+      updateData.role = validatedData.role;
+    }
+    if (validatedData.status !== undefined) {
+      updateData.status = validatedData.status;
+    }
+    if (validatedData.phone !== undefined) {
+      updateData.phone = validatedData.phone || null;
+    }
+    if (validatedData.image !== undefined) {
+      updateData.image = validatedData.image || null;
+    }
 
     // Update user
     const user = await prisma.user.update({
@@ -285,7 +312,10 @@ export async function updateUser(input: UpdateUserInput): Promise<ActionResult<a
     console.error("Error updating user:", error);
 
     if (error.name === "ZodError") {
-      return { success: false, error: error.errors[0]?.message ?? "Validation failed" };
+      return {
+        success: false,
+        error: error.errors[0]?.message ?? "Validation failed",
+      };
     }
 
     return { success: false, error: "Failed to update user" };
@@ -293,9 +323,13 @@ export async function updateUser(input: UpdateUserInput): Promise<ActionResult<a
 }
 
 // Delete a user
-export async function deleteUser(input: DeleteUserInput): Promise<ActionResult> {
+export async function deleteUser(
+  input: DeleteUserInput
+): Promise<ActionResult> {
   const authCheck = await checkAdmin();
-  if (!authCheck.success) return { success: false, error: authCheck.error };
+  if (!authCheck.success) {
+    return { success: false, error: authCheck.error };
+  }
 
   try {
     // Validate input
@@ -331,7 +365,10 @@ export async function deleteUser(input: DeleteUserInput): Promise<ActionResult> 
     console.error("Error deleting user:", error);
 
     if (error.name === "ZodError") {
-      return { success: false, error: error.errors[0]?.message ?? "Validation failed" };
+      return {
+        success: false,
+        error: error.errors[0]?.message ?? "Validation failed",
+      };
     }
 
     return { success: false, error: "Failed to delete user" };

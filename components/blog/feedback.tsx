@@ -35,11 +35,18 @@ export default function Feedback() {
   // }, [slug, reaction])
 
   return (
-    <div className="mb-10 flex flex-col items-center justify-center space-y-2 border-t border-gray-200 py-10">
+    <div className="mb-10 flex flex-col items-center justify-center space-y-2 border-gray-200 border-t py-10">
       <p className="text-gray-500 sm:text-lg">Did this answer your question?</p>
       <div className="flex space-x-4">
         {reactions.map(({ emoji, label }) => (
           <button
+            className={cn(
+              "text-4xl transition-all duration-75 hover:scale-110 active:scale-100",
+              {
+                "scale-90 grayscale": reaction && reaction !== label,
+                "scale-110": reaction === label,
+              }
+            )}
             key={label}
             onClick={() => {
               // va.track(`Help Center Feedback: ${label}`, {
@@ -49,13 +56,7 @@ export default function Feedback() {
               setReaction(label);
               // toast.success("Feedback registered – thank you!")
             }}
-            className={cn(
-              "text-4xl transition-all duration-75 hover:scale-110 active:scale-100",
-              {
-                "scale-90 grayscale": reaction && reaction !== label,
-                "scale-110": reaction === label,
-              }
-            )}
+            type="button"
           >
             {emoji}
           </button>

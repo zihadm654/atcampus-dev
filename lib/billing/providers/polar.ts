@@ -40,7 +40,9 @@ export class PolarBillingProvider implements BillingProvider {
     } catch (error) {
       console.error("Polar checkout error:", error);
       throw new BillingError(
-        error instanceof Error ? error.message : "Failed to create checkout session",
+        error instanceof Error
+          ? error.message
+          : "Failed to create checkout session",
         "CHECKOUT_FAILED"
       );
     }
@@ -58,7 +60,9 @@ export class PolarBillingProvider implements BillingProvider {
     } catch (error) {
       console.error("Polar portal error:", error);
       throw new BillingError(
-        error instanceof Error ? error.message : "Failed to access customer portal",
+        error instanceof Error
+          ? error.message
+          : "Failed to access customer portal",
         "PORTAL_FAILED"
       );
     }
@@ -69,7 +73,7 @@ export class PolarBillingProvider implements BillingProvider {
       const result = await authClient.customer.subscriptions.list();
 
       // Transform Polar subscriptions to our normalized format
-      if (!result.data || !Array.isArray(result.data)) {
+      if (!(result.data && Array.isArray(result.data))) {
         return [];
       }
 
@@ -78,17 +82,25 @@ export class PolarBillingProvider implements BillingProvider {
         status: this.mapPolarStatus(sub.status),
         productId: sub.product?.id || sub.productId || "",
         productName: sub.product?.name || sub.productName,
-        currentPeriodStart: new Date(sub.currentPeriodStart || sub.current_period_start),
-        currentPeriodEnd: new Date(sub.currentPeriodEnd || sub.current_period_end),
-        cancelAtPeriodEnd: sub.cancelAtPeriodEnd || sub.cancel_at_period_end || false,
-        canceledAt: sub.canceledAt || sub.canceled_at ? new Date(sub.canceledAt || sub.canceled_at) : undefined,
+        currentPeriodStart: new Date(
+          sub.currentPeriodStart || sub.current_period_start
+        ),
+        currentPeriodEnd: new Date(
+          sub.currentPeriodEnd || sub.current_period_end
+        ),
+        cancelAtPeriodEnd: sub.cancelAtPeriodEnd || sub.cancel_at_period_end,
+        canceledAt:
+          sub.canceledAt || sub.canceled_at
+            ? new Date(sub.canceledAt || sub.canceled_at)
+            : undefined,
         metadata: sub.metadata || {},
       }));
     } catch (error) {
       console.error("Polar list subscriptions error:", error);
 
       // Detect 401 invalid token errors
-      const errorMessage = error instanceof Error ? error.message : String(error);
+      const errorMessage =
+        error instanceof Error ? error.message : String(error);
       if (
         errorMessage.includes("401") ||
         errorMessage.includes("invalid_token") ||
@@ -108,7 +120,10 @@ export class PolarBillingProvider implements BillingProvider {
     }
   }
 
-  async cancelSubscription(subscriptionId: string, immediately = false): Promise<void> {
+  async cancelSubscription(
+    subscriptionId: string,
+    immediately = false
+  ): Promise<void> {
     try {
       // Note: This might need to be adjusted based on actual Polar API
       // The authClient might not expose cancel directly
@@ -122,7 +137,9 @@ export class PolarBillingProvider implements BillingProvider {
         throw error;
       }
       throw new BillingError(
-        error instanceof Error ? error.message : "Failed to cancel subscription",
+        error instanceof Error
+          ? error.message
+          : "Failed to cancel subscription",
         "CANCEL_SUBSCRIPTION_FAILED"
       );
     }

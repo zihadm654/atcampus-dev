@@ -1,10 +1,10 @@
-import type { EmailTemplateId, EmailTemplateData } from "./types";
 import { siteConfig } from "@/lib/config";
+import type { EmailTemplateData, EmailTemplateId } from "./types";
 
 /**
  * Build a dashboard URL for the application
  */
-export function buildDashboardUrl(path: string = ""): string {
+export function buildDashboardUrl(path = ""): string {
   const baseUrl =
     process.env.NEXT_PUBLIC_APP_URL ||
     (process.env.VERCEL_URL
@@ -19,7 +19,7 @@ export function buildDashboardUrl(path: string = ""): string {
  */
 export function buildWelcomeEmailData(
   firstName: string,
-  dashboardPath: string = "/dashboard"
+  dashboardPath = "/dashboard"
 ): EmailTemplateData[EmailTemplateId.WORKSPACE_WELCOME] {
   return {
     firstName,
@@ -35,7 +35,7 @@ export function buildWorkspaceInvitationData(
   workspaceName: string,
   inviteeEmail: string,
   invitationToken: string,
-  includeDecline: boolean = true
+  includeDecline = true
 ): EmailTemplateData[EmailTemplateId.WORKSPACE_INVITATION] {
   return {
     inviterName,
@@ -57,7 +57,9 @@ export function buildEmailVerificationData(
 ): EmailTemplateData[EmailTemplateId.EMAIL_VERIFICATION] {
   return {
     firstName,
-    verificationUrl: buildDashboardUrl(`/verify-email?token=${verificationToken}`),
+    verificationUrl: buildDashboardUrl(
+      `/verify-email?token=${verificationToken}`
+    ),
   };
 }
 
@@ -67,7 +69,7 @@ export function buildEmailVerificationData(
 export function buildPasswordResetData(
   firstName: string,
   resetToken: string,
-  expiresInMinutes: number = 60
+  expiresInMinutes = 60
 ): EmailTemplateData[EmailTemplateId.PASSWORD_RESET] {
   return {
     firstName,
@@ -81,10 +83,12 @@ export function buildPasswordResetData(
  * Falls back to the full name if no space is found
  */
 export function extractFirstName(fullName: string | null | undefined): string {
-  if (!fullName) return "";
+  if (!fullName) {
+    return "";
+  }
   const trimmed = fullName.trim();
   const spaceIndex = trimmed.indexOf(" ");
-  return spaceIndex > 0 ? trimmed.substring(0, spaceIndex) : trimmed;
+  return spaceIndex > 0 ? trimmed.slice(0, spaceIndex) : trimmed;
 }
 
 /**
@@ -93,15 +97,19 @@ export function extractFirstName(fullName: string | null | undefined): string {
  */
 export function formatEmailAddress(
   email: string,
-  maskLocalPart: boolean = false
+  maskLocalPart = false
 ): string {
-  if (!maskLocalPart) return email;
+  if (!maskLocalPart) {
+    return email;
+  }
 
   const [localPart, domain] = email.split("@");
-  if (!domain) return email;
+  if (!domain) {
+    return email;
+  }
 
   const visibleChars = Math.min(3, Math.floor(localPart.length / 2));
-  const masked = localPart.substring(0, visibleChars) + "***";
+  const masked = localPart.slice(0, visibleChars) + "***";
 
   return `${masked}@${domain}`;
 }
@@ -128,11 +136,11 @@ export function createEmailTags(tags: Record<string, string>): Array<{
 /**
  * Get environment-specific email sender
  */
-export function getEmailSender(
-  customSender?: string
-): { email: string; name: string } {
-  const defaultEmail =
-    process.env.EMAIL_FROM || siteConfig.email.fromEmail;
+export function getEmailSender(customSender?: string): {
+  email: string;
+  name: string;
+} {
+  const defaultEmail = process.env.EMAIL_FROM || siteConfig.email.fromEmail;
   const defaultName = process.env.EMAIL_FROM_NAME || siteConfig.email.fromName;
 
   if (customSender) {

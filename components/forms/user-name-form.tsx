@@ -1,0 +1,100 @@
+"use client";
+
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useState, useTransition } from "react";
+import { useForm } from "react-hook-form";
+import { toast } from "sonner";
+import { type FormData, updateUserName } from "@/actions/update-user-name";
+import { SectionColumns } from "@/components/dashboard/section-columns";
+import { Icons } from "@/components/shared/icons";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import type { User } from "@/generated/prisma/client";
+import { userNameSchema } from "@/lib/validations/user";
+
+interface UserNameFormProps {
+  user: Pick<User, "id" | "name">;
+}
+
+export function UserNameForm({ user }: UserNameFormProps) {
+  const [updated, setUpdated] = useState(false);
+  const [isPending, startTransition] = useTransition();
+  const updateUserNameWithId = updateUserName.bind(null, user.id);
+
+  const checkUpdate = (value: any) => {
+    setUpdated(user.name !== value);
+  };
+
+  const {
+    handleSubmit,
+    register,
+    formState: { errors },
+  } = useForm<FormData>({
+    resolver: zodResolver(userNameSchema),
+    defaultValues: {
+      name: user?.name || "",
+    },
+  });
+
+  const onSubmit = handleSubmit((data) => {
+    startTransition(async () => {
+      const { status } = await updateUserNameWithId(data);
+
+      if (status === "success") {
+        // await update();
+        setUpdated(false);
+        toast.success("Your name has been updated.");
+      } else {
+        toast.error("Something went wrong.", {
+          description: "Your name was not updated. Please try again.",
+        });
+      }
+    });
+  });
+
+  return (
+    <form onSubmit={onSubmit}>
+      <SectionColumns
+        description="Please enter a display name you are comfortable with."
+        title="Your Name"
+      >
+        <div className="flex w-full items-center gap-2">
+          <Label className="sr-only" htmlFor="name">
+            Name
+          </Label>
+          <Input
+            className="flex-1"
+            id="name"
+            size={32}
+            {...register("name")}
+            onChange={(e) => checkUpdate(e.target.value)}
+          />
+          <Button
+            className="w-[67px] shrink-0 px-0 sm:w-[130px]"
+            // variant={updated ? "default" : "disable"}
+            disabled={isPending || !updated}
+            type="submit"
+          >
+            {isPending ? (
+              <Icons.spinner className="size-4 animate-spin" />
+            ) : (
+              <p>
+                Save
+                <span className="hidden sm:inline-flex">&nbsp;Changes</span>
+              </p>
+            )}
+          </Button>
+        </div>
+        <div className="flex flex-col justify-between p-1">
+          {errors?.name && (
+            <p className="pb-0.5 text-[13px] text-red-600">
+              {errors.name.message}
+            </p>
+          )}
+          <p className="text-[13px] text-muted-foreground">Max 32 characters</p>
+        </div>
+      </SectionColumns>
+    </form>
+  );
+}

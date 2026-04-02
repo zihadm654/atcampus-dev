@@ -1,5 +1,5 @@
-import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
+import { auth } from "@/lib/auth";
 import prisma from "@/lib/prisma";
 import type { CurrentUser } from "@/types/user";
 
@@ -22,6 +22,7 @@ export async function getCurrentUser(): Promise<CurrentUser> {
         email: true,
         name: true,
         image: true,
+        coverImage: true,
         phone: true,
         role: true,
         status: true,

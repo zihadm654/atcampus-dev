@@ -1,15 +1,11 @@
-import * as React from "react";
 import { Section, Text } from "@react-email/components";
-import type {
-  EmailTemplateRenderResult,
-  EmailTemplateData,
-} from "@/lib/notifications/types";
-import { EmailTemplateId } from "@/lib/notifications/types";
 import { siteConfig } from "@/lib/config";
-import {
-  EmailLayout,
-  PrimaryButton,
-} from "./components/email-layout";
+import type {
+  EmailTemplateData,
+  EmailTemplateId,
+  EmailTemplateRenderResult,
+} from "@/lib/notifications/types";
+import { EmailLayout, PrimaryButton } from "./components/email-layout";
 
 type PasswordResetData = EmailTemplateData[EmailTemplateId.PASSWORD_RESET];
 
@@ -26,20 +22,20 @@ export function PasswordReset({
 
   return (
     <EmailLayout
-      previewText={`Reset your ${siteConfig.name} password`}
       heading="Reset your password"
+      previewText={`Reset your ${siteConfig.name} password`}
     >
       <Text style={paragraphStyle}>Hi {recipient},</Text>
       <Text style={paragraphStyle}>
-        We received a request to reset your password for your {siteConfig.name} account.
-        Click the button below to create a new password.
+        We received a request to reset your password for your {siteConfig.name}{" "}
+        account. Click the button below to create a new password.
       </Text>
       <Section style={{ textAlign: "center" }}>
         <PrimaryButton href={resetUrl}>Reset Password</PrimaryButton>
       </Section>
       <Text style={paragraphStyle}>
-        This link will expire in <strong>{expiresInMinutes} minutes</strong>{" "}
-        for security reasons.
+        This link will expire in <strong>{expiresInMinutes} minutes</strong> for
+        security reasons.
       </Text>
       <Text style={paragraphStyle}>
         If you didn&apos;t request a password reset, you can safely ignore this
@@ -56,10 +52,7 @@ export function PasswordReset({
         If the button doesn&apos;t work, copy and paste this link into your
         browser:
         <br />
-        <a
-          href={resetUrl}
-          style={{ color: "#9B99FE", wordBreak: "break-all" }}
-        >
+        <a href={resetUrl} style={{ color: "#9B99FE", wordBreak: "break-all" }}>
           {resetUrl}
         </a>
       </Text>

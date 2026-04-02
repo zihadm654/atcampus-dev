@@ -1,9 +1,26 @@
 "use client";
 
-import { useState } from "react";
-import { toast } from "sonner";
 import { IconTrash } from "@tabler/icons-react";
 import { Loader2 } from "lucide-react";
+import { useState } from "react";
+import { toast } from "sonner";
+import {
+  removeMember,
+  updateMemberRole,
+} from "@/app/actions/workspace-members";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -20,26 +37,12 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
-import { updateMemberRole, removeMember } from "@/app/actions/workspace-members";
-import type { WorkspaceMemberWithUser, WorkspaceRole } from "@/types/workspace";
 import { formatDate } from "@/lib/format";
+import type { WorkspaceMemberWithUser, WorkspaceRole } from "@/types/workspace";
 
 interface MembersDataTableProps {
-  members: WorkspaceMemberWithUser[];
   currentUserId: string;
+  members: WorkspaceMemberWithUser[];
   onUpdate?: () => void;
 }
 
@@ -133,7 +136,10 @@ export function MembersDataTable({
         <TableBody>
           {members.length === 0 ? (
             <TableRow>
-              <TableCell colSpan={4} className="text-center text-muted-foreground">
+              <TableCell
+                className="text-center text-muted-foreground"
+                colSpan={4}
+              >
                 No members found
               </TableCell>
             </TableRow>
@@ -150,24 +156,24 @@ export function MembersDataTable({
                     <div className="flex items-center gap-3">
                       <Avatar className="h-8 w-8">
                         <AvatarImage
-                          src={member.user.image || undefined}
                           alt={member.user.name || member.user.email}
+                          src={member.user.image || undefined}
                         />
                         <AvatarFallback className="text-xs">
                           {getInitials(member.user.name, member.user.email)}
                         </AvatarFallback>
                       </Avatar>
                       <div className="flex flex-col">
-                        <span className="text-sm font-medium">
+                        <span className="font-medium text-sm">
                           {member.user.name || member.user.email}
                           {isCurrentUser && (
-                            <Badge variant="outline" className="ml-2">
+                            <Badge className="ml-2" variant="outline">
                               You
                             </Badge>
                           )}
                         </span>
                         {member.user.name && (
-                          <span className="text-xs text-muted-foreground">
+                          <span className="text-muted-foreground text-xs">
                             {member.user.email}
                           </span>
                         )}
@@ -183,11 +189,11 @@ export function MembersDataTable({
                       </Badge>
                     ) : (
                       <Select
-                        value={member.role}
+                        disabled={isUpdating || isRemoving}
                         onValueChange={(value) =>
                           handleRoleChange(member.id, value as WorkspaceRole)
                         }
-                        disabled={isUpdating || isRemoving}
+                        value={member.role}
                       >
                         <SelectTrigger className="w-[130px]">
                           <SelectValue />
@@ -204,7 +210,7 @@ export function MembersDataTable({
 
                   {/* Joined Date */}
                   <TableCell>
-                    <span className="text-sm text-muted-foreground">
+                    <span className="text-muted-foreground text-sm">
                       {formatDate(member.joinedAt)}
                     </span>
                   </TableCell>
@@ -215,9 +221,9 @@ export function MembersDataTable({
                       <AlertDialog>
                         <AlertDialogTrigger asChild>
                           <Button
-                            variant="ghost"
-                            size="icon-sm"
                             disabled={isUpdating || isRemoving}
+                            size="icon-sm"
+                            variant="ghost"
                           >
                             {isRemoving ? (
                               <Loader2 className="h-4 w-4 animate-spin" />
@@ -234,20 +240,20 @@ export function MembersDataTable({
                               <span className="font-semibold">
                                 {member.user.name || member.user.email}
                               </span>{" "}
-                              from this workspace? They will lose access to all workspace
-                              resources.
+                              from this workspace? They will lose access to all
+                              workspace resources.
                             </AlertDialogDescription>
                           </AlertDialogHeader>
                           <AlertDialogFooter>
                             <AlertDialogCancel>Cancel</AlertDialogCancel>
                             <AlertDialogAction
+                              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                               onClick={() =>
                                 handleRemoveMember(
                                   member.id,
                                   member.user.name || member.user.email
                                 )
                               }
-                              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                             >
                               Remove
                             </AlertDialogAction>

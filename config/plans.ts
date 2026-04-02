@@ -1,22 +1,22 @@
 export interface PlanFeature {
-  text: string;
   included: boolean;
+  text: string;
 }
 
 export interface Plan {
-  id: string;
-  name: string;
   description: string;
+  features: PlanFeature[];
+  id: string;
+  isPopular?: boolean;
+  name: string;
+  polarProductId?: string;
   price: {
     amount: number;
     currency: string;
     interval: "month" | "year" | "one_time";
     displayAmount: string;
   };
-  features: PlanFeature[];
-  polarProductId?: string;
   stripePriceId?: string;
-  isPopular?: boolean;
 }
 
 export const PLANS: Plan[] = [

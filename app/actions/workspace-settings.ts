@@ -1,23 +1,25 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import prisma from "@/lib/prisma";
-import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
-import { getCurrentUser } from "./user";
+import { auth } from "@/lib/auth";
+import prisma from "@/lib/prisma";
+import {
+  type CreateWorkspaceInput,
+  createWorkspaceSchema,
+  type UpdateWorkspaceInput,
+  updateWorkspaceSchema,
+} from "@/lib/validations/workspace";
 import type { ActionResult } from "@/types/actions";
 import type { WorkspaceWithRole } from "@/types/workspace";
-import {
-  createWorkspaceSchema,
-  updateWorkspaceSchema,
-  type CreateWorkspaceInput,
-  type UpdateWorkspaceInput,
-} from "@/lib/validations/workspace";
+import { getCurrentUser } from "./user";
 
 /**
  * Get the current user's default workspace with their role
  */
-export async function getCurrentWorkspace(): Promise<ActionResult<WorkspaceWithRole>> {
+export async function getCurrentWorkspace(): Promise<
+  ActionResult<WorkspaceWithRole>
+> {
   try {
     const user = await getCurrentUser();
 

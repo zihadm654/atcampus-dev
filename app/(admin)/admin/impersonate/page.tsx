@@ -1,14 +1,15 @@
+import { IconAlertCircle } from "@tabler/icons-react";
 import { Suspense } from "react";
 import { getUsers } from "@/app/actions/admin/users";
 import { ImpersonateUsersDataTable } from "@/components/admin/impersonate-users-data-table";
-import { Skeleton } from "@/components/ui/skeleton";
 import { DataTableSkeleton } from "@/components/data-table/data-table-skeleton";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { IconAlertCircle } from "@tabler/icons-react";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export const metadata = {
   title: "Impersonate User | Admin",
-  description: "Impersonate users to view the application from their perspective",
+  description:
+    "Impersonate users to view the application from their perspective",
 };
 
 interface PageProps {
@@ -25,8 +26,8 @@ interface PageProps {
 
 async function ImpersonateContent({ searchParams }: PageProps) {
   const params = await searchParams;
-  const page = params.page ? parseInt(params.page) : 1;
-  const pageSize = params.pageSize ? parseInt(params.pageSize) : 10;
+  const page = params.page ? Number.parseInt(params.page) : 1;
+  const pageSize = params.pageSize ? Number.parseInt(params.pageSize) : 10;
   const search = params.search;
   const sortBy = params.sortBy;
   const sortOrder = params.sortOrder;
@@ -43,7 +44,7 @@ async function ImpersonateContent({ searchParams }: PageProps) {
     status,
   });
 
-  if (!result.success || !result.data) {
+  if (!(result.success && result.data)) {
     return (
       <div className="flex h-[50vh] items-center justify-center">
         <div className="text-center">
@@ -69,7 +70,9 @@ export default function ImpersonatePage(props: PageProps) {
     <div className="container mx-auto px-4 py-8 sm:px-6 lg:px-8">
       <div className="flex flex-col gap-6">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Impersonate User</h1>
+          <h1 className="font-bold text-3xl tracking-tight">
+            Impersonate User
+          </h1>
           <p className="mt-1 text-muted-foreground">
             View the application from a user&apos;s perspective
           </p>
@@ -89,11 +92,6 @@ export default function ImpersonatePage(props: PageProps) {
         <Suspense
           fallback={
             <DataTableSkeleton
-              columnCount={5}
-              rowCount={10}
-              filterCount={2}
-              withViewOptions={true}
-              withPagination={true}
               cellRenderer={(rowIndex, colIndex) => {
                 if (colIndex === 0) {
                   return (
@@ -108,6 +106,11 @@ export default function ImpersonatePage(props: PageProps) {
                 }
                 return <Skeleton className="h-4 w-full" />;
               }}
+              columnCount={5}
+              filterCount={2}
+              rowCount={10}
+              withPagination={true}
+              withViewOptions={true}
             />
           }
         >

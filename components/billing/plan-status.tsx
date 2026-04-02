@@ -1,11 +1,11 @@
 "use client";
 
-import { billingService } from "@/lib/billing";
-import { authClient } from "@/lib/auth-client";
-import { Button } from "@/components/ui/button";
-import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { authClient } from "@/lib/auth-client";
 import type { Subscription } from "@/lib/billing";
+import { billingService } from "@/lib/billing";
 
 export function PlanStatus() {
   const { data: session } = authClient.useSession();
@@ -16,7 +16,7 @@ export function PlanStatus() {
 
   useEffect(() => {
     async function fetchSubscriptions() {
-      if (!isBillingEnabled || !session) {
+      if (!(isBillingEnabled && session)) {
         setLoading(false);
         return;
       }
@@ -47,19 +47,21 @@ export function PlanStatus() {
   // Loading state
   if (loading) {
     return (
-      <div className="flex items-center gap-2 text-sm text-muted-foreground">
+      <div className="flex items-center gap-2 text-muted-foreground text-sm">
         <span>Loading plan…</span>
       </div>
     );
   }
 
-  const activeSubscription = subscriptions.find((sub) => sub.status === "active");
+  const activeSubscription = subscriptions.find(
+    (sub) => sub.status === "active"
+  );
 
   // Show upgrade button if no active subscription
   if (!activeSubscription) {
     return (
       <div className="flex items-center gap-3">
-        <span className="text-sm text-muted-foreground">Free Plan</span>
+        <span className="text-muted-foreground text-sm">Free Plan</span>
         <Button
           onClick={() => router.push("/dashboard/billing")}
           size="sm"
@@ -74,7 +76,9 @@ export function PlanStatus() {
   // Show current plan with manage button
   return (
     <div className="flex items-center gap-3">
-      <span className="text-sm font-medium">{activeSubscription.productName || "Pro"}</span>
+      <span className="font-medium text-sm">
+        {activeSubscription.productName || "Pro"}
+      </span>
       <Button
         onClick={() => router.push("/dashboard/billing")}
         size="sm"

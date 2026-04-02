@@ -16,7 +16,6 @@ export default function CopyBox(props: { title: string; copy: string }) {
           </p>
         </div>
         <button
-          type="button"
           className="rounded-md p-1 transition-colors hover:bg-gray-200 active:bg-gray-300"
           onClick={() => {
             navigator.clipboard.writeText(props.copy);
@@ -24,6 +23,7 @@ export default function CopyBox(props: { title: string; copy: string }) {
             // toast.success("Copied to clipboard")
             setTimeout(() => setCopied(false), 3000);
           }}
+          type="button"
         >
           {copied ? (
             <IconCheck className="h-4 w-4 text-gray-500" />

@@ -1,0 +1,236 @@
+// ============================================================================
+// SKILLS & PROFESSIONAL PROFILE MODELS
+// ============================================================================
+
+// Unified Skill model with enhanced categorization and optimization
+model Skill {
+  id                String  @id @default(cuid())
+  name              String  @unique
+  description       String?
+  category          String?
+  subcategory       String?
+  yearsOfExperience Int     @default(0)
+
+  // Skill metadata for better organization and search
+  isVerified     Boolean    @default(false)
+  tags           String[]   @default([])
+  difficulty     SkillLevel // BEGINNER, INTERMEDIATE, EXPERT
+  estimatedHours Int? // Estimated learning time
+
+  createdAt DateTime @default(now()) @map(name: "created_at")
+  updatedAt DateTime @updatedAt @map(name: "updated_at")
+
+  // Direct relationships for efficient querying
+  userSkills        UserSkill[]
+  skillEndorsements SkillEndorsement[]
+  courseSkills      CourseSkill[]
+  jobSkills         JobSkill[]
+
+  @@index([yearsOfExperience])
+  @@index([category])
+  @@index([subcategory])
+  @@index([tags])
+  @@index([isVerified])
+  @@index([difficulty])
+  @@map(name: "skills")
+}
+
+// Optimized UserSkill model with direct skill reference and enhanced tracking
+model UserSkill {
+  id      String @id @default(cuid())
+  userId  String
+  user    User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  skillId String
+  skill   Skill  @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  // Soft delete fields
+  deletedAt DateTime?
+  isDeleted Boolean   @default(false)
+
+  createdAt DateTime @default(now()) @map(name: "created_at")
+  updatedAt DateTime @updatedAt @map(name: "updated_at")
+
+  // Relationships for endorsements and usage tracking
+  endorsements SkillEndorsement[]
+
+  @@unique([userId, skillId, isDeleted])
+  @@index([userId])
+  @@index([skillId])
+  @@index([createdAt])
+  @@index([isDeleted])
+  @@map(name: "user_skills")
+}
+
+// Enhanced SkillEndorsement model with additional context
+model SkillEndorsement {
+  id          String    @id @default(cuid())
+  userSkillId String
+  userSkill   UserSkill @relation(fields: [userSkillId], references: [id], onDelete: Cascade)
+  endorserId  String
+  endorser    User      @relation(fields: [endorserId], references: [id], onDelete: Cascade)
+  skillId     String
+  skill       Skill     @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  // Endorsement details
+  comment String?
+  rating  Int? // 1-5 rating
+
+  createdAt DateTime @default(now()) @map(name: "created_at")
+  updatedAt DateTime @updatedAt @map(name: "updated_at")
+
+  @@unique([userSkillId, endorserId])
+  @@index([endorserId])
+  @@index([skillId])
+  @@index([rating])
+  @@index([createdAt])
+  @@map(name: "skill_endorsements")
+}
+
+// ============================================================================
+// SKILL RELATIONSHIP MODELS
+// ============================================================================
+
+// NOTE: CourseSkill and JobSkill share common structure:
+// - importanceLevel (REQUIRED, PREFERRED, BONUS)
+// - weight (0.0 - 1.0 for skill importance)
+// Consider abstracting to a base model in future iterations
+
+// Junction table for Course-Skill relationships with metadata
+model CourseSkill {
+  id       String @id @default(cuid())
+  courseId String
+  course   Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  skillId  String
+  skill    Skill  @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  // Relationship metadata
+  importanceLevel String? // REQUIRED, PREFERRED, BONUS
+  weight          Float? // 0.0 - 1.0 for skill importance in course
+
+  // Soft delete fields
+  deletedAt DateTime?
+  isDeleted Boolean   @default(false)
+
+  createdAt DateTime @default(now()) @map(name: "created_at")
+  updatedAt DateTime @updatedAt @map(name: "updated_at")
+
+  @@unique([courseId, skillId, isDeleted])
+  @@index([skillId])
+  @@index([importanceLevel])
+  @@index([courseId])
+  @@index([weight])
+  @@index([isDeleted])
+  @@map(name: "course_skills")
+}
+
+// Junction table for Job-Skill relationships with metadata
+model JobSkill {
+  id      String @id @default(cuid())
+  jobId   String
+  job     Job    @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  skillId String
+  skill   Skill  @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  // Relationship metadata
+  importanceLevel String? // REQUIRED, PREFERRED, BONUS
+  weight          Float? // 0.0 - 1.0 for skill importance in job
+  yearsRequired   Int? // Minimum years of experience required
+
+  // Soft delete fields
+  deletedAt DateTime?
+  isDeleted Boolean   @default(false)
+
+  createdAt DateTime @default(now()) @map(name: "created_at")
+  updatedAt DateTime @updatedAt @map(name: "updated_at")
+
+  @@unique([jobId, skillId, isDeleted])
+  @@index([skillId])
+  @@index([importanceLevel])
+  @@index([jobId])
+  @@index([weight])
+  @@index([yearsRequired])
+  @@index([isDeleted])
+  @@map(name: "job_skills")
+}
+
+model Education {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  institution String
+  degree      String
+  field       String
+  startDate   DateTime
+  endDate     DateTime?
+  grade       String?
+  description String?
+
+  createdAt DateTime @default(now()) @map(name: "created_at")
+  updatedAt DateTime @updatedAt @map(name: "updated_at")
+
+  @@index([userId, startDate])
+  @@map(name: "education")
+}
+
+model Experience {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  title       String
+  company     String
+  location    String?
+  type        String // Full-time, Part-time, Internship, etc.
+  startDate   DateTime
+  endDate     DateTime?
+  current     Boolean   @default(false)
+  description String?
+
+  createdAt DateTime @default(now()) @map(name: "created_at")
+  updatedAt DateTime @updatedAt @map(name: "updated_at")
+
+  @@index([userId, startDate])
+  @@map(name: "experiences")
+}
+
+// ============================================================================
+// NOTIFICATION SYSTEM
+// ============================================================================
+
+model Notification {
+  id          String @id @default(cuid())
+  recipientId String
+  recipient   User   @relation("Recipient", fields: [recipientId], references: [id], onDelete: Cascade)
+  issuerId    String
+  issuer      User   @relation("Issuer", fields: [issuerId], references: [id], onDelete: Cascade)
+
+  type    NotificationType
+  title   String?
+  message String?
+  read    Boolean          @default(false)
+
+  // Polymorphic references
+  postId       String?
+  post         Post?                @relation(fields: [postId], references: [id], onDelete: Cascade)
+  commentId    String?
+  comment      Comment?             @relation(fields: [commentId], references: [id], onDelete: Cascade)
+  jobId        String?
+  job          Job?                 @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  researchId   String?
+  research     Research?            @relation(fields: [researchId], references: [id], onDelete: Cascade)
+  courseId     String?
+  course       Course?              @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  invitationId String?
+  invitation   WorkspaceInvitation? @relation(fields: [invitationId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now()) @map(name: "created_at")
+  updatedAt DateTime @updatedAt @map(name: "updated_at")
+
+  user   User?   @relation(fields: [userId], references: [id])
+  userId String?
+
+  @@index([recipientId, read, createdAt])
+  @@index([type, createdAt])
+  @@map(name: "notifications")
+}

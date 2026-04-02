@@ -1,0 +1,147 @@
+// Role enum for workspace members
+enum Role {
+  OWNER
+  ADMIN
+  MEMBER
+  VIEWER
+}
+
+// User role enum for application-wide permissions
+enum UserRole {
+  user
+  admin
+  professor
+  institution
+  organization
+}
+
+// User account status enum
+enum UserStatus {
+  PENDING
+  ACTIVE
+  SUSPENDED
+  DELETED
+}
+
+enum CourseStatus {
+  DRAFT // Course is being created, not yet submitted for review
+  UNDER_REVIEW // has been submitted and is pending review
+  PUBLISHED // Course is approved and visible to students
+  ARCHIVED // Course is no longer active but kept for records
+  REJECTED // Course has been reviewed and rejected
+  NEEDS_REVISION // Course requires changes before re-submission
+}
+
+enum EnrollmentStatus {
+  PENDING
+  ENROLLED
+  ACTIVE
+  COMPLETED
+  DROPPED
+  SUSPENDED
+}
+
+enum ApplicationStatus {
+  PENDING
+  UNDER_REVIEW
+  ACCEPTED
+  REJECTED
+  WITHDRAWN
+}
+
+enum CollaborationStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+  EXPIRED
+}
+
+enum NotificationType {
+  LIKE
+  FOLLOW
+  FOLLOW_REQUEST
+  FOLLOW_REQUEST_ACCEPTED
+  COMMENT
+  POST
+  JOB_APPLICATION
+  COURSE_ENROLLMENT
+  RESEARCH_COLLABORATION
+  SYSTEM_ANNOUNCEMENT
+  PROFESSOR_INVITATION
+  COURSE_APPROVAL_REQUEST
+  COURSE_APPROVAL_RESULT
+}
+
+enum MediaType {
+  IMAGE
+  VIDEO
+  PDF
+  DOCUMENT
+  AUDIO
+}
+
+enum SkillLevel {
+  BEGINNER
+  INTERMEDIATE
+  EXPERT
+}
+
+enum JobType {
+  FULL_TIME
+  PART_TIME
+  INTERNSHIP
+  CONTRACT
+  RESEARCH_ASSISTANT
+}
+
+enum ExperienceLevel {
+  ENTRY_LEVEL
+  MID_LEVEL
+  SENIOR_LEVEL
+  EXECUTIVE
+}
+
+enum EventStatus {
+  DRAFT
+  PUBLISHED
+  CANCELLED
+  COMPLETED
+}
+
+enum EventType {
+  WORKSHOP
+  SEMINAR
+  CONFERENCE
+  NETWORKING
+  SOCIAL
+  COMPETITION
+  WEBINAR
+  OTHER
+}
+
+enum ClubType {
+  ACADEMIC
+  SPORTS
+  CULTURAL
+  TECHNICAL
+  SOCIAL
+  HOBBY
+  PROFESSIONAL
+  OTHER
+}
+
+enum ClubMemberRole {
+  PRESIDENT
+  VICE_PRESIDENT
+  SECRETARY
+  TREASURER
+  MEMBER
+  ADVISOR
+}
+
+enum AttendanceStatus {
+  REGISTERED
+  ATTENDED
+  CANCELLED
+  NO_SHOW
+}

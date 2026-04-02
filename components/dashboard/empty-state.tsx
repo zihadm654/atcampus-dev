@@ -1,6 +1,6 @@
-import { RocketIcon, ArrowUpRightIcon } from "lucide-react"
+import { ArrowUpRightIcon, RocketIcon } from "lucide-react";
 
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/ui/button";
 import {
   Empty,
   EmptyContent,
@@ -8,7 +8,7 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@/components/ui/empty"
+} from "@/components/ui/empty";
 
 export function DashboardEmptyState() {
   return (
@@ -26,23 +26,23 @@ export function DashboardEmptyState() {
       <EmptyContent>
         <div className="flex gap-2">
           <Button asChild>
-            <a href="#">Create Project</a>
+            <a href="/#">Create Project</a>
           </Button>
-          <Button variant="outline" asChild>
-            <a href="#">Browse Templates</a>
+          <Button asChild variant="outline">
+            <a href="/#">Browse Templates</a>
           </Button>
         </div>
       </EmptyContent>
       <Button
-        variant="link"
         asChild
         className="text-muted-foreground"
         size="sm"
+        variant="link"
       >
-        <a href="#">
+        <a href="/#">
           View Documentation <ArrowUpRightIcon className="ml-1 h-4 w-4" />
         </a>
       </Button>
     </Empty>
-  )
+  );
 }

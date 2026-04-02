@@ -1,13 +1,13 @@
 import {
-  EmailTemplateId,
   type EmailTemplateData,
+  EmailTemplateId,
   type EmailTemplateRenderResult,
 } from "@/lib/notifications/types";
+import { emailVerificationTemplate } from "./templates/email-verification";
+import { magicLinkTemplate } from "./templates/magic-link";
+import { passwordResetTemplate } from "./templates/password-reset";
 import { welcomeEmailTemplate } from "./templates/welcome-email";
 import { workspaceInvitationTemplate } from "./templates/workspace-invitation";
-import { emailVerificationTemplate } from "./templates/email-verification";
-import { passwordResetTemplate } from "./templates/password-reset";
-import { magicLinkTemplate } from "./templates/magic-link";
 
 /**
  * Type-safe email template registry

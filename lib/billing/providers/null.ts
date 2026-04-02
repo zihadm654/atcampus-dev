@@ -35,7 +35,10 @@ export class NullBillingProvider implements BillingProvider {
     return [];
   }
 
-  async cancelSubscription(_subscriptionId: string, _immediately?: boolean): Promise<void> {
+  async cancelSubscription(
+    _subscriptionId: string,
+    _immediately?: boolean
+  ): Promise<void> {
     throw new BillingNotEnabledError();
   }
 }

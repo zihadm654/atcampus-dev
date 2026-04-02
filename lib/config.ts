@@ -1,8 +1,8 @@
 export const siteConfig = {
-  name: "HagenKit",
-  title: "HagenKit – Production-ready SaaS boilerplate",
+  name: "AtCampus",
+  title: "AtCampus – ",
   description:
-    "HagenKit by Codehagen is a production-ready boilerplate for SaaS apps, combining design, auth, and billing into a unified starter kit.",
+    "Atcampus by zihadm654 is a production-ready multi-tenent linkedin like closed community driven platform for university, combining design, auth, and billing into a unified starter kit.",
   url: "https://www.prismstack.com/hagenkit",
   ogImage: "/og.png",
   upgrade: {

@@ -1,0 +1,65 @@
+// ============================================================================
+// RESEARCH & COLLABORATION MODELS
+// ============================================================================
+
+model Research {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  title       String
+  description String
+  field       String?
+  keywords    String[]
+
+  isActive Boolean @default(true)
+
+  createdAt DateTime @default(now()) @map(name: "created_at")
+  updatedAt DateTime @updatedAt @map(name: "updated_at")
+
+  attachments           Media[]
+  savedResearch         SavedResearch[]
+  collaborationRequests CollaborationRequest[]
+  collaborators         User[]                 @relation("ResearchCollaborators")
+  collaboratorIds       String[]
+  notifications         Notification[]
+
+  @@index([userId, isActive])
+  @@index([field])
+  @@index([createdAt])
+  @@map(name: "researches")
+}
+
+model CollaborationRequest {
+  id          String   @id @default(cuid())
+  researchId  String
+  research    Research @relation(fields: [researchId], references: [id], onDelete: Cascade)
+  requesterId String
+  requester   User     @relation("CollaborationRequester", fields: [requesterId], references: [id], onDelete: Cascade)
+
+  message String?
+  status  CollaborationStatus @default(PENDING)
+
+  createdAt DateTime @default(now()) @map(name: "created_at")
+  updatedAt DateTime @updatedAt @map(name: "updated_at")
+
+  @@unique([researchId, requesterId])
+  @@index([requesterId, status])
+  @@index([researchId, status])
+  @@map(name: "collaboration_requests")
+}
+
+model SavedResearch {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  researchId String
+  research   Research @relation(fields: [researchId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now()) @map(name: "created_at")
+  updatedAt DateTime @updatedAt @map(name: "updated_at")
+
+  @@unique([userId, researchId])
+  @@index([userId, createdAt])
+  @@map(name: "saved_researches")
+}

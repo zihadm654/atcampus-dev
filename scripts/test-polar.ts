@@ -1,13 +1,13 @@
 #!/usr/bin/env tsx
 /**
  * Polar Integration Test Script
- * 
+ *
  * This script tests your Polar integration to ensure:
  * - Environment variables are configured correctly
  * - API connection is working
  * - You can create checkout sessions
  * - Products are accessible
- * 
+ *
  * Usage: pnpm test:polar
  */
 
@@ -22,18 +22,18 @@ const REQUIRED_VARS = ["POLAR_ACCESS_TOKEN", "POLAR_SERVER"];
 
 function checkEnvVars(): boolean {
   console.log("🔍 Checking environment variables...\n");
-  
+
   let allPresent = true;
   for (const varName of REQUIRED_VARS) {
     const value = process.env[varName];
-    if (!value) {
+    if (value) {
+      console.log(`✅ ${varName}: ${value.slice(0, 10)}...`);
+    } else {
       console.error(`❌ Missing: ${varName}`);
       allPresent = false;
-    } else {
-      console.log(`✅ ${varName}: ${value.substring(0, 10)}...`);
     }
   }
-  
+
   console.log("");
   return allPresent;
 }
@@ -44,7 +44,8 @@ async function testPolarConnection() {
   try {
     const client = new Polar({
       accessToken: process.env.POLAR_ACCESS_TOKEN,
-      server: process.env.POLAR_SERVER === "production" ? "production" : "sandbox",
+      server:
+        process.env.POLAR_SERVER === "production" ? "production" : "sandbox",
     });
 
     // Test connection by attempting to list products
@@ -53,8 +54,10 @@ async function testPolarConnection() {
       organizationId: process.env.POLAR_ORG_ID,
     });
 
-    console.log(`✅ Successfully connected to Polar ${process.env.POLAR_SERVER} API`);
-    console.log(`📦 Found products in organization\n`);
+    console.log(
+      `✅ Successfully connected to Polar ${process.env.POLAR_SERVER} API`
+    );
+    console.log("📦 Found products in organization\n");
 
     return { client };
   } catch (error: any) {
@@ -73,18 +76,22 @@ async function listProducts(client: Polar) {
     });
 
     // Check if response has items array (paginated response)
-    const allProducts = response.items || response.result?.items || [];
+    const allProducts = response.result?.items || [];
 
     if (allProducts.length === 0) {
-      console.log("⚠️  No products found. Create some in your Polar dashboard first.");
+      console.log(
+        "⚠️  No products found. Create some in your Polar dashboard first."
+      );
       return [];
     }
 
     allProducts.forEach((product: any, index: number) => {
       console.log(`${index + 1}. ${product.name}`);
       console.log(`   ID: ${product.id}`);
-      console.log(`   Type: ${product.is_recurring ? 'Subscription (' + (product.recurring_interval || 'N/A') + ')' : 'One-time'}`);
-      console.log(`   Status: ${product.is_archived ? 'Archived' : 'Active'}`);
+      console.log(
+        `   Type: ${product.is_recurring ? "Subscription (" + (product.recurring_interval || "N/A") + ")" : "One-time"}`
+      );
+      console.log(`   Status: ${product.is_archived ? "Archived" : "Active"}`);
       console.log("");
     });
 
@@ -98,7 +105,7 @@ async function listProducts(client: Polar) {
 
 async function testCheckoutCreation(client: Polar, products: any[]) {
   console.log("🛒 Testing checkout session creation...\n");
-  
+
   try {
     if (products.length === 0) {
       console.log("⚠️  Skipping checkout test - no products available");
@@ -113,7 +120,7 @@ async function testCheckoutCreation(client: Polar, products: any[]) {
       successUrl: "http://localhost:3000/dashboard/billing?success=true",
     });
 
-    console.log(`✅ Checkout session created successfully`);
+    console.log("✅ Checkout session created successfully");
     console.log(`   Checkout URL: ${checkout.url}`);
     console.log(`   ID: ${checkout.id}`);
     console.log("");
@@ -154,7 +161,7 @@ async function main() {
   console.log("╔════════════════════════════════════════╗");
   console.log("║   ✅ All tests completed!              ║");
   console.log("╚════════════════════════════════════════╝\n");
-  
+
   console.log("Next steps:");
   console.log("1. Copy Product IDs from above to config/plans.ts");
   console.log("2. Set up your webhook URL in Polar dashboard");

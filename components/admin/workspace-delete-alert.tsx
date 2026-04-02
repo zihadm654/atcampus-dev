@@ -1,6 +1,9 @@
 "use client";
 
+import { Loader2 } from "lucide-react";
+import { useRouter } from "next/navigation";
 import * as React from "react";
+import { toast } from "sonner";
 import { deleteWorkspace } from "@/app/actions/admin/workspaces";
 import {
   AlertDialog,
@@ -12,18 +15,19 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { toast } from "sonner";
-import { Loader2 } from "lucide-react";
-import { useRouter } from "next/navigation";
 import type { WorkspaceDeleteFields } from "@/types/admin";
 
 interface WorkspaceDeleteAlertProps {
-  workspace: WorkspaceDeleteFields;
-  open: boolean;
   onOpenChange: (open: boolean) => void;
+  open: boolean;
+  workspace: WorkspaceDeleteFields;
 }
 
-export function WorkspaceDeleteAlert({ workspace, open, onOpenChange }: WorkspaceDeleteAlertProps) {
+export function WorkspaceDeleteAlert({
+  workspace,
+  open,
+  onOpenChange,
+}: WorkspaceDeleteAlertProps) {
   const [isLoading, setIsLoading] = React.useState(false);
   const router = useRouter();
 
@@ -48,7 +52,7 @@ export function WorkspaceDeleteAlert({ workspace, open, onOpenChange }: Workspac
   }
 
   return (
-    <AlertDialog open={open} onOpenChange={onOpenChange}>
+    <AlertDialog onOpenChange={onOpenChange} open={open}>
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
@@ -56,13 +60,13 @@ export function WorkspaceDeleteAlert({ workspace, open, onOpenChange }: Workspac
             <p>
               This will permanently delete the workspace{" "}
               <span className="font-semibold">{workspace.name}</span> (
-              <span className="font-mono text-sm">{workspace.slug}</span>) and all
-              associated data.
+              <span className="font-mono text-sm">{workspace.slug}</span>) and
+              all associated data.
             </p>
             <p className="text-destructive">
               This action cannot be undone. The following will also be deleted:
             </p>
-            <ul className="list-disc list-inside space-y-1 text-sm">
+            <ul className="list-inside list-disc space-y-1 text-sm">
               <li>All workspace members</li>
               <li>Pending invitations</li>
               <li>Workspace sessions</li>
@@ -72,12 +76,12 @@ export function WorkspaceDeleteAlert({ workspace, open, onOpenChange }: Workspac
         <AlertDialogFooter>
           <AlertDialogCancel disabled={isLoading}>Cancel</AlertDialogCancel>
           <AlertDialogAction
+            className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+            disabled={isLoading}
             onClick={(e) => {
               e.preventDefault();
               handleDelete();
             }}
-            disabled={isLoading}
-            className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
           >
             {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
             Delete Workspace

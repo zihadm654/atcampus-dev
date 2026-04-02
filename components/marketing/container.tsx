@@ -10,13 +10,13 @@ export const Container = ({
   return (
     <div
       className={cn(
-        "bg-muted/50 @container border-t [--color-border:var(--color-border-illustration)]",
+        "@container border-t bg-muted/50 [--color-border:var(--color-border-illustration)]",
         className
       )}
     >
-      <div className="mx-auto max-w-6xl px-2 lg:px-6">
+      <div className="mx-auto max-w-7xl px-2 lg:px-6">
         <div className="border-x px-2 lg:px-2">
-          <div data-slot="content" className="relative border-x py-16 lg:py-24">
+          <div className="relative border-x py-16 lg:py-24" data-slot="content">
             {children}
           </div>
         </div>

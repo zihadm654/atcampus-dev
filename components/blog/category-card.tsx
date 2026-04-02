@@ -1,8 +1,8 @@
 "use client";
 
 import {
+  type MotionValue,
   motion,
-  MotionValue,
   useMotionTemplate,
   useMotionValue,
 } from "motion/react";
@@ -31,10 +31,10 @@ function GridPattern({
     <svg aria-hidden="true" {...props}>
       <defs>
         <pattern
-          id={patternId}
-          width={width}
           height={height}
+          id={patternId}
           patternUnits="userSpaceOnUse"
+          width={width}
           x={x}
           y={y}
         >
@@ -42,19 +42,19 @@ function GridPattern({
         </pattern>
       </defs>
       <rect
-        width="100%"
+        fill={`url(#${patternId})`}
         height="100%"
         strokeWidth={0}
-        fill={`url(#${patternId})`}
+        width="100%"
       />
       {squares && (
-        <svg x={x} y={y} className="overflow-visible">
+        <svg className="overflow-visible" x={x} y={y}>
           {squares.map(([x, y]) => (
             <rect
-              strokeWidth="0"
-              key={`${x}-${y}`}
-              width={width + 1}
               height={height + 1}
+              key={`${x}-${y}`}
+              strokeWidth="0"
+              width={width + 1}
               x={x * width}
               y={y * height}
             />
@@ -81,10 +81,10 @@ function CardPattern({
     <div className="pointer-events-none">
       <div className="absolute inset-0 rounded-2xl transition duration-300 [mask-image:linear-gradient(white,transparent)] group-hover:opacity-50">
         <GridPattern
-          width={72}
-          height={56}
-          x="50%"
           className="absolute inset-x-0 inset-y-[-30%] h-[160%] w-full skew-y-[-18deg] fill-black/[0.02] stroke-black/5"
+          height={56}
+          width={72}
+          x="50%"
           {...gridProps}
         />
       </div>
@@ -97,10 +97,10 @@ function CardPattern({
         style={style}
       >
         <GridPattern
-          width={72}
-          height={56}
-          x="50%"
           className="absolute inset-x-0 inset-y-[-30%] h-[160%] w-full skew-y-[-18deg] fill-black/50 stroke-black/70"
+          height={56}
+          width={72}
+          x="50%"
           {...gridProps}
         />
       </motion.div>
@@ -143,21 +143,21 @@ export default function CategoryCard({
 
   return (
     <div
+      className="group relative flex rounded-2xl bg-gray-50 transition-shadow hover:shadow-gray-900/5 hover:shadow-md"
       key={href}
       onMouseMove={onMouseMove}
-      className="group relative flex rounded-2xl bg-gray-50 transition-shadow hover:shadow-md hover:shadow-gray-900/5"
     >
       <CardPattern {...pattern} mouseX={mouseX} mouseY={mouseY} />
-      <div className="absolute inset-0 rounded-2xl ring-1 ring-inset ring-gray-200 group-hover:ring-gray-900/10" />
+      <div className="absolute inset-0 rounded-2xl ring-1 ring-gray-200 ring-inset group-hover:ring-gray-900/10" />
       <div className="relative rounded-2xl p-6 pt-16">
         {icon}
-        <h3 className="mt-4 font-semibold leading-7 text-gray-900">
+        <h3 className="mt-4 font-semibold text-gray-900 leading-7">
           <Link href={href}>
             <span className="absolute inset-0 rounded-2xl" />
             {name}
           </Link>
         </h3>
-        <p className="mt-1 text-sm text-gray-600">{description}</p>
+        <p className="mt-1 text-gray-600 text-sm">{description}</p>
       </div>
     </div>
   );

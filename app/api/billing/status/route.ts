@@ -1,6 +1,6 @@
+import { Polar } from "@polar-sh/sdk";
 import { NextResponse } from "next/server";
 import { getBillingStatus } from "@/lib/billing/config";
-import { Polar } from "@polar-sh/sdk";
 
 /**
  * GET /api/billing/status
@@ -15,7 +15,8 @@ export async function GET() {
     try {
       const polar = new Polar({
         accessToken: process.env.POLAR_ACCESS_TOKEN!,
-        server: (process.env.POLAR_SERVER as "sandbox" | "production") || "sandbox",
+        server:
+          (process.env.POLAR_SERVER as "sandbox" | "production") || "sandbox",
       });
 
       // Make a simple API call to validate the token
@@ -25,7 +26,8 @@ export async function GET() {
         break; // Just need to check if the call succeeds
       }
     } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : String(error);
+      const errorMessage =
+        error instanceof Error ? error.message : String(error);
 
       // Check if this is an invalid credentials error
       if (

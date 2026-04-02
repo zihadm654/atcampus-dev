@@ -1,12 +1,25 @@
-import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
+import { GeistSans } from "geist/font/sans";
 import { Toaster } from "sonner";
 import "./globals.css";
+import { NextSSRPlugin } from "@uploadthing/react/next-ssr-plugin";
+import type { Metadata } from "next";
+import { connection } from "next/server"; // [!code ++]
+import { NuqsAdapter } from "nuqs/adapters/next/app";
+import { Suspense } from "react"; // [!code ++]
+import { extractRouterConfig } from "uploadthing/server";
+import { TailwindIndicator } from "@/components/tailwind-indicator";
 import { ThemeProvider } from "@/components/ui/theme-provider";
 import { constructMetadata } from "@/lib/constructMetadata";
-import { NuqsAdapter } from "nuqs/adapters/next/app";
+import ReactQueryProvider from "@/utils/ReactQueryProvider";
+import { ourFileRouter } from "./api/uploadthing/core";
 
-export const metadata = constructMetadata();
+async function UTSSR() {
+  await connection(); // [!code ++]
+
+  return <NextSSRPlugin routerConfig={extractRouterConfig(ourFileRouter)} />;
+}
+export const metadata: Metadata = constructMetadata();
 
 export default function RootLayout({
   children,
@@ -16,21 +29,27 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning={true}>
       <body
-        className={`${GeistSans.variable} ${GeistMono.variable} antialiased font-sans`}
+        className={`${GeistSans.variable} ${GeistMono.variable} font-sans antialiased`}
       >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="light"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <NuqsAdapter>
-            <div className="min-h-screen bg-background">
-              <main>{children}</main>
-            </div>
-            <Toaster />
-          </NuqsAdapter>
-        </ThemeProvider>
+        <Suspense>
+          <UTSSR />
+        </Suspense>
+        <ReactQueryProvider>
+          <ThemeProvider
+            attribute="class"
+            defaultTheme="light"
+            disableTransitionOnChange
+            enableSystem
+          >
+            <NuqsAdapter>
+              <div className="min-h-screen bg-background">
+                <main>{children}</main>
+              </div>
+              <Toaster closeButton richColors />
+              <TailwindIndicator />
+            </NuqsAdapter>
+          </ThemeProvider>
+        </ReactQueryProvider>
       </body>
     </html>
   );

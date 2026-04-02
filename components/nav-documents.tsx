@@ -1,7 +1,7 @@
 "use client";
 
+import { type Icon, IconShield } from "@tabler/icons-react";
 import Link from "next/link";
-import { IconShield, type Icon } from "@tabler/icons-react";
 import {
   SidebarGroup,
   SidebarGroupLabel,
@@ -22,7 +22,7 @@ export function NavDocuments({
   return (
     <SidebarGroup className="group-data-[collapsible=icon]:hidden">
       <SidebarGroupLabel className="flex items-center gap-2">
-        <IconShield className="size-4" aria-hidden />
+        <IconShield aria-hidden className="size-4" />
         <span>Admin</span>
       </SidebarGroupLabel>
       <SidebarMenu>

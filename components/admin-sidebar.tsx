@@ -1,6 +1,5 @@
 "use client";
 
-import * as React from "react";
 import {
   IconArrowLeft,
   IconBook,
@@ -15,8 +14,7 @@ import {
   IconUserCog,
   IconUsers,
 } from "@tabler/icons-react";
-import type { SidebarUser } from "@/types/user";
-
+import type * as React from "react";
 import { NavMain } from "@/components/nav-main";
 import { NavSecondary } from "@/components/nav-secondary";
 import { NavUser } from "@/components/nav-user";
@@ -29,6 +27,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
+import type { SidebarUser } from "@/types/user";
 
 const data = {
   navMain: [
@@ -114,7 +113,7 @@ export function AdminSidebar({
             >
               <a href="/dashboard">
                 <IconInnerShadowTop className="size-5!" />
-                <span className="text-base font-semibold">HagenKit Admin</span>
+                <span className="font-semibold text-base">HagenKit Admin</span>
               </a>
             </SidebarMenuButton>
           </SidebarMenuItem>
@@ -122,7 +121,7 @@ export function AdminSidebar({
       </SidebarHeader>
       <SidebarContent>
         <NavMain items={data.navMain} />
-        <NavSecondary items={data.navSecondary} className="mt-auto" />
+        <NavSecondary className="mt-auto" items={data.navSecondary} />
       </SidebarContent>
       <SidebarFooter>{user && <NavUser user={user} />}</SidebarFooter>
     </Sidebar>

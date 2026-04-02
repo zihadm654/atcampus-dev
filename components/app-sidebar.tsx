@@ -1,26 +1,21 @@
 "use client";
 
-import * as React from "react";
 import {
   IconCamera,
   IconChartBar,
   IconDashboard,
-  IconDatabase,
   IconFileAi,
   IconFileDescription,
-  IconFileWord,
   IconFolder,
   IconHelp,
   IconInnerShadowTop,
   IconListDetails,
-  IconReport,
   IconSearch,
   IconSettings,
   IconSparkles,
   IconUsers,
 } from "@tabler/icons-react";
-import type { SidebarUser } from "@/types/user";
-
+import type * as React from "react";
 import { NavDocuments } from "@/components/nav-documents";
 import { NavMain } from "@/components/nav-main";
 import { NavSecondary } from "@/components/nav-secondary";
@@ -34,6 +29,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
+import type { SidebarUser } from "@/types/user";
 
 const data = {
   user: {
@@ -171,11 +167,11 @@ export function AppSidebar({
           <SidebarMenuItem>
             <SidebarMenuButton
               asChild
-              className="data-[slot=sidebar-menu-button]:!p-1.5"
+              className="data-[slot=sidebar-menu-button]:p-1.5!"
             >
-              <a href="/" aria-label="HagenKit home">
-                <IconInnerShadowTop className="!size-5" />
-                <span className="text-base font-semibold">HagenKit</span>
+              <a aria-label="AtCampus home" href="/">
+                <IconInnerShadowTop className="size-5!" />
+                <span className="font-semibold text-base">AtCampus</span>
               </a>
             </SidebarMenuButton>
           </SidebarMenuItem>
@@ -184,7 +180,7 @@ export function AppSidebar({
       <SidebarContent>
         <NavMain items={data.navMain} />
         {user?.role === "admin" && <NavDocuments items={data.admin} />}
-        <NavSecondary items={data.navSecondary} className="mt-auto" />
+        <NavSecondary className="mt-auto" items={data.navSecondary} />
       </SidebarContent>
       <SidebarFooter>{user && <NavUser user={user} />}</SidebarFooter>
     </Sidebar>

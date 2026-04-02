@@ -1,12 +1,12 @@
-import { notFound } from "next/navigation";
 import { allHelpPosts } from "content-collections";
-import { POPULAR_ARTICLES, HELP_CATEGORIES } from "@/lib/blog/content";
+import { ChevronRight } from "lucide-react";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import HelpArticleLink from "@/components/blog/help-article-link";
 import MaxWidthWrapper from "@/components/blog/max-width-wrapper";
 import SearchButton from "@/components/blog/search-button";
-import Link from "next/link";
-import { ChevronRight } from "lucide-react";
-import HelpArticleLink from "@/components/blog/help-article-link";
-import { Metadata } from "next";
+import { HELP_CATEGORIES, POPULAR_ARTICLES } from "@/lib/blog/content";
 import { constructMetadata } from "@/lib/constructMetadata";
 
 export async function generateStaticParams() {
@@ -54,18 +54,21 @@ export default async function HelpCategory({
   const articles = allHelpPosts
     .filter((post) => post.categories.includes(data.slug))
     // order by POPULAR_ARTICLES
-    .reduce((acc, curr) => {
-      if (POPULAR_ARTICLES.includes(curr.slug)) {
-        acc.unshift(curr);
-      } else {
-        acc.push(curr);
-      }
-      return acc;
-    }, [] as typeof allHelpPosts);
+    .reduce(
+      (acc, curr) => {
+        if (POPULAR_ARTICLES.includes(curr.slug)) {
+          acc.unshift(curr);
+        } else {
+          acc.push(curr);
+        }
+        return acc;
+      },
+      [] as typeof allHelpPosts
+    );
 
   return (
     <>
-      <MaxWidthWrapper className="flex max-w-screen-lg flex-col py-10 mt-28">
+      <MaxWidthWrapper className="mt-28 flex max-w-screen-lg flex-col py-10">
         <SearchButton />
       </MaxWidthWrapper>
 
@@ -73,22 +76,22 @@ export default async function HelpCategory({
         <MaxWidthWrapper className="flex max-w-screen-lg flex-col py-10">
           <div className="flex items-center space-x-2">
             <Link
+              className="font-medium text-gray-500 text-sm hover:text-gray-800"
               href="/help"
-              className="text-sm font-medium text-gray-500 hover:text-gray-800"
             >
               All Categories
             </Link>
             <ChevronRight className="h-4 w-4 text-gray-400" />
             <Link
+              className="font-medium text-gray-500 text-sm hover:text-gray-800"
               href={`/help/category/${data.slug}`}
-              className="text-sm font-medium text-gray-500 hover:text-gray-800"
             >
               {data.title}
             </Link>
           </div>
           <div className="my-8 flex flex-col space-y-4">
             <Link href={`/help/category/${data.slug}`}>
-              <h1 className="font-display text-2xl font-bold sm:text-4xl">
+              <h1 className="font-bold font-display text-2xl sm:text-4xl">
                 {data.title}
               </h1>
             </Link>
@@ -96,7 +99,7 @@ export default async function HelpCategory({
           </div>
           <div className="grid gap-2 rounded-xl border border-gray-200 bg-white p-4">
             {articles.map((article) => (
-              <HelpArticleLink key={article.slug} article={article} />
+              <HelpArticleLink article={article} key={article.slug} />
             ))}
           </div>
         </MaxWidthWrapper>

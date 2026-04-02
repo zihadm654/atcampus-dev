@@ -36,28 +36,28 @@ export default function Author({
 
   return imageOnly ? (
     <BlurImage
-      src={authors[username].image}
       alt={authors[username].name}
-      width={36}
-      height={36}
       className="rounded-full transition-all group-hover:brightness-90"
+      height={36}
+      src={authors[username].image}
+      width={36}
     />
   ) : updatedAt ? (
     <div className="flex items-center space-x-3">
       <BlurImage
-        src={authors[username].image}
         alt={authors[username].name}
-        width={36}
-        height={36}
         className="rounded-full"
+        height={36}
+        src={authors[username].image}
+        width={36}
       />
       <div className="flex flex-col">
         <p className="text-sm text-warm-white/80">
           Written by {authors[username].name}
         </p>
         <time
+          className="font-light text-sm text-warm-white/60"
           dateTime={updatedAt}
-          className="text-sm font-light text-warm-white/60"
         >
           Last updated {timeAgo(new Date(updatedAt))}
         </time>
@@ -65,17 +65,17 @@ export default function Author({
     </div>
   ) : (
     <Link
-      href={`https://twitter.com/${username}`}
       className="group flex items-center space-x-3"
-      target="_blank"
+      href={`https://twitter.com/${username}`}
       rel="noopener noreferrer"
+      target="_blank"
     >
       <BlurImage
-        src={authors[username].image}
         alt={authors[username].name}
-        width={40}
-        height={40}
         className="rounded-full transition-all group-hover:brightness-90"
+        height={40}
+        src={authors[username].image}
+        width={40}
       />
       <div className="flex flex-col">
         <p className="font-semibold text-warm-white">

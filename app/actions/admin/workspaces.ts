@@ -1,17 +1,17 @@
 "use server";
 
-import { auth } from "@/lib/auth";
+import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
+import { auth } from "@/lib/auth";
 import prisma from "@/lib/prisma";
 import {
-  createWorkspaceSchema,
-  updateWorkspaceSchema,
-  deleteWorkspaceSchema,
   type CreateWorkspaceInput,
-  type UpdateWorkspaceInput,
+  createWorkspaceSchema,
   type DeleteWorkspaceInput,
+  deleteWorkspaceSchema,
+  type UpdateWorkspaceInput,
+  updateWorkspaceSchema,
 } from "@/lib/validations/workspace";
-import { revalidatePath } from "next/cache";
 import type { ActionResult } from "@/types/actions";
 
 // Helper to check if user is admin
@@ -48,9 +48,13 @@ export async function getWorkspaces(params?: {
   search?: string;
   sortBy?: string;
   sortOrder?: "asc" | "desc";
-}): Promise<ActionResult<{ workspaces: any[]; total: number; pageCount: number }>> {
+}): Promise<
+  ActionResult<{ workspaces: any[]; total: number; pageCount: number }>
+> {
   const authCheck = await checkAdmin();
-  if (!authCheck.success) return { success: false, error: authCheck.error };
+  if (!authCheck.success) {
+    return { success: false, error: authCheck.error };
+  }
 
   try {
     const page = params?.page ?? 1;
@@ -109,7 +113,9 @@ export async function getWorkspaces(params?: {
 // Get single workspace by ID
 export async function getWorkspaceById(id: string): Promise<ActionResult<any>> {
   const authCheck = await checkAdmin();
-  if (!authCheck.success) return { success: false, error: authCheck.error };
+  if (!authCheck.success) {
+    return { success: false, error: authCheck.error };
+  }
 
   try {
     const workspace = await prisma.workspace.findUnique({
@@ -156,9 +162,13 @@ export async function getWorkspaceById(id: string): Promise<ActionResult<any>> {
 }
 
 // Create a new workspace
-export async function createWorkspace(input: CreateWorkspaceInput): Promise<ActionResult<any>> {
+export async function createWorkspace(
+  input: CreateWorkspaceInput
+): Promise<ActionResult<any>> {
   const authCheck = await checkAdmin();
-  if (!authCheck.success) return { success: false, error: authCheck.error };
+  if (!authCheck.success) {
+    return { success: false, error: authCheck.error };
+  }
 
   try {
     // Validate input
@@ -170,7 +180,10 @@ export async function createWorkspace(input: CreateWorkspaceInput): Promise<Acti
     });
 
     if (existingWorkspace) {
-      return { success: false, error: "Workspace with this slug already exists" };
+      return {
+        success: false,
+        error: "Workspace with this slug already exists",
+      };
     }
 
     // Get current user to add as owner
@@ -216,7 +229,10 @@ export async function createWorkspace(input: CreateWorkspaceInput): Promise<Acti
     console.error("Error creating workspace:", error);
 
     if (error.name === "ZodError") {
-      return { success: false, error: error.errors[0]?.message ?? "Validation failed" };
+      return {
+        success: false,
+        error: error.errors[0]?.message ?? "Validation failed",
+      };
     }
 
     return { success: false, error: "Failed to create workspace" };
@@ -224,9 +240,13 @@ export async function createWorkspace(input: CreateWorkspaceInput): Promise<Acti
 }
 
 // Update a workspace
-export async function updateWorkspace(input: UpdateWorkspaceInput): Promise<ActionResult<any>> {
+export async function updateWorkspace(
+  input: UpdateWorkspaceInput
+): Promise<ActionResult<any>> {
   const authCheck = await checkAdmin();
-  if (!authCheck.success) return { success: false, error: authCheck.error };
+  if (!authCheck.success) {
+    return { success: false, error: authCheck.error };
+  }
 
   try {
     // Validate input
@@ -254,9 +274,15 @@ export async function updateWorkspace(input: UpdateWorkspaceInput): Promise<Acti
 
     // Build update data
     const updateData: any = {};
-    if (validatedData.name !== undefined) updateData.name = validatedData.name;
-    if (validatedData.slug !== undefined) updateData.slug = validatedData.slug;
-    if (validatedData.image !== undefined) updateData.image = validatedData.image || null;
+    if (validatedData.name !== undefined) {
+      updateData.name = validatedData.name;
+    }
+    if (validatedData.slug !== undefined) {
+      updateData.slug = validatedData.slug;
+    }
+    if (validatedData.image !== undefined) {
+      updateData.image = validatedData.image || null;
+    }
 
     // Update workspace
     const workspace = await prisma.workspace.update({
@@ -284,7 +310,10 @@ export async function updateWorkspace(input: UpdateWorkspaceInput): Promise<Acti
     console.error("Error updating workspace:", error);
 
     if (error.name === "ZodError") {
-      return { success: false, error: error.errors[0]?.message ?? "Validation failed" };
+      return {
+        success: false,
+        error: error.errors[0]?.message ?? "Validation failed",
+      };
     }
 
     return { success: false, error: "Failed to update workspace" };
@@ -292,9 +321,13 @@ export async function updateWorkspace(input: UpdateWorkspaceInput): Promise<Acti
 }
 
 // Delete a workspace
-export async function deleteWorkspace(input: DeleteWorkspaceInput): Promise<ActionResult> {
+export async function deleteWorkspace(
+  input: DeleteWorkspaceInput
+): Promise<ActionResult> {
   const authCheck = await checkAdmin();
-  if (!authCheck.success) return { success: false, error: authCheck.error };
+  if (!authCheck.success) {
+    return { success: false, error: authCheck.error };
+  }
 
   try {
     // Validate input
@@ -329,7 +362,10 @@ export async function deleteWorkspace(input: DeleteWorkspaceInput): Promise<Acti
     console.error("Error deleting workspace:", error);
 
     if (error.name === "ZodError") {
-      return { success: false, error: error.errors[0]?.message ?? "Validation failed" };
+      return {
+        success: false,
+        error: error.errors[0]?.message ?? "Validation failed",
+      };
     }
 
     return { success: false, error: "Failed to delete workspace" };

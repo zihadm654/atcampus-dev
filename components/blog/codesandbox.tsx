@@ -1,14 +1,14 @@
-"use client"
+"use client";
 
 interface CodeSandboxProps {
-  id: string
-  title?: string
-  height?: string | number
-  view?: "editor" | "preview" | "split"
-  module?: string
-  hideNavigation?: boolean
-  hideDevTools?: boolean
-  theme?: "light" | "dark"
+  height?: string | number;
+  hideDevTools?: boolean;
+  hideNavigation?: boolean;
+  id: string;
+  module?: string;
+  theme?: "light" | "dark";
+  title?: string;
+  view?: "editor" | "preview" | "split";
 }
 
 export function CodeSandbox({
@@ -23,21 +23,24 @@ export function CodeSandbox({
 }: CodeSandboxProps) {
   // Build the embed URL with query parameters
   const params = new URLSearchParams({
-    view: view,
+    view,
     hidenavigation: hideNavigation ? "1" : "0",
     hidedevtools: hideDevTools ? "1" : "0",
-    theme: theme,
-  })
+    theme,
+  });
 
   if (module) {
-    params.append("module", module)
+    params.append("module", module);
   }
 
-  const embedUrl = `https://codesandbox.io/embed/${id}?${params.toString()}`
+  const embedUrl = `https://codesandbox.io/embed/${id}?${params.toString()}`;
 
   return (
     <div className="my-8">
       <iframe
+        allow="accelerometer; ambient-light-sensor; camera; encrypted-media; geolocation; gyroscope; hid; microphone; midi; payment; usb; vr; xr-spatial-tracking"
+        className="border border-gray-200 dark:border-gray-700"
+        sandbox="allow-forms allow-modals allow-popups allow-presentation allow-same-origin allow-scripts"
         src={embedUrl}
         style={{
           width: "100%",
@@ -47,23 +50,20 @@ export function CodeSandbox({
           overflow: "hidden",
         }}
         title={title}
-        allow="accelerometer; ambient-light-sensor; camera; encrypted-media; geolocation; gyroscope; hid; microphone; midi; payment; usb; vr; xr-spatial-tracking"
-        sandbox="allow-forms allow-modals allow-popups allow-presentation allow-same-origin allow-scripts"
-        className="border border-gray-200 dark:border-gray-700"
       />
     </div>
-  )
+  );
 }
 
 // StackBlitz component for alternative code playground
 interface StackBlitzProps {
-  id: string
-  title?: string
-  height?: string | number
-  view?: "editor" | "preview"
-  file?: string
-  hideNavigation?: boolean
-  theme?: "light" | "dark"
+  file?: string;
+  height?: string | number;
+  hideNavigation?: boolean;
+  id: string;
+  theme?: "light" | "dark";
+  title?: string;
+  view?: "editor" | "preview";
 }
 
 export function StackBlitz({
@@ -76,23 +76,26 @@ export function StackBlitz({
   theme = "dark",
 }: StackBlitzProps) {
   // Build the embed URL
-  let embedUrl = `https://stackblitz.com/edit/${id}?embed=1&view=${view}`
+  let embedUrl = `https://stackblitz.com/edit/${id}?embed=1&view=${view}`;
 
   if (file) {
-    embedUrl += `&file=${file}`
+    embedUrl += `&file=${file}`;
   }
 
   if (hideNavigation) {
-    embedUrl += "&hideNavigation=1"
+    embedUrl += "&hideNavigation=1";
   }
 
   if (theme) {
-    embedUrl += `&theme=${theme}`
+    embedUrl += `&theme=${theme}`;
   }
 
   return (
     <div className="my-8">
       <iframe
+        allow="accelerometer; ambient-light-sensor; camera; encrypted-media; geolocation; gyroscope; hid; microphone; midi; payment; usb; vr; xr-spatial-tracking"
+        className="border border-gray-200 dark:border-gray-700"
+        sandbox="allow-forms allow-modals allow-popups allow-presentation allow-same-origin allow-scripts"
         src={embedUrl}
         style={{
           width: "100%",
@@ -102,10 +105,7 @@ export function StackBlitz({
           overflow: "hidden",
         }}
         title={title}
-        allow="accelerometer; ambient-light-sensor; camera; encrypted-media; geolocation; gyroscope; hid; microphone; midi; payment; usb; vr; xr-spatial-tracking"
-        sandbox="allow-forms allow-modals allow-popups allow-presentation allow-same-origin allow-scripts"
-        className="border border-gray-200 dark:border-gray-700"
       />
     </div>
-  )
+  );
 }

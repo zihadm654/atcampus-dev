@@ -1,7 +1,8 @@
-import type { NextConfig } from "next";
 import { withContentCollections } from "@content-collections/next";
+import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  reactCompiler: true,
   images: {
     remotePatterns: [
       {
@@ -37,6 +38,11 @@ const nextConfig: NextConfig = {
       {
         protocol: "https",
         hostname: "res.cloudinary.com",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "ow5s2dy4yv.ufs.sh",
         pathname: "/**",
       },
     ],

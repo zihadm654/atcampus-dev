@@ -12,11 +12,11 @@ import type { ReactNode } from "react";
 import { siteConfig } from "@/lib/config";
 
 interface EmailLayoutProps {
-  previewText: string;
-  children: ReactNode;
-  heading?: ReactNode;
-  footer?: ReactNode;
   brandName?: string;
+  children: ReactNode;
+  footer?: ReactNode;
+  heading?: ReactNode;
+  previewText: string;
   tagline?: string;
 }
 
@@ -118,7 +118,7 @@ export function EmailLayout({
   const resolvedTagline = tagline ?? siteConfig.email.tagline;
 
   return (
-    <Html lang="en" dir="ltr">
+    <Html dir="ltr" lang="en">
       <Head />
       <Preview>{previewText}</Preview>
       <Body style={styles.body}>
@@ -165,8 +165,8 @@ export function EmailLayout({
 }
 
 interface ButtonProps {
-  href: string;
   children: ReactNode;
+  href: string;
 }
 
 export function PrimaryButton({ href, children }: ButtonProps) {

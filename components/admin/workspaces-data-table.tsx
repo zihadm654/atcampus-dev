@@ -1,13 +1,17 @@
 "use client";
 
+import type { ColumnDef } from "@tanstack/react-table";
+import { format } from "date-fns";
+import { MoreHorizontal, Pencil, Trash2, Users } from "lucide-react";
 import * as React from "react";
-import { type ColumnDef } from "@tanstack/react-table";
+import { WorkspaceDeleteAlert } from "@/components/admin/workspace-delete-alert";
+import { WorkspaceEditDialog } from "@/components/admin/workspace-edit-dialog";
 import { DataTable } from "@/components/data-table/data-table";
-import { DataTableToolbar } from "@/components/data-table/data-table-toolbar";
 import { DataTableColumnHeader } from "@/components/data-table/data-table-column-header";
-import { useDataTable } from "@/hooks/use-data-table";
+import { DataTableToolbar } from "@/components/data-table/data-table-toolbar";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -16,11 +20,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Button } from "@/components/ui/button";
-import { MoreHorizontal, Pencil, Trash2, Users } from "lucide-react";
-import { WorkspaceEditDialog } from "@/components/admin/workspace-edit-dialog";
-import { WorkspaceDeleteAlert } from "@/components/admin/workspace-delete-alert";
-import { format } from "date-fns";
+import { useDataTable } from "@/hooks/use-data-table";
 import type { AdminWorkspace } from "@/types/admin";
 
 interface WorkspacesDataTableProps {
@@ -29,10 +29,15 @@ interface WorkspacesDataTableProps {
   total: number;
 }
 
-export function WorkspacesDataTable({ data, pageCount, total }: WorkspacesDataTableProps) {
+export function WorkspacesDataTable({
+  data,
+  pageCount,
+  total,
+}: WorkspacesDataTableProps) {
   const [editDialogOpen, setEditDialogOpen] = React.useState(false);
   const [deleteAlertOpen, setDeleteAlertOpen] = React.useState(false);
-  const [selectedWorkspace, setSelectedWorkspace] = React.useState<AdminWorkspace | null>(null);
+  const [selectedWorkspace, setSelectedWorkspace] =
+    React.useState<AdminWorkspace | null>(null);
 
   const columns = React.useMemo<ColumnDef<AdminWorkspace>[]>(
     () => [
@@ -49,17 +54,22 @@ export function WorkspacesDataTable({ data, pageCount, total }: WorkspacesDataTa
             .map((n) => n[0])
             .join("")
             .toUpperCase()
-            .substring(0, 2);
+            .slice(0, 2);
 
           return (
             <div className="flex items-center gap-3">
               <Avatar className="h-8 w-8">
-                <AvatarImage src={workspace.image || undefined} alt={workspace.name} />
+                <AvatarImage
+                  alt={workspace.name}
+                  src={workspace.image || undefined}
+                />
                 <AvatarFallback>{initials}</AvatarFallback>
               </Avatar>
               <div className="flex flex-col">
                 <span className="font-medium">{workspace.name}</span>
-                <span className="text-sm text-muted-foreground">/{workspace.slug}</span>
+                <span className="text-muted-foreground text-sm">
+                  /{workspace.slug}
+                </span>
               </div>
             </div>
           );
@@ -81,7 +91,7 @@ export function WorkspacesDataTable({ data, pageCount, total }: WorkspacesDataTa
         cell: ({ row }) => {
           const slug = row.getValue("slug") as string;
           return (
-            <Badge variant="outline" className="font-mono text-xs">
+            <Badge className="font-mono text-xs" variant="outline">
               {slug}
             </Badge>
           );
@@ -135,7 +145,11 @@ export function WorkspacesDataTable({ data, pageCount, total }: WorkspacesDataTa
         ),
         cell: ({ row }) => {
           const date = row.getValue("createdAt") as Date;
-          return <span className="text-sm">{format(new Date(date), "MMM d, yyyy")}</span>;
+          return (
+            <span className="text-sm">
+              {format(new Date(date), "MMM d, yyyy")}
+            </span>
+          );
         },
         enableSorting: true,
       },
@@ -147,7 +161,7 @@ export function WorkspacesDataTable({ data, pageCount, total }: WorkspacesDataTa
           return (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" className="h-8 w-8 p-0">
+                <Button className="h-8 w-8 p-0" variant="ghost">
                   <span className="sr-only">Open menu</span>
                   <MoreHorizontal className="h-4 w-4" />
                 </Button>
@@ -161,17 +175,17 @@ export function WorkspacesDataTable({ data, pageCount, total }: WorkspacesDataTa
                     setEditDialogOpen(true);
                   }}
                 >
-                  <Pencil className="h-4 w-4 mr-2" />
+                  <Pencil className="mr-2 h-4 w-4" />
                   Edit workspace
                 </DropdownMenuItem>
                 <DropdownMenuItem
+                  className="text-destructive"
                   onClick={() => {
                     setSelectedWorkspace(workspace);
                     setDeleteAlertOpen(true);
                   }}
-                  className="text-destructive"
                 >
-                  <Trash2 className="h-4 w-4 mr-2" />
+                  <Trash2 className="mr-2 h-4 w-4" />
                   Delete workspace
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -203,14 +217,14 @@ export function WorkspacesDataTable({ data, pageCount, total }: WorkspacesDataTa
       {selectedWorkspace && (
         <>
           <WorkspaceEditDialog
-            workspace={selectedWorkspace}
-            open={editDialogOpen}
             onOpenChange={setEditDialogOpen}
+            open={editDialogOpen}
+            workspace={selectedWorkspace}
           />
           <WorkspaceDeleteAlert
-            workspace={selectedWorkspace}
-            open={deleteAlertOpen}
             onOpenChange={setDeleteAlertOpen}
+            open={deleteAlertOpen}
+            workspace={selectedWorkspace}
           />
         </>
       )}

@@ -17,7 +17,7 @@ export default async function Testimonials() {
   return (
     <MaxWidthWrapper className="pt-20">
       <div className="mx-auto max-w-md text-center sm:max-w-xl">
-        <h2 className="font-display text-4xl font-extrabold leading-tight text-black sm:text-5xl sm:leading-tight">
+        <h2 className="font-display font-extrabold text-4xl text-black leading-tight sm:text-5xl sm:leading-tight">
           Elsket av{" "}
           <span className="bg-gradient-to-r from-red-600 to-amber-600 bg-clip-text text-transparent">
             {nFormatter(userCount)} brukere
@@ -31,10 +31,10 @@ export default async function Testimonials() {
       <div className="hidden space-y-6 py-8 sm:block sm:columns-2 sm:gap-6 xl:columns-3">
         {testimonials.map((testimonial, idx) => (
           <div
-            key={testimonial.id}
             className={`rounded-lg border p-4 ${
               idx <= 5 || idx >= 13 ? "relative lg:top-12" : ""
             }`}
+            key={testimonial.id}
           >
             <p>{testimonial.content}</p>
           </div>

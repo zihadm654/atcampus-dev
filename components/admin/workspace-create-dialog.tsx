@@ -1,10 +1,13 @@
 "use client";
 
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Loader2 } from "lucide-react";
+import { useRouter } from "next/navigation";
 import * as React from "react";
 import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { createWorkspaceSchema, type CreateWorkspaceInput } from "@/lib/validations/workspace";
+import { toast } from "sonner";
 import { createWorkspace } from "@/app/actions/admin/workspaces";
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -23,10 +26,10 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { toast } from "sonner";
-import { Loader2 } from "lucide-react";
-import { useRouter } from "next/navigation";
+import {
+  type CreateWorkspaceInput,
+  createWorkspaceSchema,
+} from "@/lib/validations/workspace";
 
 interface WorkspaceCreateDialogProps {
   children?: React.ReactNode;
@@ -42,7 +45,9 @@ function generateSlug(name: string): string {
     .replace(/^-|-$/g, "");
 }
 
-export function WorkspaceCreateDialog({ children }: WorkspaceCreateDialogProps) {
+export function WorkspaceCreateDialog({
+  children,
+}: WorkspaceCreateDialogProps) {
   const [open, setOpen] = React.useState(false);
   const [isLoading, setIsLoading] = React.useState(false);
   const router = useRouter();
@@ -87,7 +92,7 @@ export function WorkspaceCreateDialog({ children }: WorkspaceCreateDialogProps) 
   }
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog onOpenChange={setOpen} open={open}>
       <DialogTrigger asChild>{children}</DialogTrigger>
       <DialogContent className="sm:max-w-[500px]">
         <DialogHeader>
@@ -98,7 +103,7 @@ export function WorkspaceCreateDialog({ children }: WorkspaceCreateDialogProps) 
         </DialogHeader>
 
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+          <form className="space-y-4" onSubmit={form.handleSubmit(onSubmit)}>
             <FormField
               control={form.control}
               name="name"
@@ -123,8 +128,8 @@ export function WorkspaceCreateDialog({ children }: WorkspaceCreateDialogProps) 
                     <Input placeholder="my-workspace" {...field} />
                   </FormControl>
                   <FormDescription>
-                    Unique identifier for the workspace. Lowercase letters, numbers, and hyphens
-                    only.
+                    Unique identifier for the workspace. Lowercase letters,
+                    numbers, and hyphens only.
                   </FormDescription>
                   <FormMessage />
                 </FormItem>
@@ -138,7 +143,10 @@ export function WorkspaceCreateDialog({ children }: WorkspaceCreateDialogProps) 
                 <FormItem>
                   <FormLabel>Image URL (Optional)</FormLabel>
                   <FormControl>
-                    <Input placeholder="https://example.com/workspace.jpg" {...field} />
+                    <Input
+                      placeholder="https://example.com/workspace.jpg"
+                      {...field}
+                    />
                   </FormControl>
                   <FormDescription>
                     Provide a URL to the workspace's logo or image
@@ -150,14 +158,14 @@ export function WorkspaceCreateDialog({ children }: WorkspaceCreateDialogProps) 
 
             <div className="flex justify-end gap-3 pt-4">
               <Button
+                disabled={isLoading}
+                onClick={() => setOpen(false)}
                 type="button"
                 variant="outline"
-                onClick={() => setOpen(false)}
-                disabled={isLoading}
               >
                 Cancel
               </Button>
-              <Button type="submit" disabled={isLoading}>
+              <Button disabled={isLoading} type="submit">
                 {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Create Workspace
               </Button>

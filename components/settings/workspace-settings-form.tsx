@@ -1,11 +1,13 @@
 "use client";
 
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Loader2 } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { Loader2 } from "lucide-react";
+import { z } from "zod";
+import { updateWorkspace } from "@/app/actions/workspace-settings";
 import { Button } from "@/components/ui/button";
 import {
   Field,
@@ -15,10 +17,7 @@ import {
   FieldLabel,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { updateWorkspace } from "@/app/actions/workspace-settings";
-import { updateWorkspaceSchema } from "@/lib/validations/workspace";
 import type { WorkspaceWithRole } from "@/types/workspace";
-import { z } from "zod";
 
 // Schema for the form (subset of updateWorkspaceSchema)
 const workspaceFormSchema = z.object({
@@ -44,7 +43,9 @@ interface WorkspaceSettingsFormProps {
   workspace: WorkspaceWithRole;
 }
 
-export function WorkspaceSettingsForm({ workspace }: WorkspaceSettingsFormProps) {
+export function WorkspaceSettingsForm({
+  workspace,
+}: WorkspaceSettingsFormProps) {
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
 
@@ -86,9 +87,9 @@ export function WorkspaceSettingsForm({ workspace }: WorkspaceSettingsFormProps)
         <Field>
           <FieldLabel htmlFor="workspace-name">Workspace Name</FieldLabel>
           <Input
+            disabled={isLoading}
             id="workspace-name"
             placeholder="Enter workspace name"
-            disabled={isLoading}
             {...form.register("name")}
           />
           <FieldDescription>
@@ -101,9 +102,9 @@ export function WorkspaceSettingsForm({ workspace }: WorkspaceSettingsFormProps)
         <Field>
           <FieldLabel htmlFor="workspace-slug">Workspace Slug</FieldLabel>
           <Input
+            disabled={isLoading}
             id="workspace-slug"
             placeholder="my-workspace"
-            disabled={isLoading}
             {...form.register("slug")}
           />
           <FieldDescription>
@@ -115,7 +116,7 @@ export function WorkspaceSettingsForm({ workspace }: WorkspaceSettingsFormProps)
 
         {/* Submit Button */}
         <Field orientation="horizontal">
-          <Button type="submit" disabled={isLoading}>
+          <Button disabled={isLoading} type="submit">
             {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
             Save Changes
           </Button>

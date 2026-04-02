@@ -1,20 +1,20 @@
 "use client";
 
+import { IconUserCog } from "@tabler/icons-react";
+import type { ColumnDef } from "@tanstack/react-table";
+import { formatDistanceToNow } from "date-fns";
+import { Shield, UserCheck } from "lucide-react";
+import { useRouter } from "next/navigation";
 import * as React from "react";
-import { type ColumnDef } from "@tanstack/react-table";
+import { toast } from "sonner";
+import { impersonateUser } from "@/app/actions/admin/impersonate";
 import { DataTable } from "@/components/data-table/data-table";
-import { DataTableToolbar } from "@/components/data-table/data-table-toolbar";
 import { DataTableColumnHeader } from "@/components/data-table/data-table-column-header";
-import { useDataTable } from "@/hooks/use-data-table";
+import { DataTableToolbar } from "@/components/data-table/data-table-toolbar";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { IconUserCog } from "@tabler/icons-react";
-import { Shield, UserCheck } from "lucide-react";
-import { formatDistanceToNow } from "date-fns";
-import { impersonateUser } from "@/app/actions/admin/impersonate";
-import { useRouter } from "next/navigation";
-import { toast } from "sonner";
+import { useDataTable } from "@/hooks/use-data-table";
 import type { AdminUser } from "@/types/admin";
 
 interface ImpersonateUsersDataTableProps {
@@ -29,7 +29,9 @@ export function ImpersonateUsersDataTable({
   total,
 }: ImpersonateUsersDataTableProps) {
   const router = useRouter();
-  const [impersonatingUserId, setImpersonatingUserId] = React.useState<string | null>(null);
+  const [impersonatingUserId, setImpersonatingUserId] = React.useState<
+    string | null
+  >(null);
 
   const handleImpersonate = async (userId: string) => {
     setImpersonatingUserId(userId);
@@ -74,14 +76,14 @@ export function ImpersonateUsersDataTable({
             <div className="flex items-center gap-3">
               <Avatar className="h-8 w-8">
                 <AvatarImage
-                  src={user.image || undefined}
                   alt={user.name || user.email}
+                  src={user.image || undefined}
                 />
                 <AvatarFallback>{initials}</AvatarFallback>
               </Avatar>
               <div className="flex flex-col">
                 <span className="font-medium">{user.name || "No name"}</span>
-                <span className="text-sm text-muted-foreground">
+                <span className="text-muted-foreground text-sm">
                   {user.email}
                 </span>
               </div>
@@ -104,13 +106,7 @@ export function ImpersonateUsersDataTable({
         cell: ({ row }) => {
           const role = row.getValue("role") as string;
           return (
-            <Badge
-              variant={
-                role === "admin"
-                  ? "destructive"
-                  : "secondary"
-              }
-            >
+            <Badge variant={role === "admin" ? "destructive" : "secondary"}>
               {role === "admin" && <Shield className="mr-1 h-3 w-3" />}
               {role === "user" && <UserCheck className="mr-1 h-3 w-3" />}
               {role}
@@ -175,7 +171,7 @@ export function ImpersonateUsersDataTable({
               {formatDistanceToNow(new Date(date), { addSuffix: true })}
             </span>
           ) : (
-            <span className="text-sm text-muted-foreground">Never</span>
+            <span className="text-muted-foreground text-sm">Never</span>
           );
         },
         enableSorting: true,
@@ -189,11 +185,11 @@ export function ImpersonateUsersDataTable({
 
           return (
             <Button
-              variant="default"
-              size="sm"
-              onClick={() => handleImpersonate(user.id)}
-              disabled={isDisabled}
               className="gap-2"
+              disabled={isDisabled}
+              onClick={() => handleImpersonate(user.id)}
+              size="sm"
+              variant="default"
             >
               <IconUserCog className="h-4 w-4" />
               {isImpersonating ? "Impersonating..." : "Impersonate"}

@@ -1,0 +1,91 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "files": {
+    "ignoreUnknown": false,
+    "includes": [
+      "!**/.next",
+      "!**/dist",
+      "!**/.turbo",
+      "!**/node_modules",
+      "!**/app/globals.css",
+      "!**/components/ui",
+      "**/*"
+    ]
+  },
+  "extends": [
+    "ultracite/biome/core",
+    "ultracite/biome/react",
+    "ultracite/biome/next"
+  ],
+  "linter": {
+    "rules": {
+      "style": {
+        "useBlockStatements": "off",
+        "noMagicNumbers": "off",
+        "noEnum": "off",
+        "useTemplate": "off",
+        "useFilenamingConvention": "off",
+        "noNestedTernary": "off",
+        "noParameterAssign": "off",
+        "useConsistentTypeDefinitions": "off",
+        "noNonNullAssertion": "off",
+        "useConsistentMemberAccessibility": "off",
+        "noParameterProperties": "off"
+      },
+      "nursery": {
+        "noShadow": "off"
+      },
+      "complexity": {
+        "noExcessiveCognitiveComplexity": "off",
+        "noBannedTypes": "off",
+        "useLiteralKeys": "off",
+        "noForEach": "off",
+        "noVoid": "off"
+      },
+      "suspicious": {
+        "noConsole": "off",
+        "noEvolvingTypes": "off",
+        "noImplicitAnyLet": "off",
+        "noExplicitAny": "off",
+        "useAwait": "off",
+        "noShadowRestrictedNames": "off",
+        "noArrayIndexKey": "off",
+        "noAlert": "off",
+        "noAssignInExpressions": "off",
+        "noEmptyBlockStatements": "off",
+        "noDocumentCookie": "off"
+      },
+      "correctness": {
+        "noUnusedVariables": "off",
+        "noUnusedFunctionParameters": "off",
+        "useExhaustiveDependencies": "off",
+        "noNestedComponentDefinitions": "off",
+        "useHookAtTopLevel": "off",
+        "useParseIntRadix": "off",
+        "noUnknownFunction": "off",
+        "useImageSize": "off"
+      },
+      "performance": {
+        "noDelete": "off",
+        "useTopLevelRegex": "off",
+        "noNamespaceImport": "off",
+        "noImgElement": "off",
+        "noBarrelFile": "off"
+      },
+      "a11y": {
+        "noAutofocus": "off",
+        "noNoninteractiveElementInteractions": "off",
+        "noSvgWithoutTitle": "off",
+        "noLabelWithoutControl": "off",
+        "useKeyWithClickEvents": "off",
+        "noStaticElementInteractions": "off",
+        "useKeyWithMouseEvents": "off",
+        "useMediaCaption": "off",
+        "useSemanticElements": "off"
+      },
+      "security": {
+        "noDangerouslySetInnerHtml": "off"
+      }
+    }
+  }
+}

@@ -28,10 +28,11 @@ function CMDKHelper({
   }, 1000);
 
   return (
-    <Modal showModal={showCMDK} setShowModal={setShowCMDK}>
+    <Modal setShowModal={setShowCMDK} showModal={showCMDK}>
       <Command label="CMDK" loop shouldFilter={false}>
         <Command.Input
           autoFocus
+          className="w-full border-0 border-gray-100 border-b bg-white px-5 pt-5 pb-4 text-base text-gray-700 placeholder:text-gray-400 focus:outline-none focus:ring-0"
           onInput={(e) => {
             setTimeout(() => {
               commandListRef.current?.scrollTo(0, 0);
@@ -39,19 +40,18 @@ function CMDKHelper({
             debouncedTrackSearch(e.currentTarget.value);
           }}
           placeholder="Search articles, guides and more..."
-          className="w-full border-0 border-b border-gray-100 bg-white px-5 pb-4 pt-5 text-base text-gray-700 placeholder:text-gray-400 focus:outline-none focus:ring-0"
         />
         <Command.List
+          className="scrollbar-hide h-[50vh] max-h-[340px] min-h-[240px] overflow-y-auto bg-white px-2 pt-2 pb-3 transition-all sm:h-[calc(var(--cmdk-list-height)+10rem)]"
           ref={commandListRef}
-          className="scrollbar-hide h-[50vh] max-h-[340px] min-h-[240px] overflow-y-auto bg-white px-2 pb-3 pt-2 transition-all sm:h-[calc(var(--cmdk-list-height)+10rem)]"
         >
-          <Command.Empty className="flex cursor-not-allowed items-center space-x-2 rounded-xl bg-gray-50 px-4 py-3 text-sm text-gray-500">
+          <Command.Empty className="flex cursor-not-allowed items-center space-x-2 rounded-xl bg-gray-50 px-4 py-3 text-gray-500 text-sm">
             <Magic className="h-4 w-4 text-gray-400" />
             <div className="flex flex-col space-y-1">
-              <p className="text-sm font-medium text-gray-700">
+              <p className="font-medium text-gray-700 text-sm">
                 Ask AI (Coming soon)
               </p>
-              <p className="text-xs text-gray-500">
+              <p className="text-gray-500 text-xs">
                 Use our AI to find answers to your questions
               </p>
             </div>
@@ -116,28 +116,28 @@ const CommandResults = ({
 
   return results.map(({ slug, title, summary }) => (
     <Command.Item
+      className="group flex cursor-pointer items-center justify-between gap-3 rounded-xl px-4 py-3 transition-colors hover:bg-gray-50 aria-selected:bg-gray-50"
       key={slug}
-      value={title}
       onSelect={() => {
         router.push(`/help/article/${slug}`);
         setShowCMDK(false);
       }}
-      className="group flex cursor-pointer items-center justify-between gap-3 rounded-xl px-4 py-3 transition-colors hover:bg-gray-50 aria-selected:bg-gray-50"
+      value={title}
     >
       <div className="flex flex-col space-y-1">
         <Highlighter
+          autoEscape={true}
+          className="font-semibold text-gray-900 text-sm"
           highlightClassName="underline bg-transparent text-gray-900 font-semibold"
           searchWords={search.split(" ")}
-          autoEscape={true}
           textToHighlight={title}
-          className="text-sm font-semibold text-gray-900"
         />
         <Highlighter
+          autoEscape={true}
+          className="line-clamp-1 text-gray-500 text-xs"
           highlightClassName="underline bg-transparent text-gray-700"
           searchWords={search.split(" ")}
-          autoEscape={true}
           textToHighlight={summary ?? ""}
-          className="line-clamp-1 text-xs text-gray-500"
         />
       </div>
       <ExpandingArrow className="invisible -ml-3 h-4 w-4 text-gray-400 group-aria-selected:visible sm:group-hover:visible" />
@@ -163,7 +163,7 @@ export default function useCMDK() {
   }, []);
 
   const CMDK = useCallback(() => {
-    return <CMDKHelper showCMDK={showCMDK} setShowCMDK={setShowCMDK} />;
+    return <CMDKHelper setShowCMDK={setShowCMDK} showCMDK={showCMDK} />;
   }, [showCMDK, setShowCMDK]);
 
   return useMemo(

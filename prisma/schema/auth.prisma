@@ -1,0 +1,277 @@
+model User {
+  id              String     @id
+  name            String
+  email           String
+  emailVerified   Boolean    @default(false)
+  image           String?
+  role            UserRole   @default(user)
+  status          UserStatus @default(ACTIVE)
+  phone           String?
+  lastLoginAt     DateTime?
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+  username        String?    @unique
+  displayUsername String?
+  coverImage      String?
+  bio             String?
+  instituteId     String?
+  institution     String?
+
+  // Academic info
+  currentSemester Int?
+  website         String?
+  location        String?
+  summary         String?
+
+  // Onboarding fields
+  onboardingCompleted Boolean @default(false)
+  onboardingData      Json?
+
+  // Admin plugin fields
+  banned     Boolean?
+  banReason  String?
+  banExpires DateTime?
+
+  sessions        Session[]
+  accounts        Account[]
+  workspaces      WorkspaceMember[]
+  invitationsSent WorkspaceInvitation[]
+
+  // Social features
+  posts                  Post[]
+  comments               Comment[]
+  likes                  Like[]
+  bookmarks              Bookmark[]
+  followers              Follow[]        @relation("UserFollowers")
+  following              Follow[]        @relation("UserFollowing")
+  sentFollowRequests     FollowRequest[] @relation("UserSentFollowRequests")
+  receivedFollowRequests FollowRequest[] @relation("UserReceivedFollowRequests")
+  block                  Block[]         @relation("BlocksSent")
+  blockBy                Block[]         @relation("BlocksReceived")
+
+  // Notifications
+  receivedNotifications Notification[] @relation("Recipient")
+  issuedNotifications   Notification[] @relation("Issuer")
+
+  // Professional
+  jobs                    Job[]
+  applications            Application[]
+  savedJobs               SavedJob[]
+  research                Research[]
+  savedResearch           SavedResearch[]
+  collaborationRequests   CollaborationRequest[] @relation("CollaborationRequester")
+  collaboratedResearch    Research[]             @relation("ResearchCollaborators")
+  collaboratedResearchIds String[]
+
+  // Academic profile
+  education         Education[]
+  experience        Experience[]
+  userSkills        UserSkill[]
+  skillEndorsements SkillEndorsement[]
+
+  // Institutional
+  schools School[]
+
+  // Course management - simplified relationships
+  primaryCourses    Course[]           @relation("PrimaryCourseInstructor")
+  additionalCourses CourseInstructor[] @relation("AdditionalCourseInstructors")
+  enrollments       Enrollment[]
+  courseReviews     CourseApproval[]   @relation("CourseReviewer")
+
+  // Events & clubs
+  events         Event[]
+  clubs          Club[]
+  eventAttendees EventAttendee[]
+  eventLikes     EventLike[]
+  clubMembers    ClubMember[]
+  clubLikes      ClubLike[]
+  notification   Notification[]
+
+  // Audit trail
+  auditActions AuditLog[] @relation("AuditActor")
+
+  // Default workspace
+  defaultWorkspaceId String?
+  defaultWorkspace   Workspace? @relation("UserDefaultWorkspace", fields: [defaultWorkspaceId], references: [id], onDelete: SetNull)
+
+  @@unique([email])
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Active workspace context
+  activeWorkspaceId String?
+  activeWorkspace   Workspace? @relation(fields: [activeWorkspaceId], references: [id], onDelete: SetNull)
+
+  // Admin plugin field for impersonation
+  impersonatedBy String?
+
+  @@unique([token])
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}
+
+// Workspace model for multi-tenancy
+model Workspace {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  image     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  members         WorkspaceMember[]
+  invitations     WorkspaceInvitation[]
+  sessions        Session[]
+  defaultForUsers User[]                @relation("UserDefaultWorkspace")
+  clubs           Club[]
+  events          Event[]
+
+  // Billing
+  polarCustomerId    String?
+  stripeCustomerId   String?
+  subscriptionId     String?
+  subscriptionStatus String? // active, past_due, canceled, etc.
+
+  // Polar OAuth Integration
+  polarIntegration PolarIntegration?
+
+  @@index([name])
+  @@map("workspace")
+}
+
+// Polar OAuth Integration - stores tokens and provisioning state per workspace
+
+model PolarIntegration {
+  id          String    @id @default(cuid())
+  workspaceId String    @unique
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  // OAuth tokens (encrypted at rest)
+  accessToken    String
+  refreshToken   String?
+  tokenExpiresAt DateTime?
+
+  // Polar organization info
+  polarOrgId   String
+  polarOrgSlug String?
+  polarOrgName String?
+
+  // Provisioning state
+  provisionedAt     DateTime?
+  webhookEndpointId String?
+  webhookSecret     String? // Encrypted
+
+  // Environment: sandbox or production
+  environment String @default("sandbox")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Product mappings
+  productMappings PolarProductMapping[]
+
+  @@map("polar_integration")
+}
+
+// Maps local plan IDs to Polar product IDs
+
+model PolarProductMapping {
+  id            String           @id @default(cuid())
+  integrationId String
+  integration   PolarIntegration @relation(fields: [integrationId], references: [id], onDelete: Cascade)
+
+  planId         String // Local plan ID from config/plans.ts (e.g., "pro-monthly")
+  polarProductId String // Polar's UUID
+
+  createdAt DateTime @default(now())
+
+  @@unique([integrationId, planId])
+  @@map("polar_product_mapping")
+}
+
+// Junction table for user-workspace relationship
+model WorkspaceMember {
+  id       String   @id @default(cuid())
+  role     Role     @default(MEMBER)
+  joinedAt DateTime @default(now())
+
+  // Relations
+  userId      String
+  workspaceId String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  facultyId   String?
+  faculty     Faculty?  @relation(fields: [facultyId], references: [id])
+
+  @@unique([userId, workspaceId])
+  @@index([workspaceId])
+  @@index([userId])
+  @@map("workspace_member")
+}
+
+// Workspace invitation model
+model WorkspaceInvitation {
+  id         String    @id @default(cuid())
+  email      String
+  role       Role      @default(MEMBER)
+  token      String    @unique @default(cuid())
+  expiresAt  DateTime
+  acceptedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  // Relations
+  workspaceId String
+  invitedById String
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  invitedBy   User      @relation(fields: [invitedById], references: [id])
+
+  notifications Notification[]
+
+  @@index([email])
+  @@index([workspaceId])
+  @@map("workspace_invitation")
+}

@@ -1,9 +1,15 @@
 "use client";
 
+import { IconTrash } from "@tabler/icons-react";
+import { Check, Link2, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { Loader2, Link2, Check } from "lucide-react";
-import { IconTrash } from "@tabler/icons-react";
+import {
+  cancelInvitation,
+  getPendingInvitations,
+} from "@/app/actions/workspace-invitations";
+import { getWorkspaceMembers } from "@/app/actions/workspace-members";
+import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -11,23 +17,17 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
+import { formatDate } from "@/lib/format";
+import type {
+  PendingInvitation,
+  WorkspaceMemberWithUser,
+} from "@/types/workspace";
 import { MemberInviteDialog } from "./member-invite-dialog";
 import { MembersDataTable } from "./members-data-table";
-import {
-  getWorkspaceMembers,
-} from "@/app/actions/workspace-members";
-import {
-  getPendingInvitations,
-  cancelInvitation,
-} from "@/app/actions/workspace-invitations";
-import type { WorkspaceMemberWithUser, PendingInvitation } from "@/types/workspace";
-import { formatDate } from "@/lib/format";
 
 interface MembersTabProps {
-  workspaceId: string;
   currentUserId: string;
+  workspaceId: string;
 }
 
 export function MembersTab({ workspaceId, currentUserId }: MembersTabProps) {
@@ -35,8 +35,12 @@ export function MembersTab({ workspaceId, currentUserId }: MembersTabProps) {
   const [invitations, setInvitations] = useState<PendingInvitation[]>([]);
   const [isLoadingMembers, setIsLoadingMembers] = useState(true);
   const [isLoadingInvitations, setIsLoadingInvitations] = useState(true);
-  const [cancelingInvitationId, setCancelingInvitationId] = useState<string | null>(null);
-  const [copiedInvitationId, setCopiedInvitationId] = useState<string | null>(null);
+  const [cancelingInvitationId, setCancelingInvitationId] = useState<
+    string | null
+  >(null);
+  const [copiedInvitationId, setCopiedInvitationId] = useState<string | null>(
+    null
+  );
 
   async function loadMembers() {
     setIsLoadingMembers(true);
@@ -132,8 +136,8 @@ export function MembersTab({ workspaceId, currentUserId }: MembersTabProps) {
               </CardDescription>
             </div>
             <MemberInviteDialog
-              workspaceId={workspaceId}
               onInviteSent={handleRefresh}
+              workspaceId={workspaceId}
             />
           </div>
         </CardHeader>
@@ -144,8 +148,8 @@ export function MembersTab({ workspaceId, currentUserId }: MembersTabProps) {
             </div>
           ) : (
             <MembersDataTable
-              members={members}
               currentUserId={currentUserId}
+              members={members}
               onUpdate={handleRefresh}
             />
           )}
@@ -166,37 +170,41 @@ export function MembersTab({ workspaceId, currentUserId }: MembersTabProps) {
               <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
             </div>
           ) : invitations.length === 0 ? (
-            <div className="text-center py-8 text-muted-foreground">
+            <div className="py-8 text-center text-muted-foreground">
               No pending invitations
             </div>
           ) : (
             <div className="space-y-4">
               {invitations.map((invitation) => (
                 <div
+                  className="flex items-center justify-between rounded-lg border p-4"
                   key={invitation.id}
-                  className="flex items-center justify-between p-4 border rounded-lg"
                 >
                   <div className="flex-1">
                     <div className="flex items-center gap-3">
                       <div>
                         <p className="font-medium">{invitation.email}</p>
-                        <p className="text-sm text-muted-foreground">
-                          Invited by {invitation.invitedBy.name || invitation.invitedBy.email}{" "}
+                        <p className="text-muted-foreground text-sm">
+                          Invited by{" "}
+                          {invitation.invitedBy.name ||
+                            invitation.invitedBy.email}{" "}
                           on {formatDate(invitation.createdAt)}
                         </p>
                       </div>
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
-                    <span className="text-sm text-muted-foreground">
+                    <span className="text-muted-foreground text-sm">
                       Role: {invitation.role}
                     </span>
                     <Button
-                      variant="ghost"
-                      size="icon-sm"
-                      onClick={() => handleCopyInviteLink(invitation.id, invitation.token)}
                       disabled={copiedInvitationId === invitation.id}
+                      onClick={() =>
+                        handleCopyInviteLink(invitation.id, invitation.token)
+                      }
+                      size="icon-sm"
                       title="Copy invitation link"
+                      variant="ghost"
                     >
                       {copiedInvitationId === invitation.id ? (
                         <Check className="h-4 w-4 text-green-600" />
@@ -205,11 +213,13 @@ export function MembersTab({ workspaceId, currentUserId }: MembersTabProps) {
                       )}
                     </Button>
                     <Button
-                      variant="ghost"
-                      size="icon-sm"
-                      onClick={() => handleCancelInvitation(invitation.id, invitation.email)}
                       disabled={cancelingInvitationId === invitation.id}
+                      onClick={() =>
+                        handleCancelInvitation(invitation.id, invitation.email)
+                      }
+                      size="icon-sm"
                       title="Cancel invitation"
+                      variant="ghost"
                     >
                       {cancelingInvitationId === invitation.id ? (
                         <Loader2 className="h-4 w-4 animate-spin" />

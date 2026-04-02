@@ -1,17 +1,17 @@
 "use server";
 
-import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
+import { auth } from "@/lib/auth";
 import prisma from "@/lib/prisma";
 
 export interface OnboardingData {
-  role?: string;
-  useCase?: string;
-  discoverySource?: string;
-  workspaceName: string;
-  firstName?: string;
   businessName?: string;
   businessPhone?: string;
+  discoverySource?: string;
+  firstName?: string;
+  role?: string;
+  useCase?: string;
+  workspaceName: string;
 }
 
 export async function completeOnboarding(data: OnboardingData) {
@@ -66,7 +66,9 @@ export async function completeOnboarding(data: OnboardingData) {
           onboardingData: {
             ...(data.role && { role: data.role }),
             ...(data.useCase && { useCase: data.useCase }),
-            ...(data.discoverySource && { discoverySource: data.discoverySource }),
+            ...(data.discoverySource && {
+              discoverySource: data.discoverySource,
+            }),
             ...(data.businessName && { businessName: data.businessName }),
             ...(data.businessPhone && { businessPhone: data.businessPhone }),
             completedAt: new Date().toISOString(),
@@ -101,9 +103,11 @@ export async function updateOnboardingData(data: Partial<OnboardingData>) {
       select: { onboardingData: true },
     });
 
-    const currentData = (user?.onboardingData
-      ? (user.onboardingData as unknown as OnboardingData)
-      : {}) as OnboardingData;
+    const currentData = (
+      user?.onboardingData
+        ? (user.onboardingData as unknown as OnboardingData)
+        : {}
+    ) as OnboardingData;
 
     await prisma.user.update({
       where: {

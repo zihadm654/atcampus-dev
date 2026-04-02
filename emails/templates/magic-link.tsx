@@ -1,18 +1,13 @@
-import * as React from "react";
 import { Section, Text } from "@react-email/components";
-import type {
-  EmailTemplateRenderResult,
-  EmailTemplateData,
-} from "@/lib/notifications/types";
-import { EmailTemplateId } from "@/lib/notifications/types";
 import { siteConfig } from "@/lib/config";
-import {
-  EmailLayout,
-  PrimaryButton,
-} from "./components/email-layout";
+import type {
+  EmailTemplateData,
+  EmailTemplateId,
+  EmailTemplateRenderResult,
+} from "@/lib/notifications/types";
+import { EmailLayout, PrimaryButton } from "./components/email-layout";
 
-type MagicLinkData =
-  EmailTemplateData[EmailTemplateId.MAGIC_LINK];
+type MagicLinkData = EmailTemplateData[EmailTemplateId.MAGIC_LINK];
 
 const paragraphStyle = {
   margin: 0,
@@ -27,8 +22,8 @@ export function MagicLink({
 
   return (
     <EmailLayout
-      previewText={`Sign in to ${siteConfig.name}`}
       heading="Sign in to your account"
+      previewText={`Sign in to ${siteConfig.name}`}
     >
       <Text style={paragraphStyle}>Hi {recipient},</Text>
       <Text style={paragraphStyle}>

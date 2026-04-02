@@ -2,12 +2,18 @@ import { z } from "zod";
 
 // Schema for creating a new workspace
 export const createWorkspaceSchema = z.object({
-  name: z.string().min(1, "Workspace name is required").max(100, "Name is too long"),
+  name: z
+    .string()
+    .min(1, "Workspace name is required")
+    .max(100, "Name is too long"),
   slug: z
     .string()
     .min(1, "Slug is required")
     .max(50, "Slug is too long")
-    .regex(/^[a-z0-9-]+$/, "Slug can only contain lowercase letters, numbers, and hyphens")
+    .regex(
+      /^[a-z0-9-]+$/,
+      "Slug can only contain lowercase letters, numbers, and hyphens"
+    )
     .regex(/^[a-z0-9]/, "Slug must start with a letter or number")
     .regex(/[a-z0-9]$/, "Slug must end with a letter or number"),
   image: z.string().url("Invalid image URL").optional().or(z.literal("")),
@@ -16,12 +22,19 @@ export const createWorkspaceSchema = z.object({
 // Schema for updating a workspace
 export const updateWorkspaceSchema = z.object({
   id: z.string().min(1, "Workspace ID is required"),
-  name: z.string().min(1, "Workspace name is required").max(100, "Name is too long").optional(),
+  name: z
+    .string()
+    .min(1, "Workspace name is required")
+    .max(100, "Name is too long")
+    .optional(),
   slug: z
     .string()
     .min(1, "Slug is required")
     .max(50, "Slug is too long")
-    .regex(/^[a-z0-9-]+$/, "Slug can only contain lowercase letters, numbers, and hyphens")
+    .regex(
+      /^[a-z0-9-]+$/,
+      "Slug can only contain lowercase letters, numbers, and hyphens"
+    )
     .regex(/^[a-z0-9]/, "Slug must start with a letter or number")
     .regex(/[a-z0-9]$/, "Slug must end with a letter or number")
     .optional(),

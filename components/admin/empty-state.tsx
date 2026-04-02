@@ -1,6 +1,6 @@
-import { ShieldCheckIcon, ArrowUpRightIcon } from "lucide-react"
+import { ArrowUpRightIcon, ShieldCheckIcon } from "lucide-react";
 
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/ui/button";
 import {
   Empty,
   EmptyContent,
@@ -8,7 +8,7 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@/components/ui/empty"
+} from "@/components/ui/empty";
 
 export function AdminEmptyState() {
   return (
@@ -26,23 +26,23 @@ export function AdminEmptyState() {
       <EmptyContent>
         <div className="flex gap-2">
           <Button asChild>
-            <a href="#">Manage Users</a>
+            <a href="/#">Manage Users</a>
           </Button>
-          <Button variant="outline" asChild>
-            <a href="#">System Settings</a>
+          <Button asChild variant="outline">
+            <a href="/#">System Settings</a>
           </Button>
         </div>
       </EmptyContent>
       <Button
-        variant="link"
         asChild
         className="text-muted-foreground"
         size="sm"
+        variant="link"
       >
-        <a href="#">
+        <a href="/#">
           Admin Documentation <ArrowUpRightIcon className="ml-1 h-4 w-4" />
         </a>
       </Button>
     </Empty>
-  )
+  );
 }

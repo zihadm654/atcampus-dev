@@ -6,8 +6,8 @@ export type WorkspaceRole = "OWNER" | "ADMIN" | "MEMBER" | "VIEWER";
 
 export interface WorkspaceMemberWithUser {
   id: string;
-  role: WorkspaceRole;
   joinedAt: Date;
+  role: WorkspaceRole;
   user: {
     id: string;
     email: string;
@@ -17,25 +17,25 @@ export interface WorkspaceMemberWithUser {
 }
 
 export interface PendingInvitation {
-  id: string;
-  email: string;
-  role: WorkspaceRole;
-  token: string;
-  expiresAt: Date;
   createdAt: Date;
+  email: string;
+  expiresAt: Date;
+  id: string;
   invitedBy: {
     id: string;
     name: string | null;
     email: string;
   };
+  role: WorkspaceRole;
+  token: string;
 }
 
 export interface WorkspaceWithRole {
+  createdAt: Date;
   id: string;
-  name: string;
-  slug: string;
   image: string | null;
   memberRole: WorkspaceRole;
-  createdAt: Date;
+  name: string;
+  slug: string;
   updatedAt: Date;
 }

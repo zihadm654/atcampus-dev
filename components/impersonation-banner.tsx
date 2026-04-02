@@ -1,12 +1,12 @@
 "use client";
 
 import { IconAlertTriangle, IconX } from "@tabler/icons-react";
+import { useRouter } from "next/navigation";
+import { useState, useTransition } from "react";
+import { toast } from "sonner";
+import { stopImpersonating } from "@/app/actions/admin/impersonate";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { stopImpersonating } from "@/app/actions/admin/impersonate";
-import { useState, useTransition } from "react";
-import { useRouter } from "next/navigation";
-import { toast } from "sonner";
 import type { ImpersonationStatus } from "@/types/admin";
 
 interface ImpersonationBannerProps {
@@ -20,7 +20,7 @@ export function ImpersonationBanner({
   const [isPending, startTransition] = useTransition();
   const [isVisible, setIsVisible] = useState(true);
 
-  if (!impersonationStatus.isImpersonating || !isVisible) {
+  if (!(impersonationStatus.isImpersonating && isVisible)) {
     return null;
   }
 
@@ -48,16 +48,16 @@ export function ImpersonationBanner({
 
   return (
     <div className="sticky top-0 z-50 border-b bg-yellow-50 dark:bg-yellow-950/20">
-      <Alert className="rounded-none border-0 border-b border-yellow-200 bg-yellow-50 text-yellow-900 dark:border-yellow-800 dark:bg-yellow-950/20 dark:text-yellow-200">
+      <Alert className="rounded-none border-0 border-yellow-200 border-b bg-yellow-50 text-yellow-900 dark:border-yellow-800 dark:bg-yellow-950/20 dark:text-yellow-200">
         <IconAlertTriangle className="!text-yellow-600 dark:!text-yellow-400" />
         <AlertTitle className="flex items-center justify-between">
           <span>Impersonating User</span>
           <Button
-            variant="ghost"
-            size="sm"
-            onClick={handleStopImpersonating}
-            disabled={isPending}
             className="ml-auto h-8 text-yellow-900 hover:bg-yellow-100 hover:text-yellow-900 dark:text-yellow-200 dark:hover:bg-yellow-900/40 dark:hover:text-yellow-100"
+            disabled={isPending}
+            onClick={handleStopImpersonating}
+            size="sm"
+            variant="ghost"
           >
             {isPending ? (
               "Stopping..."

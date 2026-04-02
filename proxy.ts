@@ -3,8 +3,8 @@
 // 2. Dashboard layout checks onboardingCompleted (app/dashboard/layout.tsx)
 // This works well for our current use case and is easier to maintain.
 
-import { NextRequest, NextResponse } from "next/server";
 import { getSessionCookie } from "better-auth/cookies";
+import { type NextRequest, NextResponse } from "next/server";
 
 export async function proxy(request: NextRequest) {
   const sessionCookie = getSessionCookie(request);

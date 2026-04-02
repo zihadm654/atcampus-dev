@@ -1,7 +1,7 @@
 "use server";
 
-import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
+import { auth } from "@/lib/auth";
 import prisma from "@/lib/prisma";
 import type { ActionResult } from "@/types/actions";
 
@@ -45,21 +45,21 @@ export interface DashboardStats {
 }
 
 export interface RecentUser {
-  id: string;
+  createdAt: Date;
   email: string;
-  name: string | null;
+  id: string;
   image: string | null;
+  name: string | null;
   role: string;
   status: string;
-  createdAt: Date;
 }
 
 export interface ActivityItem {
-  id: string;
-  type: "user_registered" | "workspace_created" | "user_status_changed";
   description: string;
-  timestamp: Date;
+  id: string;
   metadata?: any;
+  timestamp: Date;
+  type: "user_registered" | "workspace_created" | "user_status_changed";
 }
 
 // Get dashboard statistics
@@ -67,7 +67,9 @@ export async function getDashboardStats(): Promise<
   ActionResult<DashboardStats>
 > {
   const authCheck = await checkAdmin();
-  if (!authCheck.success) return { success: false, error: authCheck.error };
+  if (!authCheck.success) {
+    return { success: false, error: authCheck.error };
+  }
 
   try {
     const now = new Date();
@@ -122,7 +124,9 @@ export async function getDashboardStats(): Promise<
 // Get recent users (last 5)
 export async function getRecentUsers(): Promise<ActionResult<RecentUser[]>> {
   const authCheck = await checkAdmin();
-  if (!authCheck.success) return { success: false, error: authCheck.error };
+  if (!authCheck.success) {
+    return { success: false, error: authCheck.error };
+  }
 
   try {
     const users = await prisma.user.findMany({
@@ -151,7 +155,9 @@ export async function getRecentActivity(): Promise<
   ActionResult<ActivityItem[]>
 > {
   const authCheck = await checkAdmin();
-  if (!authCheck.success) return { success: false, error: authCheck.error };
+  if (!authCheck.success) {
+    return { success: false, error: authCheck.error };
+  }
 
   try {
     // Get recent users

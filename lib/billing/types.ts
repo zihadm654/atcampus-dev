@@ -21,21 +21,30 @@ export type SubscriptionStatus =
  * Subscription object (normalized across providers)
  */
 export interface Subscription {
-  id: string;
-  status: SubscriptionStatus;
-  productId: string;
-  productName?: string;
-  currentPeriodStart: Date;
-  currentPeriodEnd: Date;
   cancelAtPeriodEnd: boolean;
   canceledAt?: Date;
+  currentPeriodEnd: Date;
+  currentPeriodStart: Date;
+  id: string;
   metadata?: Record<string, unknown>;
+  productId: string;
+  productName?: string;
+  status: SubscriptionStatus;
 }
 
 /**
  * Checkout parameters for creating a checkout session
  */
 export interface CheckoutParams {
+  /**
+   * Cancel redirect URL (overrides default)
+   */
+  cancelUrl?: string;
+
+  /**
+   * Additional metadata to attach to the checkout session
+   */
+  metadata?: Record<string, string>;
   /**
    * Array of product IDs to include in checkout
    */
@@ -50,16 +59,6 @@ export interface CheckoutParams {
    * Success redirect URL (overrides default)
    */
   successUrl?: string;
-
-  /**
-   * Cancel redirect URL (overrides default)
-   */
-  cancelUrl?: string;
-
-  /**
-   * Additional metadata to attach to the checkout session
-   */
-  metadata?: Record<string, string>;
 }
 
 /**
@@ -94,9 +93,17 @@ export interface PortalResult {
  */
 export interface BillingProvider {
   /**
-   * Check if billing is enabled and configured
+   * Cancel a subscription
+   *
+   * @param subscriptionId The subscription ID to cancel
+   * @param immediately Whether to cancel immediately or at period end
+   * @returns Promise resolving when cancellation is complete
+   * @throws Error if billing is not enabled or cancellation fails
    */
-  isEnabled(): boolean;
+  cancelSubscription(
+    subscriptionId: string,
+    immediately?: boolean
+  ): Promise<void>;
 
   /**
    * Create a checkout session
@@ -106,14 +113,10 @@ export interface BillingProvider {
    * @throws Error if billing is not enabled or checkout fails
    */
   checkout(params: CheckoutParams): Promise<CheckoutResult>;
-
   /**
-   * Get customer portal URL
-   *
-   * @returns Promise resolving to portal URL
-   * @throws Error if billing is not enabled or portal access fails
+   * Check if billing is enabled and configured
    */
-  portal(): Promise<PortalResult>;
+  isEnabled(): boolean;
 
   /**
    * List active subscriptions for the current user
@@ -124,14 +127,12 @@ export interface BillingProvider {
   listSubscriptions(): Promise<Subscription[]>;
 
   /**
-   * Cancel a subscription
+   * Get customer portal URL
    *
-   * @param subscriptionId The subscription ID to cancel
-   * @param immediately Whether to cancel immediately or at period end
-   * @returns Promise resolving when cancellation is complete
-   * @throws Error if billing is not enabled or cancellation fails
+   * @returns Promise resolving to portal URL
+   * @throws Error if billing is not enabled or portal access fails
    */
-  cancelSubscription(subscriptionId: string, immediately?: boolean): Promise<void>;
+  portal(): Promise<PortalResult>;
 }
 
 /**

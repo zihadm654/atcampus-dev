@@ -1,17 +1,17 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import prisma from "@/lib/prisma";
-import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
-import type { ActionResult } from "@/types/actions";
-import type { WorkspaceMemberWithUser } from "@/types/workspace";
+import { auth } from "@/lib/auth";
+import prisma from "@/lib/prisma";
 import {
-  updateMemberRoleSchema,
+  type RemoveMemberInput,
   removeMemberSchema,
   type UpdateMemberRoleInput,
-  type RemoveMemberInput,
+  updateMemberRoleSchema,
 } from "@/lib/validations/workspace";
+import type { ActionResult } from "@/types/actions";
+import type { WorkspaceMemberWithUser } from "@/types/workspace";
 
 /**
  * Check if user is workspace admin (OWNER or ADMIN)
@@ -85,12 +85,14 @@ export async function getWorkspaceMembers(
       orderBy: [{ role: "asc" }, { joinedAt: "asc" }],
     });
 
-    const membersWithUser: WorkspaceMemberWithUser[] = members.map((member) => ({
-      id: member.id,
-      role: member.role as WorkspaceMemberWithUser["role"],
-      joinedAt: member.joinedAt,
-      user: member.user,
-    }));
+    const membersWithUser: WorkspaceMemberWithUser[] = members.map(
+      (member) => ({
+        id: member.id,
+        role: member.role as WorkspaceMemberWithUser["role"],
+        joinedAt: member.joinedAt,
+        user: member.user,
+      })
+    );
 
     return { success: true, data: membersWithUser };
   } catch (error) {

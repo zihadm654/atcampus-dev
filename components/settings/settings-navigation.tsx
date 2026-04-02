@@ -1,13 +1,18 @@
 "use client";
 
+import {
+  IconBuilding,
+  IconShield,
+  IconUser,
+  IconUsers,
+} from "@tabler/icons-react";
 import { parseAsStringEnum, useQueryState } from "nuqs";
-import { IconUser, IconShield, IconUsers, IconBuilding } from "@tabler/icons-react";
 import { cn } from "@/lib/utils";
 
 interface NavigationItem {
+  icon: typeof IconUser;
   id: string;
   label: string;
-  icon: typeof IconUser;
 }
 
 const allNavigationItems: NavigationItem[] = [
@@ -48,14 +53,15 @@ export function SettingsNavigation({ isAdmin }: SettingsNavigationProps) {
         const Icon = item.icon;
         return (
           <button
-            key={item.id}
-            onClick={() => setActiveSection(item.id as any)}
             className={cn(
-              "flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors",
+              "flex w-full items-center gap-3 rounded-md px-3 py-2 font-medium text-sm transition-colors",
               activeSection === item.id
                 ? "bg-background text-foreground shadow-sm"
                 : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"
             )}
+            key={item.id}
+            onClick={() => setActiveSection(item.id as any)}
+            type="button"
           >
             <Icon className="h-4 w-4" />
             {item.label}

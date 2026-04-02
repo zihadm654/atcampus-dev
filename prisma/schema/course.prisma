@@ -1,0 +1,236 @@
+// ============================================================================
+// COURSE MANAGEMENT MODELS
+// ============================================================================
+
+// Production-grade course model with comprehensive features
+model Course {
+  id          String  @id @default(cuid())
+  code        String
+  title       String
+  description String
+  credits     Int?    @default(3)
+  image       String?
+  maxStudents Int?
+  minStudents Int?    @default(1)
+
+  // Course metadata
+  objectives     String
+  keywords       String[] @default([]) // For search
+  difficulty     String?  @default("BEGINNER") // BEGINNER, INTERMEDIATE, ADVANCED
+  estimatedHours Int? // Total course hours
+
+  // Skills - simplified approach
+  skills String[]
+
+  // Enhanced skill relationship for better querying
+  courseSkills CourseSkill[]
+
+  // Scheduling
+  startDate DateTime?
+  endDate   DateTime?
+  semester  String?
+  year      Int?
+
+  // Status and approval tracking
+  status     CourseStatus @default(DRAFT)
+  isArchived Boolean      @default(false)
+
+  // Academic context with constraints
+  facultyId String
+  faculty   Faculty @relation(fields: [facultyId], references: [id], onDelete: Cascade)
+
+  // Adding school relationship for better navigation
+  schoolId String
+  school   School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+
+  // Primary instructor (course owner)
+  instructorId String
+  instructor   User   @relation("PrimaryCourseInstructor", fields: [instructorId], references: [id], onDelete: Cascade)
+
+  // Audit fields
+  createdAt DateTime @default(now()) @map(name: "created_at")
+  updatedAt DateTime @updatedAt @map(name: "updated_at")
+
+  // Soft delete
+  deletedAt DateTime?
+  isDeleted Boolean   @default(false)
+
+  // Version control
+  version    Int     @default(1)
+  previousId String? // Reference to previous version
+
+  // Related models
+  enrollments       Enrollment[]
+  announcements     CourseAnnouncement[]
+  materials         CourseMaterial[]
+  instructorCourses CourseInstructor[]
+  approvals         CourseApproval[]
+  notifications     Notification[]
+
+  // Associated jobs
+  jobCourses JobCourse[]
+
+  @@unique([code, facultyId, isDeleted]) // Prevent duplicate active courses
+  @@index([facultyId, status, isDeleted])
+  @@index([instructorId, status, isDeleted])
+  @@index([status, isDeleted, startDate])
+  @@index([keywords]) // For search functionality
+  @@index([semester, year, facultyId]) // Academic calendar queries
+  @@index([schoolId, status]) // For school-based queries
+  @@map(name: "courses")
+}
+
+// Junction table for multiple course instructors
+model CourseInstructor {
+  id           String @id @default(cuid())
+  courseId     String
+  course       Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  instructorId String
+  instructor   User   @relation("AdditionalCourseInstructors", fields: [instructorId], references: [id], onDelete: Cascade)
+
+  role     String   @default("CO_INSTRUCTOR") // CO_INSTRUCTOR, TEACHING_ASSISTANT, GUEST_LECTURER
+  addedAt  DateTime @default(now())
+  isActive Boolean  @default(true)
+
+  createdAt DateTime @default(now()) @map(name: "created_at")
+  updatedAt DateTime @updatedAt @map(name: "updated_at")
+
+  @@unique([courseId, instructorId])
+  @@index([instructorId, isActive])
+  @@index([courseId, role])
+  @@map(name: "course_instructors")
+}
+
+model Enrollment {
+  id        String @id @default(cuid())
+  courseId  String
+  course    Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  studentId String
+  student   User   @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  status      EnrollmentStatus @default(PENDING)
+  enrolledAt  DateTime?
+  completedAt DateTime?
+  grade       String?
+
+  createdAt DateTime @default(now()) @map(name: "created_at")
+  updatedAt DateTime @updatedAt @map(name: "updated_at")
+
+  @@unique([courseId, studentId])
+  @@index([studentId, status])
+  @@index([courseId, status])
+  @@index([createdAt])
+  @@map(name: "enrollments")
+}
+
+model CourseAnnouncement {
+  id       String @id @default(cuid())
+  courseId String
+  course   Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  title    String
+  content  String
+  priority String @default("normal") // normal, important, urgent
+
+  createdAt DateTime @default(now()) @map(name: "created_at")
+  updatedAt DateTime @updatedAt @map(name: "updated_at")
+
+  @@index([courseId, createdAt])
+  @@map(name: "course_announcements")
+}
+
+model CourseMaterial {
+  id       String @id @default(cuid())
+  courseId String
+  course   Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  title   String
+  type    String // document, video, link, etc.
+  content String?
+  fileUrl String?
+  fileKey String?
+  order   Int     @default(0)
+
+  createdAt DateTime @default(now()) @map(name: "created_at")
+  updatedAt DateTime @updatedAt @map(name: "updated_at")
+
+  @@index([courseId, order])
+  @@map("course_materials")
+}
+
+// Production-grade course approval model with comprehensive workflow
+model CourseApproval {
+  id         String @id @default(cuid())
+  courseId   String
+  course     Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  reviewerId String
+  reviewer   User   @relation("CourseReviewer", fields: [reviewerId], references: [id], onDelete: Cascade)
+
+  // Unified approval status
+  status      CourseStatus @default(UNDER_REVIEW)
+  comments    String? // Review comments
+  reviewedAt  DateTime? // When the review was completed
+  submittedAt DateTime     @default(now()) // When submitted for approval
+
+  // Quality scores
+  qualityScore         Int?
+  contentQualityScore  Int?
+  pedagogyQualityScore Int?
+
+  createdAt DateTime @default(now()) @map(name: "created_at")
+  updatedAt DateTime @updatedAt @map(name: "updated_at")
+
+  @@index([reviewerId, status])
+  @@index([status, submittedAt])
+  @@map("course_approvals")
+}
+
+// Production audit trail for compliance and tracking
+model AuditLog {
+  id String @id @default(cuid())
+
+  // Action details
+  action     String // CREATE, UPDATE, DELETE, APPROVE, REJECT, etc.
+  entityType String // Course, Invitation, User, etc.
+  entityId   String // ID of the affected entity
+
+  // Actor information
+  userId    String?
+  user      User?   @relation("AuditActor", fields: [userId], references: [id])
+  sessionId String?
+  ipAddress String?
+  userAgent String?
+
+  // Change details
+  previousData String? // JSON snapshot before change
+  newData      String? // JSON snapshot after change
+  changes      String? // Specific fields changed
+
+  // Context
+  reason   String? // Reason for the change
+  source   String? // API, UI, SYSTEM, etc.
+  metadata String? // Additional context as JSON
+
+  // Compliance
+  timestamp DateTime @default(now())
+
+  @@index([entityType, entityId])
+  @@index([userId, timestamp])
+  @@index([action, entityType])
+  @@index([timestamp]) // For time-based queries
+  @@map("audit_logs")
+}
+
+model JobCourse {
+  id String @id @default(cuid())
+
+  jobId String
+  job   Job    @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  courseId String
+  course   Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([jobId, courseId])
+  @@index([jobId])
+  @@index([courseId])
+}

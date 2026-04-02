@@ -1,16 +1,17 @@
-import { PrismaClient } from "@/generated/prisma/client";
+import { checkout, polar, portal, webhooks } from "@polar-sh/better-auth";
+import { Polar } from "@polar-sh/sdk";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { nextCookies } from "better-auth/next-js";
-import { admin, magicLink } from "better-auth/plugins";
-import { polar, checkout, portal, webhooks } from "@polar-sh/better-auth";
-import { Polar } from "@polar-sh/sdk";
+import { admin, magicLink, username } from "better-auth/plugins";
 import {
-  sendPasswordResetEmail,
   sendMagicLinkEmail,
+  sendPasswordResetEmail,
 } from "@/app/actions/email";
+import { PrismaClient } from "@/generated/prisma/client";
 import { billingConfig, validateBillingConfig } from "@/lib/billing/config";
+import { ac, roles } from "@/lib/permissions";
 
 const adapter = new PrismaPg({
   connectionString: process.env.DATABASE_URL!,
@@ -25,8 +26,12 @@ const isBillingEnabled = billingConfig.enabled && billingValidation.valid;
 // Build plugins array conditionally
 const plugins = [
   nextCookies(),
+  username(),
   admin({
     adminRoles: ["admin"],
+    ac,
+    roles,
+    defaultRole: "user",
     impersonationSessionDuration: 60 * 60, // 1 hour
   }),
   magicLink({
@@ -37,7 +42,7 @@ const plugins = [
           magicLinkUrl: url,
           expiresInMinutes: 10,
         },
-        email,
+        email
       );
     },
   }),
@@ -66,11 +71,11 @@ if (
           secret: billingConfig.polar.webhookSecret || "",
         }),
       ],
-    }),
+    })
   );
 } else if (billingConfig.enabled && !billingValidation.valid) {
   console.warn(
-    `⚠️  Billing is enabled but configuration is invalid: ${billingValidation.message}`,
+    `⚠️  Billing is enabled but configuration is invalid: ${billingValidation.message}`
   );
 }
 
@@ -78,8 +83,8 @@ export const auth = betterAuth({
   database: prismaAdapter(prisma, {
     provider: "postgresql",
   }),
-  // baseURL: process.env.NEXT_PUBLIC_APP_URL,
-  // trustedOrigins: [process.env.NEXT_PUBLIC_APP_URL] as string[],
+  baseURL: process.env.NEXT_PUBLIC_APP_URL,
+  trustedOrigins: [process.env.NEXT_PUBLIC_APP_URL] as string[],
   databaseHooks: {
     user: {
       create: {
@@ -117,7 +122,7 @@ export const auth = betterAuth({
           resetUrl: url,
           expiresInMinutes: 60, // 1 hour
         },
-        user.email,
+        user.email
       );
     },
     resetPasswordTokenExpiresIn: 3600, // 1 hour in seconds

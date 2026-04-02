@@ -1,11 +1,10 @@
-import * as React from "react";
 import { Section, Text } from "@react-email/components";
-import type {
-  EmailTemplateRenderResult,
-  EmailTemplateData,
-} from "@/lib/notifications/types";
-import { EmailTemplateId } from "@/lib/notifications/types";
 import { siteConfig } from "@/lib/config";
+import type {
+  EmailTemplateData,
+  EmailTemplateId,
+  EmailTemplateRenderResult,
+} from "@/lib/notifications/types";
 import {
   EmailLayout,
   PrimaryButton,
@@ -37,8 +36,8 @@ export function WorkspaceInvitation({
 }: WorkspaceInvitationData) {
   return (
     <EmailLayout
-      previewText={`${inviterName} invited you to join ${workspaceName} on ${siteConfig.name}`}
       heading={`You've been invited!`}
+      previewText={`${inviterName} invited you to join ${workspaceName} on ${siteConfig.name}`}
     >
       <Text style={paragraphStyle}>
         <strong>{inviterName}</strong> has invited you to join the{" "}
@@ -50,15 +49,20 @@ export function WorkspaceInvitation({
       </Text>
       <Section style={buttonContainerStyle}>
         <PrimaryButton href={acceptUrl}>Accept Invitation</PrimaryButton>
-        {declineUrl && (
-          <SecondaryLink href={declineUrl}>Decline</SecondaryLink>
-        )}
+        {declineUrl && <SecondaryLink href={declineUrl}>Decline</SecondaryLink>}
       </Section>
       <Text style={paragraphStyle}>
         If you have any questions about this invitation, please contact{" "}
         {inviterName} or reach out to our support team.
       </Text>
-      <Text style={{ ...paragraphStyle, marginTop: "24px", fontSize: "14px", color: "#6B7280" }}>
+      <Text
+        style={{
+          ...paragraphStyle,
+          marginTop: "24px",
+          fontSize: "14px",
+          color: "#6B7280",
+        }}
+      >
         If you weren&apos;t expecting this invitation, you can safely ignore
         this email.
       </Text>

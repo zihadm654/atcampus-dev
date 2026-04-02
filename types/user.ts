@@ -1,5 +1,3 @@
-import { Prisma } from "@/generated/prisma/client";
-
 /**
  * User type returned from getCurrentUser() action
  * Matches the select fields from the user query
@@ -9,9 +7,10 @@ export type CurrentUser = {
   email: string;
   name: string | null;
   image: string | null;
+  coverImage: string | null;
   phone: string | null;
-  role: "user" | "admin";
-  status: "ACTIVE" | "SUSPENDED" | "DELETED";
+  role: "user" | "admin" | "institution" | "organization" | "professor";
+  status: "ACTIVE" | "SUSPENDED" | "DELETED" | "PENDING";
   emailVerified: boolean;
   onboardingCompleted: boolean;
   createdAt: Date;
@@ -24,14 +23,16 @@ export type SidebarUser = {
   name: string;
   email: string;
   image?: string | null;
-  role?: "user" | "admin";
+  role?: "user" | "admin" | "institution" | "organization" | "professor";
 } | null;
 
 /**
  * Helper to convert CurrentUser to SidebarUser
  */
 export function toSidebarUser(user: CurrentUser): SidebarUser {
-  if (!user) return null;
+  if (!user) {
+    return null;
+  }
 
   return {
     name: user.name || "Unknown User",

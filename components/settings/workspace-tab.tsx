@@ -7,8 +7,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { WorkspaceSettingsForm } from "./workspace-settings-form";
 import type { WorkspaceWithRole } from "@/types/workspace";
+import { WorkspaceSettingsForm } from "./workspace-settings-form";
 
 interface WorkspaceTabProps {
   workspace: WorkspaceWithRole;

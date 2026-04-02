@@ -1,8 +1,8 @@
-import { getCurrentUser } from "@/app/actions/user";
 import { redirect } from "next/navigation";
+import { getCurrentUser } from "@/app/actions/user";
 import { OnboardingFlow } from "@/components/onboarding/onboarding-flow";
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
 export default async function OnboardingPage() {
   const user = await getCurrentUser();
@@ -16,10 +16,5 @@ export default async function OnboardingPage() {
     redirect("/dashboard");
   }
 
-  return (
-    <OnboardingFlow
-      userName={user.name}
-      userEmail={user.email}
-    />
-  );
+  return <OnboardingFlow userEmail={user.email} userName={user.name} />;
 }
