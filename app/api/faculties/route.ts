@@ -15,7 +15,7 @@ export async function GET(req: NextRequest) {
 
     let faculties;
 
-    if (user.role === "PROFESSOR") {
+    if (user.role === "professor") {
       // For professors, fetch faculties based on their institution
       // If schoolId is provided, filter by that school
       const query: any = {
@@ -66,7 +66,7 @@ export async function GET(req: NextRequest) {
       }
 
       faculties = await prisma.faculty.findMany(query);
-    } else if (user.role === "INSTITUTION") {
+    } else if (user.role === "institution") {
       // For institutions, fetch faculties based on their schools
       // If schoolId is provided, filter by that school
       const query: any = {

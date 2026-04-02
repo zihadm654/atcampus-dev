@@ -16,12 +16,12 @@ export async function PUT(
     const { facultyId } = await req.json();
 
     // Get the member we're assigning faculty to
-    const memberToUpdate = await prisma.member.findUnique({
+    const memberToUpdate = await prisma.workspaceMember.findUnique({
       where: {
         id: memberId,
       },
       include: {
-        organization: true,
+        workspace: true,
       },
     });
 
@@ -31,12 +31,12 @@ export async function PUT(
 
     // Check if the current user has permission to assign faculty
     // Only organization admins or owners can assign faculty to members
-    const currentUserMembership = await prisma.member.findFirst({
+    const currentUserMembership = await prisma.workspaceMember.findFirst({
       where: {
         userId: user.id,
-        organizationId: memberToUpdate.organizationId,
+        workspaceId: memberToUpdate.workspaceId,
         role: {
-          in: ["admin", "owner"],
+          in: ["ADMIN", "OWNER"],
         },
       },
     });
@@ -49,7 +49,7 @@ export async function PUT(
     }
 
     // Update the member with the faculty assignment
-    const updatedMember = await prisma.member.update({
+    const updatedMember = await prisma.workspaceMember.update({
       where: {
         id: memberId,
       },
@@ -59,7 +59,7 @@ export async function PUT(
       include: {
         user: true,
         faculty: true,
-        organization: true,
+        workspace: true,
       },
     });
 

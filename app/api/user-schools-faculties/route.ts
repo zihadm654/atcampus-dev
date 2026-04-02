@@ -11,19 +11,19 @@ export async function GET(_req: NextRequest) {
 
     let institutionId: string;
 
-    if (user.role === "PROFESSOR") {
+    if (user.role === "professor") {
       // For professors, get the organization they belong to via Member relationship
-      const member = await prisma.member.findFirst({
+      const member = await prisma.workspaceMember.findFirst({
         where: {
           userId: user.id,
-          role: "member",
+          role: "MEMBER",
         },
         include: {
-          organization: true,
+          workspace: true,
         },
       });
 
-      if (!member?.organizationId) {
+      if (!member?.workspaceId) {
         return NextResponse.json(
           { error: "Professor is not assigned to any organization" },
           { status: 404 }
@@ -31,10 +31,10 @@ export async function GET(_req: NextRequest) {
       }
 
       // Get the owner of the organization - this will be the institution user
-      const organizationOwner = await prisma.member.findFirst({
+      const organizationOwner = await prisma.workspaceMember.findFirst({
         where: {
-          organizationId: member.organizationId,
-          role: "owner",
+          workspaceId: member.workspaceId,
+          role: "OWNER",
         },
       });
 
@@ -46,7 +46,7 @@ export async function GET(_req: NextRequest) {
       }
 
       institutionId = organizationOwner.userId;
-    } else if (user.role === "INSTITUTION") {
+    } else if (user.role === "institution") {
       // For institutions, use their userId directly
       institutionId = user.id;
     } else {

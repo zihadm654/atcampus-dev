@@ -12,7 +12,7 @@ export async function GET(request: Request) {
     }
 
     // Only students should have skill matches
-    if (user.role !== "STUDENT") {
+    if (user.role !== "user") {
       return new NextResponse("Only students can have skill matches", {
         status: 403,
       });
