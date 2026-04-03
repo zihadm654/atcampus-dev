@@ -3,6 +3,8 @@ import Link from "next/link";
 import CourseFeed from "@/components/feed/CourseFeed";
 import { Icons } from "@/components/shared/icons";
 import { Button } from "@/components/ui/button";
+import prisma from "@/lib/prisma";
+import { getCurrentUser } from "@/lib/session";
 import { constructMetadata } from "@/lib/utils";
 
 export const metadata: Metadata = constructMetadata({
@@ -50,32 +52,32 @@ export const metadata: Metadata = constructMetadata({
 // });
 
 export default async function CoursesPage() {
-  // const user = await getCurrentUser();
+  const user = await getCurrentUser();
 
-  // if (!user) {
-  //   throw new Error("Unauthorized");
-  // }
+  if (!user) {
+    throw new Error("Unauthorized");
+  }
 
-  // // Check if user is a professor
-  // const professorMember = await prisma.workspaceMember.findFirst({
-  //   where: {
-  //     userId: user.id,
-  //     role: "MEMBER",
-  //   },
-  // });
+  // Check if user is a professor
+  const professorMember = await prisma.workspaceMember.findFirst({
+    where: {
+      userId: user.id,
+      role: "MEMBER",
+    },
+  });
 
-  // // Check if user has approval permissions
-  // const hasApprovalPermissions =
-  //   (await prisma.workspaceMember.findFirst({
-  //     where: {
-  //       userId: user.id,
-  //       role: {
-  //         in: ["ADMIN", "OWNER"],
-  //       },
-  //     },
-  //   })) || user.role === "institution";
+  // Check if user has approval permissions
+  const hasApprovalPermissions =
+    (await prisma.workspaceMember.findFirst({
+      where: {
+        userId: user.id,
+        role: {
+          in: ["ADMIN", "OWNER"],
+        },
+      },
+    })) || user.role === "institution";
 
-  // const canCreateCourses = professorMember !== null;
+  const canCreateCourses = professorMember !== null;
 
   // const initialCoursesData = await getInitialCourses();
 
