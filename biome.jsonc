@@ -8,7 +8,7 @@
       "!**/.turbo",
       "!**/node_modules",
       "!**/app/globals.css",
-      "!**/components/ui",
+      "!**/components/ui/**",
       "**/*"
     ]
   },
@@ -53,7 +53,8 @@
         "noAlert": "off",
         "noAssignInExpressions": "off",
         "noEmptyBlockStatements": "off",
-        "noDocumentCookie": "off"
+        "noDocumentCookie": "off",
+        "useBiomeIgnoreFolder": "off"
       },
       "correctness": {
         "noUnusedVariables": "off",
