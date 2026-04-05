@@ -8,6 +8,7 @@ import { Drawer } from "vaul";
 
 import useMediaQuery from "@/hooks/use-media-query";
 import { cn } from "@/lib/utils";
+// import { Dialog } from "../ui/dialog";
 
 export default function Modal({
   children,
