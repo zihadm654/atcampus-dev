@@ -27,6 +27,7 @@ import { marketingConfig } from "@/config/marketing";
 import { useSession } from "@/lib/auth-client";
 import { siteConfig } from "@/lib/config";
 import { cn } from "@/lib/utils";
+import NotificationsButton from "../feed/NotificationsButton";
 import SearchField from "../feed/SearchField";
 import { UserAccountNav } from "../layout/user-account-nav";
 import { Icons } from "../shared/icons";
@@ -176,16 +177,19 @@ export function Header() {
               {isPending ? (
                 <Skeleton className="hidden h-9 w-28 rounded-full lg:flex" />
               ) : session?.user ? (
-                <UserAccountNav />
+                <>
+                  <NotificationsButton initialState={{ unreadCount: 0 }} />
+                  <UserAccountNav />
+                </>
               ) : (
                 <div className="mb-6 in-data-[state=active]:flex hidden w-full flex-wrap items-center justify-end space-y-8 max-lg:in-data-[state=active]:mt-6 md:flex-nowrap lg:m-0 lg:flex lg:w-fit lg:gap-6 lg:space-y-0 lg:border-transparent lg:bg-transparent lg:p-0 lg:shadow-none dark:shadow-none dark:lg:bg-transparent">
                   <div className="flex w-full flex-col space-y-3 sm:flex-row sm:gap-3 sm:space-y-0 md:w-fit">
-                    <Button asChild size="sm" variant="outline">
+                    <Button size="sm" variant="outline">
                       <Link href="/sign-in">
                         <span>Login</span>
                       </Link>
                     </Button>
-                    <Button asChild size="sm">
+                    <Button size="sm">
                       <Link href="/sign-up">
                         <span>Get Started</span>
                       </Link>
@@ -277,24 +281,19 @@ const NavMenu = () => {
           return (
             <NavigationMenuItem key={link.href} value={link.href}>
               <NavigationMenuLink
-                asChild
-                className={navigationMenuTriggerStyle()}
+                className={cn(
+                  "flex items-center gap-3 rounded-md p-1.5 font-medium text-sm hover:bg-muted",
+                  navigationMenuTriggerStyle(),
+                  path === link.href
+                    ? "border border-blue-700 text-blue-700"
+                    : "text-muted-foreground hover:text-accent-foreground",
+                  link.disabled &&
+                    "cursor-not-allowed opacity-80 hover:bg-transparent hover:text-muted-foreground"
+                )}
+                href={link?.disabled ? "#" : link?.href}
+                key={`link-${link.title}`}
               >
-                <Link
-                  className={cn(
-                    "flex items-center gap-3 rounded-md p-2 font-medium text-sm hover:bg-muted",
-                    path === link.href
-                      ? "border border-blue-700 text-blue-700"
-                      : "text-muted-foreground hover:text-accent-foreground",
-                    link.disabled &&
-                      "cursor-not-allowed opacity-80 hover:bg-transparent hover:text-muted-foreground"
-                  )}
-                  href={link.disabled ? "#" : link.href}
-                  key={`link-${link.title}`}
-                  prefetch={true}
-                >
-                  <Icon className="size-10" />
-                </Link>
+                <Icon className="size-7" />
               </NavigationMenuLink>
             </NavigationMenuItem>
           );

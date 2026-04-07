@@ -104,11 +104,14 @@ export function NavMain({ items }: { items: NavItem[] }) {
               <SidebarMenuItem key={item.title}>
                 <SidebarMenuButton
                   aria-current={active ? "page" : undefined}
-                  asChild
                   isActive={active}
                   tooltip={item.title}
                 >
-                  <Link href={item.url} prefetch>
+                  <Link
+                    className="flex items-center justify-between space-x-2"
+                    href={item.url}
+                    prefetch
+                  >
                     {item.icon && <item.icon />}
                     <span>{item.title}</span>
                   </Link>

@@ -274,7 +274,7 @@ export default async function Page({ params }: PageProps) {
                     {user.role === "institution" &&
                       loggedInUser.id === user.id && (
                         <DropdownMenu>
-                          <DropdownMenuTrigger asChild>
+                          <DropdownMenuTrigger>
                             <Button
                               className="h-8 w-8 p-0 opacity-0 transition-opacity group-hover:opacity-100"
                               size="sm"
@@ -339,9 +339,9 @@ export default async function Page({ params }: PageProps) {
               src={faculty.coverPhoto}
             />
           ) : (
-            <div className="h-full w-full bg-gradient-to-br from-purple-500 via-pink-500 to-red-500" />
+            <div className="h-full w-full bg-linear-to-br from-purple-500 via-pink-500 to-red-500" />
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-t from-black/50 to-transparent" />
         </div>
 
         {/* Faculty Info Overlay */}

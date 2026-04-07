@@ -62,7 +62,7 @@ export default function SkillEndorsementButton({
   return (
     <TooltipProvider>
       <Tooltip>
-        <TooltipTrigger asChild>
+        <TooltipTrigger>
           <Button
             className="ml-2 h-7 gap-1 rounded-full px-2"
             disabled={disabled || isLoading}

@@ -45,11 +45,13 @@ export function NavSecondary({
               <SidebarMenuItem key={item.title}>
                 <SidebarMenuButton
                   aria-current={active ? "page" : undefined}
-                  asChild
                   isActive={active}
                   tooltip={item.title}
                 >
-                  <Link href={item.url}>
+                  <Link
+                    className="flex items-center justify-between space-x-2"
+                    href={item.url}
+                  >
                     <item.icon />
                     <span>{item.title}</span>
                   </Link>

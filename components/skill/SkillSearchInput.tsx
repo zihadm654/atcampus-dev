@@ -50,7 +50,7 @@ export function SkillSearchInput({
 
   return (
     <Popover onOpenChange={setOpen} open={open}>
-      <PopoverTrigger asChild>
+      <PopoverTrigger>
         <Button
           aria-expanded={open}
           className="w-full justify-between"

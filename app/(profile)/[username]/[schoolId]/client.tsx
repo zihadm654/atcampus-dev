@@ -81,7 +81,7 @@ export function FacultyCardWithActions({
       {showActions && faculty.id && (
         <div className="absolute top-2 right-2">
           <DropdownMenu modal={false}>
-            <DropdownMenuTrigger asChild>
+            <DropdownMenuTrigger>
               <Button aria-label="Open menu" size="icon-sm" variant="outline">
                 <MoreHorizontalIcon className="h-4 w-4" />
               </Button>
@@ -151,7 +151,7 @@ function AddFacultyDialogButton({
 
   return (
     <Dialog onOpenChange={setOpen} open={open}>
-      <DialogTrigger asChild>
+      <DialogTrigger>
         <Button size="sm" variant="default">
           <PlusIcon className="mr-2 h-4 w-4" />
           Add Faculty

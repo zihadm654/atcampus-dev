@@ -373,7 +373,7 @@ export default function EditSchoolDialog({ school }: EditSchoolDialogProps) {
           )}
         />
         <DialogFooter>
-          <DialogClose asChild>
+          <DialogClose>
             <Button type="button" variant="outline">
               Cancel
             </Button>

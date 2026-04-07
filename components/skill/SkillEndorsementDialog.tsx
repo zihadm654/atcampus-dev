@@ -33,7 +33,7 @@ export default function SkillEndorsementDialog({
 
   return (
     <Dialog onOpenChange={setOpen} open={open}>
-      <DialogTrigger asChild>
+      <DialogTrigger>
         <Button
           className="gap-1 text-muted-foreground text-xs"
           size="sm"

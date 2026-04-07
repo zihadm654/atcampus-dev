@@ -391,7 +391,7 @@ export default function AddFacultyDialog({
           )}
         />
         <DialogFooter>
-          <DialogClose asChild>
+          <DialogClose>
             <Button type="button" variant="outline">
               Cancel
             </Button>

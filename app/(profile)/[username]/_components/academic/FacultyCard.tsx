@@ -1,4 +1,4 @@
-import { DotsHorizontalIcon } from "@radix-ui/react-icons";
+import { IconDotsCircleHorizontal } from "@tabler/icons-react";
 import { BookOpen, Users2 } from "lucide-react";
 import type React from "react";
 import { Icons } from "@/components/shared/icons";
@@ -16,7 +16,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-
 import CourseItem from "./CourseItem";
 
 // Types
@@ -118,12 +117,9 @@ export default function FacultyCard({
             <div className="flex items-center gap-2">
               {canEdit && (
                 <DropdownMenu>
-                  <DropdownMenuTrigger
-                    asChild
-                    onClick={(e) => e.stopPropagation()}
-                  >
+                  <DropdownMenuTrigger onClick={(e) => e.stopPropagation()}>
                     <Button className="h-8 w-8 p-0" size="sm" variant="ghost">
-                      <DotsHorizontalIcon className="h-4 w-4" />
+                      <IconDotsCircleHorizontal className="h-4 w-4" />
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">

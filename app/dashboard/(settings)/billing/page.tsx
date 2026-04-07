@@ -211,7 +211,7 @@ export default function BillingPage() {
                   <li>Restart your dev server</li>
                 </ol>
               </div>
-              <Button asChild className="mt-4" variant="outline">
+              <Button className="mt-4" variant="outline">
                 <Link href="/help/polar-integration">
                   View setup guide
                   <ArrowUpRightIcon className="ml-2 h-4 w-4" />
@@ -290,7 +290,7 @@ export default function BillingPage() {
                   ))}
                 </ul>
               </div>
-              <Button asChild className="mt-4" variant="outline">
+              <Button className="mt-4" variant="outline">
                 <Link href="/help/polar-integration">
                   View setup guide
                   <ArrowUpRightIcon className="ml-2 h-4 w-4" />
@@ -334,7 +334,7 @@ export default function BillingPage() {
                 in your environment variables and configure your payment
                 provider credentials.
               </p>
-              <Button asChild variant="outline">
+              <Button variant="outline">
                 <Link href="/help/polar-integration">
                   View setup guide
                   <ArrowUpRightIcon className="ml-2 h-4 w-4" />

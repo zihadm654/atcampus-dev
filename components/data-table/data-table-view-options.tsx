@@ -41,7 +41,7 @@ export function DataTableViewOptions<TData>({
 
   return (
     <Popover>
-      <PopoverTrigger asChild>
+      <PopoverTrigger>
         <Button
           aria-label="Toggle columns"
           className="ml-auto hidden h-8 font-normal lg:flex"

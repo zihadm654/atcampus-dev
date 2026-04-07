@@ -156,7 +156,7 @@ export default function FollowSuggestions({
           ))}
         </div>
         <div className="mt-4">
-          <Button asChild className="w-full" size="sm" variant="ghost">
+          <Button className="w-full" size="sm" variant="ghost">
             <Link href="/search">View all suggestions</Link>
           </Button>
         </div>

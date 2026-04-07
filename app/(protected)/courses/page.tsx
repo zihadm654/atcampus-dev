@@ -12,45 +12,6 @@ export const metadata: Metadata = constructMetadata({
   description: "Browse and enroll in courses to enhance your skills.",
 });
 
-// const getInitialCourses = cache(async () => {
-//   const courses = await prisma.course.findMany({
-//     where: {
-//       isDeleted: false,
-//       status: "PUBLISHED",
-//     },
-//     include: {
-//       instructor: {
-//         select: {
-//           id: true,
-//           name: true,
-//           image: true,
-//           role: true,
-//         },
-//       },
-//       faculty: {
-//         select: {
-//           id: true,
-//           name: true,
-//         },
-//       },
-//       _count: {
-//         select: {
-//           enrollments: true,
-//         },
-//       },
-//     },
-//     orderBy: {
-//       createdAt: "desc",
-//     },
-//     take: 12,
-//   });
-
-//   return {
-//     courses,
-//     nextCursor: courses.length === 12 ? courses[11].id : null,
-//   };
-// });
-
 export default async function CoursesPage() {
   const user = await getCurrentUser();
 
@@ -77,7 +38,7 @@ export default async function CoursesPage() {
       },
     })) || user.role === "institution";
 
-  const canCreateCourses = professorMember !== null;
+  const canCreateCourses = professorMember || hasApprovalPermissions;
 
   // const initialCoursesData = await getInitialCourses();
 

@@ -186,7 +186,7 @@ export function DataTableDateFilter<TData>({
 
   return (
     <Popover>
-      <PopoverTrigger asChild>
+      <PopoverTrigger>
         <Button
           className="border-dashed font-normal"
           size="sm"

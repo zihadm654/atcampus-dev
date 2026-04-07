@@ -219,7 +219,7 @@ export function MembersDataTable({
                   <TableCell className="text-right">
                     {!isCurrentUser && (
                       <AlertDialog>
-                        <AlertDialogTrigger asChild>
+                        <AlertDialogTrigger>
                           <Button
                             disabled={isUpdating || isRemoving}
                             size="icon-sm"

@@ -44,12 +44,12 @@ export default async function Dashboard({ children }: ProtectedLayoutProps) {
   }));
 
   return (
-    <div className="flex min-h-screen flex-col pt-16">
+    <div className="flex min-h-screen flex-col">
       <Header />
-      <div className="container relative mx-auto flex w-full grow gap-5 p-3 max-md:gap-2 max-md:p-2">
+      <main className="container relative mx-auto flex w-full grow gap-5 p-3 pt-32 max-md:gap-2 max-md:p-2 lg:pt-20">
         <DashboardSidebar links={filteredLinks} />
         {children}
-      </div>
+      </main>
       <FooterSection />
     </div>
   );

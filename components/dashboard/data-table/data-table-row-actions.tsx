@@ -1,12 +1,11 @@
 "use client";
 
+import { IconDotsCircleHorizontal } from "@tabler/icons-react";
 // import { imageRemove } from "@/actions/image-remove";
 // import { deleteProduct } from "@/actions/product";
-import { DotsHorizontalIcon } from "@radix-ui/react-icons";
 import type { Row } from "@tanstack/react-table";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -51,12 +50,12 @@ export function DataTableRowActions<TData>({
   };
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
+      <DropdownMenuTrigger>
         <Button
           className="flex size-8 p-0 data-[state=open]:bg-muted"
           variant="ghost"
         >
-          <DotsHorizontalIcon className="size-4" />
+          <IconDotsCircleHorizontal className="size-4" />
           <span className="sr-only">Open menu</span>
         </Button>
       </DropdownMenuTrigger>

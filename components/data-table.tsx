@@ -283,7 +283,7 @@ const columns: ColumnDef<z.infer<typeof schema>>[] = [
     id: "actions",
     cell: () => (
       <DropdownMenu>
-        <DropdownMenuTrigger asChild>
+        <DropdownMenuTrigger>
           <Button
             className="flex size-8 text-muted-foreground data-[state=open]:bg-muted"
             size="icon"
@@ -431,7 +431,7 @@ export function DataTable({
         </TabsList>
         <div className="flex items-center gap-2">
           <DropdownMenu>
-            <DropdownMenuTrigger asChild>
+            <DropdownMenuTrigger>
               <Button size="sm" variant="outline">
                 <IconLayoutColumns />
                 <span className="hidden lg:inline">Customize Columns</span>

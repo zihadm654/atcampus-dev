@@ -301,7 +301,7 @@ export default function AddSchoolDialog({ onAdded }: AddSchoolDialogProps) {
 
   return (
     <Dialog onOpenChange={setOpen} open={open}>
-      <DialogTrigger asChild>
+      <DialogTrigger>
         <Button variant="default">Add School</Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[425px]">

@@ -31,7 +31,7 @@ const getUser = cache(async (username: string, loggedInUserId: string) => {
     },
     select: {
       ...getUserDataSelect(loggedInUserId),
-      members: true,
+      workspaces: true,
       userSkills: {
         include: {
           skill: {
@@ -189,7 +189,7 @@ export default async function Page({ params }: PageProps) {
 
   // Check if the current user can manage this school
   const canManageSchool =
-    user.role === "INSTITUTION" && loggedInUser.id === user.id;
+    user.role === "institution" && loggedInUser.id === user.id;
 
   return (
     <div className="container mx-auto w-full space-y-6 max-md:p-3">
@@ -206,9 +206,9 @@ export default async function Page({ params }: PageProps) {
               src={school.coverPhoto}
             />
           ) : (
-            <div className="h-full w-full bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-600" />
+            <div className="h-full w-full bg-linear-to-br from-blue-500 via-indigo-500 to-purple-600" />
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-t from-black/50 to-transparent" />
         </div>
 
         {/* School Info Overlay */}
@@ -262,7 +262,7 @@ export default async function Page({ params }: PageProps) {
 function EditSchoolDialogButton({ school }: { school: any }) {
   return (
     <Dialog>
-      <DialogTrigger asChild>
+      <DialogTrigger>
         <Button size="sm" variant="secondary">
           Edit School
         </Button>

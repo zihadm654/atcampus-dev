@@ -13,8 +13,8 @@ const ProfileCard = () => {
   }
 
   return (
-    <Card className="border-0 py-1 shadow-none">
-      <CardContent className="flex items-center justify-start gap-4 px-4">
+    <Card className="border-none py-1 shadow-none ring-0">
+      <CardContent className="flex items-center justify-start gap-4 border-none px-4">
         <UserAvatar avatarUrl={user.image ?? null} size={40} />
         <div className="hidden lg:block">
           <h2 className="font-bold">{user.name}</h2>

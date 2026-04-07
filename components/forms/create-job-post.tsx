@@ -405,7 +405,7 @@ export function CreateJobForm({ job }: CreateJobFormProps) {
                   <FormItem className="flex flex-col">
                     <FormLabel>Application Deadline</FormLabel>
                     <Popover>
-                      <PopoverTrigger asChild>
+                      <PopoverTrigger>
                         <FormControl>
                           <Button
                             className={cn(

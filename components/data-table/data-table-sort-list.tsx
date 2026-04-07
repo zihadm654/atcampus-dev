@@ -171,7 +171,7 @@ export function DataTableSortList<TData>({
       value={sorting}
     >
       <Popover onOpenChange={setOpen} open={open}>
-        <PopoverTrigger asChild>
+        <PopoverTrigger>
           <Button
             className="font-normal"
             onKeyDown={onTriggerKeyDown}
@@ -319,7 +319,7 @@ function DataTableSortItem({
         tabIndex={-1}
       >
         <Popover onOpenChange={setShowFieldSelector} open={showFieldSelector}>
-          <PopoverTrigger asChild>
+          <PopoverTrigger>
             <Button
               aria-controls={fieldListboxId}
               className="w-44 justify-between rounded font-normal"

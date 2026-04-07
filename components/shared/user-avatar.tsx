@@ -1,10 +1,10 @@
 "use client";
-import type { AvatarProps } from "@radix-ui/react-avatar";
+import type { AvatarRootProps } from "@base-ui/react";
 import { Icons } from "@/components/shared/icons";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import type { User } from "@/generated/prisma/client";
 
-interface UserAvatarProps extends AvatarProps {
+interface UserAvatarProps extends AvatarRootProps {
   user: Pick<User, "image" | "name" | "username">;
 }
 

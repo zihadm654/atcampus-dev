@@ -34,7 +34,6 @@ export default function NotificationsButton({
 
   return (
     <Button
-      asChild
       className="flex items-center justify-start gap-2 rounded-full"
       title="Notifications"
       variant="ghost"

@@ -1,7 +1,6 @@
 "use client";
 
 import { Slash } from "lucide-react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Fragment, useMemo } from "react";
 
@@ -83,8 +82,11 @@ export function DynamicBreadcrumb() {
                     {crumb.label}
                   </BreadcrumbPage>
                 ) : (
-                  <BreadcrumbLink asChild className="font-medium text-base">
-                    <Link href={crumb.href}>{crumb.label}</Link>
+                  <BreadcrumbLink
+                    className="font-medium text-base"
+                    href={crumb.href}
+                  >
+                    {crumb.label}
                   </BreadcrumbLink>
                 )}
               </BreadcrumbItem>

@@ -38,7 +38,6 @@ export default async function MenuBar({ className }: MenuBarProps) {
   return (
     <div className={className}>
       <Button
-        asChild
         className="flex items-center justify-start gap-3"
         title="Home"
         variant="ghost"
@@ -53,7 +52,6 @@ export default async function MenuBar({ className }: MenuBarProps) {
       />
       <MessagesButton initialState={{ unreadCount: unreadMessagesCount }} />
       <Button
-        asChild
         className="flex items-center justify-start gap-3"
         title="Courses"
         variant="ghost"
@@ -64,7 +62,6 @@ export default async function MenuBar({ className }: MenuBarProps) {
         </Link>
       </Button>
       <Button
-        asChild
         className="flex items-center justify-start gap-3"
         title="Jobs"
         variant="ghost"
@@ -75,7 +72,6 @@ export default async function MenuBar({ className }: MenuBarProps) {
         </Link>
       </Button>
       <Button
-        asChild
         className="flex items-center justify-start gap-3"
         title="Bookmarks"
         variant="ghost"

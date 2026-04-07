@@ -408,7 +408,7 @@ export function ClubsTab({ username, isOwnProfile, userRole }: ClubsTabProps) {
 
             {userRole && (
               <DropdownMenu>
-                <DropdownMenuTrigger asChild>
+                <DropdownMenuTrigger>
                   <Button size="sm" variant="outline">
                     <Settings className="h-4 w-4" />
                   </Button>

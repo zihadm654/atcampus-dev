@@ -60,7 +60,7 @@ export function DashboardSidebar({ links }: DashboardSidebarProps) {
   }, [isTablet]);
 
   return (
-    <TooltipProvider delayDuration={0}>
+    <TooltipProvider delay={0}>
       <div className="sticky top-[4.5rem] h-full rounded-xl bg-card shadow-sm">
         <ScrollArea className="h-full overflow-y-auto">
           <aside
@@ -141,7 +141,7 @@ export function DashboardSidebar({ links }: DashboardSidebarProps) {
                               </Link>
                             ) : (
                               <Tooltip key={`tooltip-${item.title}`}>
-                                <TooltipTrigger asChild>
+                                <TooltipTrigger>
                                   <Link
                                     className={cn(
                                       "flex items-center gap-3 rounded-md py-2 font-medium text-sm hover:bg-muted",
@@ -187,7 +187,7 @@ export function MobileSheetSidebar({ links }: DashboardSidebarProps) {
   if (isMobile) {
     return (
       <Sheet onOpenChange={setOpen} open={open}>
-        <SheetTrigger asChild>
+        <SheetTrigger>
           <Button
             className="size-9 shrink-0 md:hidden"
             size="icon"

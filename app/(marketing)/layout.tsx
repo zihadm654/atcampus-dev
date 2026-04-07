@@ -23,7 +23,7 @@ export default async function MarketingLayout({
   return (
     <section className="flex min-h-screen flex-col">
       <Header />
-      <main className="container relative mx-auto flex w-full grow gap-4 bg-background p-2 pt-20 lg:gap-14">
+      <main className="container relative mx-auto flex w-full grow gap-4 bg-background p-2 pt-32 lg:gap-14 lg:pt-20">
         <DashboardSidebar links={filteredLinks} />
         {children}
         <TrendsSidebar />

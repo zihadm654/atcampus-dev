@@ -109,7 +109,7 @@ export function MyCoursesList({ courses }: MyCoursesListProps) {
             You haven't created any courses yet.
           </p>
           {session?.user.role === "PROFESSOR" && (
-            <Button asChild className="mt-4">
+            <Button className="mt-4">
               <Link href="/courses/create">Create Your First Course</Link>
             </Button>
           )}
@@ -186,7 +186,7 @@ export function MyCoursesList({ courses }: MyCoursesListProps) {
 
           <CardFooter className="gap-2 pt-0">
             <div className="flex w-full gap-2">
-              <Button asChild className="flex-1" size="sm" variant="outline">
+              <Button className="flex-1" size="sm" variant="outline">
                 <Link href={`/courses/${course.id}/edit`}>Edit</Link>
               </Button>
 
@@ -222,7 +222,7 @@ export function MyCoursesList({ courses }: MyCoursesListProps) {
               )}
 
               {course.status === "PUBLISHED" && (
-                <Button asChild className="flex-1" size="sm">
+                <Button className="flex-1" size="sm">
                   <Link href={`/courses/${course.id}`}>View Course</Link>
                 </Button>
               )}

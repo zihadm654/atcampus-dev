@@ -26,7 +26,7 @@ export default function CommentMoreButton({
   return (
     <>
       <DropdownMenu>
-        <DropdownMenuTrigger asChild>
+        <DropdownMenuTrigger>
           <Button className={className} size="icon" variant="ghost">
             <MoreHorizontal className="size-5 text-muted-foreground" />
           </Button>

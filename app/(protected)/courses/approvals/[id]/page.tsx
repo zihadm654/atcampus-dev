@@ -186,7 +186,7 @@ export default async function CourseApprovalPage({ params }: PageProps) {
             Review and approve course submissions
           </p>
         </div>
-        <Button asChild variant="outline">
+        <Button variant="outline">
           <Link href="/courses/approvals">
             <ArrowLeft className="mr-2 h-4 w-4" />
             Back to Approvals

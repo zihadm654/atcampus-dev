@@ -9,7 +9,6 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import { signOut, useSession } from "@/lib/auth-client";
-import { cn } from "@/lib/utils";
 
 import { UserAvatar } from "./shared/user-avatar";
 import {
@@ -55,26 +54,21 @@ export default function UserButton({ className }: UserButtonProps) {
         },
         onSuccess: () => {
           toast.success("You’ve logged out. See you soon!");
-          router.push("/login");
+          router.push("/sign-in");
         },
       },
     });
   }
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <button
-          className={cn("flex-none rounded-full", className)}
-          type="button"
-        >
-          <UserAvatar
-            user={{
-              name: user.name,
-              image: user.image ?? null,
-              username: user?.username || null,
-            }}
-          />
-        </button>
+      <DropdownMenuTrigger>
+        <UserAvatar
+          user={{
+            name: user.name,
+            image: user.image ?? null,
+            username: user?.username || null,
+          }}
+        />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuLabel>{user.username}</DropdownMenuLabel>

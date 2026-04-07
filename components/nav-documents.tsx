@@ -28,8 +28,11 @@ export function NavDocuments({
       <SidebarMenu>
         {items.map((item) => (
           <SidebarMenuItem key={item.name}>
-            <SidebarMenuButton asChild tooltip={item.name}>
-              <Link href={item.url}>
+            <SidebarMenuButton tooltip={item.name}>
+              <Link
+                className="flex items-center justify-between gap-2"
+                href={item.url}
+              >
                 <item.icon />
                 <span>{item.name}</span>
               </Link>

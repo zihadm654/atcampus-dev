@@ -25,20 +25,15 @@ export function AdminEmptyState() {
       </EmptyHeader>
       <EmptyContent>
         <div className="flex gap-2">
-          <Button asChild>
+          <Button>
             <a href="/#">Manage Users</a>
           </Button>
-          <Button asChild variant="outline">
+          <Button variant="outline">
             <a href="/#">System Settings</a>
           </Button>
         </div>
       </EmptyContent>
-      <Button
-        asChild
-        className="text-muted-foreground"
-        size="sm"
-        variant="link"
-      >
+      <Button className="text-muted-foreground" size="sm" variant="link">
         <a href="/#">
           Admin Documentation <ArrowUpRightIcon className="ml-1 h-4 w-4" />
         </a>

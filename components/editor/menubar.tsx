@@ -49,7 +49,7 @@ export function MenuBar({ editor }: MenuBarProps) {
       <TooltipProvider>
         <div className="flex flex-wrap gap-1">
           <Tooltip>
-            <TooltipTrigger asChild>
+            <TooltipTrigger>
               <Toggle
                 className={cn(
                   editor.isActive("bold") && "bg-muted text-muted-foreground"
@@ -67,7 +67,7 @@ export function MenuBar({ editor }: MenuBarProps) {
           </Tooltip>
 
           <Tooltip>
-            <TooltipTrigger asChild>
+            <TooltipTrigger>
               <Toggle
                 className={cn(
                   editor.isActive("italic") && "bg-muted text-muted-foreground"
@@ -85,7 +85,7 @@ export function MenuBar({ editor }: MenuBarProps) {
           </Tooltip>
 
           <Tooltip>
-            <TooltipTrigger asChild>
+            <TooltipTrigger>
               <Toggle
                 className={cn(
                   editor.isActive("strike") && "bg-muted text-muted-foreground"
@@ -103,7 +103,7 @@ export function MenuBar({ editor }: MenuBarProps) {
           </Tooltip>
 
           <Tooltip>
-            <TooltipTrigger asChild>
+            <TooltipTrigger>
               <Toggle
                 className={cn(
                   editor.isActive("code") && "bg-muted text-muted-foreground"
@@ -125,7 +125,7 @@ export function MenuBar({ editor }: MenuBarProps) {
 
         <div className="flex flex-wrap gap-1">
           <Tooltip>
-            <TooltipTrigger asChild>
+            <TooltipTrigger>
               <Toggle
                 className={cn(
                   editor.isActive("heading", { level: 1 }) &&
@@ -144,7 +144,7 @@ export function MenuBar({ editor }: MenuBarProps) {
           </Tooltip>
 
           <Tooltip>
-            <TooltipTrigger asChild>
+            <TooltipTrigger>
               <Toggle
                 className={cn(
                   editor.isActive("heading", { level: 2 }) &&
@@ -163,7 +163,7 @@ export function MenuBar({ editor }: MenuBarProps) {
           </Tooltip>
 
           <Tooltip>
-            <TooltipTrigger asChild>
+            <TooltipTrigger>
               <Toggle
                 className={cn(
                   editor.isActive("heading", { level: 3 }) &&
@@ -186,7 +186,7 @@ export function MenuBar({ editor }: MenuBarProps) {
 
         <div className="flex flex-wrap gap-1">
           <Tooltip>
-            <TooltipTrigger asChild>
+            <TooltipTrigger>
               <Toggle
                 className={cn(
                   editor.isActive("bulletList") &&
@@ -205,7 +205,7 @@ export function MenuBar({ editor }: MenuBarProps) {
           </Tooltip>
 
           <Tooltip>
-            <TooltipTrigger asChild>
+            <TooltipTrigger>
               <Toggle
                 className={cn(
                   editor.isActive("orderedList") &&
@@ -228,7 +228,7 @@ export function MenuBar({ editor }: MenuBarProps) {
 
         <div className="flex flex-wrap gap-1">
           <Tooltip>
-            <TooltipTrigger asChild>
+            <TooltipTrigger>
               <Toggle
                 className={cn(
                   editor.isActive({ textAlign: "left" }) &&
@@ -247,7 +247,7 @@ export function MenuBar({ editor }: MenuBarProps) {
           </Tooltip>
 
           <Tooltip>
-            <TooltipTrigger asChild>
+            <TooltipTrigger>
               <Toggle
                 className={cn(
                   editor.isActive({ textAlign: "center" }) &&
@@ -266,7 +266,7 @@ export function MenuBar({ editor }: MenuBarProps) {
           </Tooltip>
 
           <Tooltip>
-            <TooltipTrigger asChild>
+            <TooltipTrigger>
               <Toggle
                 className={cn(
                   editor.isActive({ textAlign: "right" }) &&
@@ -289,7 +289,7 @@ export function MenuBar({ editor }: MenuBarProps) {
 
         <div className="flex flex-wrap gap-1">
           <Tooltip>
-            <TooltipTrigger asChild>
+            <TooltipTrigger>
               <Button
                 className={cn(
                   editor.isActive("link") && "bg-muted text-muted-foreground"
@@ -310,7 +310,7 @@ export function MenuBar({ editor }: MenuBarProps) {
 
         <div className="flex flex-wrap gap-1">
           <Tooltip>
-            <TooltipTrigger asChild>
+            <TooltipTrigger>
               <Button
                 disabled={!editor.can().undo()}
                 onClick={() => editor.chain().focus().undo().run()}
@@ -325,7 +325,7 @@ export function MenuBar({ editor }: MenuBarProps) {
           </Tooltip>
 
           <Tooltip>
-            <TooltipTrigger asChild>
+            <TooltipTrigger>
               <Button
                 disabled={!editor.can().redo()}
                 onClick={() => editor.chain().focus().redo().run()}

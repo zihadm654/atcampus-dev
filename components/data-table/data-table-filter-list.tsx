@@ -222,7 +222,7 @@ export function DataTableFilterList<TData>({
       value={filters}
     >
       <Popover onOpenChange={setOpen} open={open}>
-        <PopoverTrigger asChild>
+        <PopoverTrigger>
           <Button
             className="font-normal"
             onKeyDown={onTriggerKeyDown}
@@ -413,7 +413,6 @@ function DataTableFilterItem<TData>({
               <SelectContent
                 className="min-w-(--radix-select-trigger-width) lowercase"
                 id={joinOperatorListboxId}
-                position="popper"
               >
                 {dataTableConfig.joinOperators.map((joinOperator) => (
                   <SelectItem key={joinOperator} value={joinOperator}>
@@ -429,7 +428,7 @@ function DataTableFilterItem<TData>({
           )}
         </div>
         <Popover onOpenChange={setShowFieldSelector} open={showFieldSelector}>
-          <PopoverTrigger asChild>
+          <PopoverTrigger>
             <Button
               aria-controls={fieldListboxId}
               className="w-32 justify-between rounded font-normal"
@@ -685,7 +684,7 @@ function onFilterInputRender<TData>({
           open={showValueSelector}
           value={selectedValues}
         >
-          <FacetedTrigger asChild>
+          <FacetedTrigger>
             <Button
               aria-controls={inputListboxId}
               aria-label={`${columnMeta?.label} filter value${multiple ? "s" : ""}`}
@@ -748,7 +747,7 @@ function onFilterInputRender<TData>({
 
       return (
         <Popover onOpenChange={setShowValueSelector} open={showValueSelector}>
-          <PopoverTrigger asChild>
+          <PopoverTrigger>
             <Button
               aria-controls={inputListboxId}
               aria-label={`${columnMeta?.label} date filter`}

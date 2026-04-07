@@ -79,7 +79,7 @@ export function AccountTab() {
         </div>
 
         <AlertDialog onOpenChange={setIsDialogOpen} open={isDialogOpen}>
-          <AlertDialogTrigger asChild>
+          <AlertDialogTrigger>
             <Button disabled={isDeleting} variant="destructive">
               <IconTrash className="mr-2 h-4 w-4" />
               Delete Account

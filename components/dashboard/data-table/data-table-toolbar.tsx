@@ -62,7 +62,7 @@ export function DataTableToolbar<TData>({
     email: "",
     password: "",
     name: "",
-    role: UserRole.STUDENT,
+    role: UserRole.user,
   });
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const handleCreateUser = async (e: React.FormEvent) => {
@@ -124,7 +124,7 @@ export function DataTableToolbar<TData>({
       </div>
       <div className="flex items-center space-x-3">
         <Dialog onOpenChange={setIsDialogOpen} open={isDialogOpen}>
-          <DialogTrigger asChild>
+          <DialogTrigger>
             <Button>
               <Icons.add className="size-4" /> Create User
             </Button>

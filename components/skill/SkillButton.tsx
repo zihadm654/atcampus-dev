@@ -62,7 +62,7 @@ export default function SkillButton({
     <>
       <TooltipProvider delayDuration={100}>
         <Tooltip>
-          <TooltipTrigger asChild>{buttonContent}</TooltipTrigger>
+          <TooltipTrigger>{buttonContent}</TooltipTrigger>
           <TooltipContent align="center" side="top">
             <p className="text-xs">{tooltip}</p>
           </TooltipContent>

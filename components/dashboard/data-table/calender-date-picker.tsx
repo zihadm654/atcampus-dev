@@ -396,7 +396,7 @@ export const CalendarDatePicker = ({
           `}
       </style>
       <Popover onOpenChange={setIsPopoverOpen} open={isPopoverOpen}>
-        <PopoverTrigger asChild>
+        <PopoverTrigger>
           <Button
             id="date"
             ref={ref}
@@ -538,7 +538,6 @@ export const CalendarDatePicker = ({
         {isPopoverOpen && (
           <PopoverContent
             align="start"
-            avoidCollisions={false}
             className="w-auto"
             onEscapeKeyDown={handleClose}
             onInteractOutside={handleClose}
@@ -619,7 +618,7 @@ export const CalendarDatePicker = ({
                     <div className="flex gap-2">
                       <Select
                         onValueChange={(value) => {
-                          handleMonthChange(months.indexOf(value), "to");
+                          handleMonthChange(months.indexOf(value!), "to");
                           setSelectedRange(null);
                         }}
                         value={monthTo ? months[monthTo.getMonth()] : undefined}

@@ -32,7 +32,6 @@ export default function MessagesButton({ initialState }: MessagesButtonProps) {
 
   return (
     <Button
-      asChild
       className="flex items-center justify-start gap-2"
       title="Messages"
       variant="ghost"

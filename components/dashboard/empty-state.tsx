@@ -25,20 +25,15 @@ export function DashboardEmptyState() {
       </EmptyHeader>
       <EmptyContent>
         <div className="flex gap-2">
-          <Button asChild>
+          <Button>
             <a href="/#">Create Project</a>
           </Button>
-          <Button asChild variant="outline">
+          <Button variant="outline">
             <a href="/#">Browse Templates</a>
           </Button>
         </div>
       </EmptyContent>
-      <Button
-        asChild
-        className="text-muted-foreground"
-        size="sm"
-        variant="link"
-      >
+      <Button className="text-muted-foreground" size="sm" variant="link">
         <a href="/#">
           View Documentation <ArrowUpRightIcon className="ml-1 h-4 w-4" />
         </a>

@@ -127,7 +127,7 @@ export default function Connections() {
       <div className="flex items-center justify-between">
         <h1 className="font-bold text-2xl">Connections</h1>
         {pendingRequests.length > 0 && (
-          <Button asChild variant="outline">
+          <Button variant="outline">
             <Link href="/follow-requests">
               {pendingRequests.length} Follow Requests
             </Link>
@@ -176,7 +176,7 @@ export default function Connections() {
           </div>
           {suggestions.length > 6 && (
             <div className="mt-4 text-center">
-              <Button asChild variant="outline">
+              <Button variant="outline">
                 <Link href="/search">View More Suggestions</Link>
               </Button>
             </div>
@@ -210,7 +210,7 @@ function ConnectionList({
         <div className="mb-4 text-5xl">👥</div>
         <h2 className="mb-2 text-center font-bold text-2xl">{emptyMessage}</h2>
         <p className="mb-6 text-center text-muted-foreground">{emptySubtext}</p>
-        <Button asChild>
+        <Button>
           <Link href={emptyActionHref}>{emptyActionText}</Link>
         </Button>
       </div>
@@ -287,7 +287,7 @@ function FollowRequestList({ requests }: FollowRequestListProps) {
         <p className="mb-6 text-center text-muted-foreground">
           When someone wants to follow you, you'll see their requests here.
         </p>
-        <Button asChild>
+        <Button>
           <Link href="/follow-requests">Manage Requests</Link>
         </Button>
       </div>

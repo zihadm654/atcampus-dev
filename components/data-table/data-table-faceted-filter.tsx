@@ -77,7 +77,7 @@ export function DataTableFacetedFilter<TData, TValue>({
 
   return (
     <Popover onOpenChange={setOpen} open={open}>
-      <PopoverTrigger asChild>
+      <PopoverTrigger>
         <Button
           className="border-dashed font-normal"
           size="sm"

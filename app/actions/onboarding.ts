@@ -1,6 +1,7 @@
 "use server";
 
 import { headers } from "next/headers";
+import type { UserRole } from "@/generated/prisma/enums";
 import { auth } from "@/lib/auth";
 import prisma from "@/lib/prisma";
 
@@ -9,7 +10,7 @@ export interface OnboardingData {
   businessPhone?: string;
   discoverySource?: string;
   firstName?: string;
-  role?: string;
+  role?: UserRole;
   useCase?: string;
   workspaceName: string;
 }
@@ -63,8 +64,8 @@ export async function completeOnboarding(data: OnboardingData) {
         data: {
           onboardingCompleted: true,
           ...(data.firstName && { name: data.firstName }),
+          ...(data.role && { role: data.role }),
           onboardingData: {
-            ...(data.role && { role: data.role }),
             ...(data.useCase && { useCase: data.useCase }),
             ...(data.discoverySource && {
               discoverySource: data.discoverySource,

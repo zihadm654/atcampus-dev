@@ -25,8 +25,9 @@ export function DashboardProEmptyState() {
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
-        <Button asChild>
+        <Button>
           <a
+            className="flex items-center justify-between gap-2"
             href={siteConfig.upgrade.href}
             rel="noopener noreferrer"
             target="_blank"

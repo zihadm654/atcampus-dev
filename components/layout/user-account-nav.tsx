@@ -11,7 +11,7 @@ import {
   Sun,
 } from "lucide-react";
 import Link from "next/link";
-import { redirect } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -35,6 +35,7 @@ import { signOut, useSession } from "@/lib/auth-client";
 export function UserAccountNav() {
   const { data: session } = useSession();
   const user = session?.user;
+  const router = useRouter();
 
   const [isPending, setIsPending] = useState(false);
 
@@ -53,7 +54,7 @@ export function UserAccountNav() {
         onSuccess: () => {
           toast.success("You’ve logged out. See you soon!");
           setIsPending(false);
-          redirect("/login");
+          router.push("/sign-in");
         },
       },
     });
@@ -108,7 +109,7 @@ export function UserAccountNav() {
             </div>
 
             <ul className="mt-1 mb-14 w-full text-muted-foreground">
-              {user.role === "ADMIN" ? (
+              {user.role === "admin" ? (
                 <li className="rounded-lg text-foreground hover:bg-muted">
                   <Link
                     className="flex w-full items-center gap-3 px-2.5 py-2"
@@ -207,21 +208,21 @@ export function UserAccountNav() {
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         {user.role === "admin" ? (
-          <DropdownMenuItem asChild>
+          <DropdownMenuItem>
             <Link className="flex items-center space-x-2.5" href="/admin">
               <Lock className="size-4" />
               <p className="text-sm">Admin</p>
             </Link>
           </DropdownMenuItem>
         ) : (
-          <DropdownMenuItem asChild>
+          <DropdownMenuItem>
             <Link className="flex items-center space-x-2.5" href="/dashboard">
               <Lock className="size-4" />
               <p className="text-sm">Dashboard</p>
             </Link>
           </DropdownMenuItem>
         )}
-        <DropdownMenuItem asChild>
+        <DropdownMenuItem>
           <Link
             className="flex items-center space-x-2.5"
             href={`/${user.username}`}
@@ -231,7 +232,7 @@ export function UserAccountNav() {
           </Link>
         </DropdownMenuItem>
 
-        <DropdownMenuItem asChild>
+        <DropdownMenuItem>
           <Link
             className="flex items-center space-x-2.5"
             href="/dashboard/settings"

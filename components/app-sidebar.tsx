@@ -165,11 +165,12 @@ export function AppSidebar({
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton
-              asChild
-              className="data-[slot=sidebar-menu-button]:p-1.5!"
-            >
-              <a aria-label="AtCampus home" href="/">
+            <SidebarMenuButton className="data-[slot=sidebar-menu-button]:p-1.5!">
+              <a
+                aria-label="AtCampus home"
+                className="flex items-center justify-between space-x-2"
+                href="/"
+              >
                 <IconInnerShadowTop className="size-5!" />
                 <span className="font-semibold text-base">AtCampus</span>
               </a>

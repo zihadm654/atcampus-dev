@@ -117,7 +117,7 @@ function DataTableActionBarAction({
 
   return (
     <Tooltip>
-      <TooltipTrigger asChild>{trigger}</TooltipTrigger>
+      <TooltipTrigger>{trigger}</TooltipTrigger>
       <TooltipContent
         className="border bg-accent font-semibold text-foreground dark:bg-zinc-900 [&>span]:hidden"
         sideOffset={6}
@@ -149,7 +149,7 @@ function DataTableActionBarSelection<TData>({
         orientation="vertical"
       />
       <Tooltip>
-        <TooltipTrigger asChild>
+        <TooltipTrigger>
           <Button
             className="size-5"
             onClick={onClearSelection}

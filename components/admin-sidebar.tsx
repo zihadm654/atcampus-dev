@@ -107,10 +107,7 @@ export function AdminSidebar({
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton
-              asChild
-              className="data-[slot=sidebar-menu-button]:p-1.5!"
-            >
+            <SidebarMenuButton className="data-[slot=sidebar-menu-button]:p-1.5!">
               <a href="/dashboard">
                 <IconInnerShadowTop className="size-5!" />
                 <span className="font-semibold text-base">HagenKit Admin</span>

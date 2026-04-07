@@ -236,7 +236,6 @@ export function ApprovalDashboard({ user }: ApprovalDashboardProps) {
 
                     <div className="border-t p-3">
                       <Button
-                        asChild
                         className="w-full"
                         size="sm"
                         variant={

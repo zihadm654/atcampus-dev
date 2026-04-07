@@ -492,7 +492,7 @@ export function OnboardingFlow({ userName, userEmail }: OnboardingFlowProps) {
                   </p>
                 </div>
 
-                <Button asChild className="w-full" size="lg">
+                <Button className="w-full" size="lg">
                   <Link href="/dashboard">
                     <IconRocket className="mr-2 h-4 w-4" />
                     Go to Dashboard
